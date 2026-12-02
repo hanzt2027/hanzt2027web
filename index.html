@@ -649,6 +649,21 @@ html.hz-gated body>*:not(#hz-gate):not(script):not(style){visibility:hidden!impo
 #hz-gate .g-soon{font-size:clamp(1.1rem,3vw,1.5rem);font-weight:700;color:#0b2e59;margin:14px 0 0}
 #hz-gate .g-foot{padding:14px 16px 20px;text-align:center;font-size:.9rem;color:#33475b}
 #hz-gate .g-foot a{color:#0b2e59}
+/* v82 */
+.ag2 .tabgroup .tabgroup{margin-top:10px}
+.ag2>.tabgroup>.tabs button{font-weight:700;color:var(--ink)}
+.ag2>.tabgroup>.tabs button[aria-selected="false"]{color:var(--muted);font-weight:500}
+.ag2 .tabgroup .tabgroup>.tabs{border-bottom:0;gap:6px}
+.ag2 .tabgroup .tabgroup>.tabs button{border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin:0;font-size:.9rem}
+.ag2 .tabgroup .tabgroup>.tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.tabs>*{flex:0 0 auto;white-space:nowrap}
+.tabgroup,.panel,#agWrap,.view,main{min-width:0;max-width:100%}
+details.mem>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 0}
+details.mem>summary::-webkit-details-marker{display:none}
+details.mem>summary::after{content:"＋";margin-left:auto;font-family:var(--mono);color:var(--muted)}
+details.mem[open]>summary::after{content:"－"}
+details.mem>.card{margin-top:10px}
 /* v80 fixes */
 .lang,.search-btn kbd{white-space:nowrap}
 html[lang="en"] nav.main{flex-wrap:nowrap}
@@ -1026,7 +1041,7 @@ const CONFIG = {
     {
       day: "2027-06-17",
       name: {zh:"報到與歡迎茶會", en:"Registration & reception"},
-      items: [["13:00", "17:00", "social", {zh:"報到／歡迎茶會", en:"Registration / Welcome reception"}, ""]]
+      items: [["13:00", "17:00", "break", {zh:"報到／歡迎茶會", en:"Registration / Welcome reception"}, ""]]
     },
     {
       day: "2027-06-18",
@@ -1484,6 +1499,7 @@ const CONFIG = {
 (function(){
   var OPEN_AT = "2026-12-05T00:00:00+08:00";   // 倒數目標（台灣時間）。時間到仍停在預告頁，正式開放請上傳移除預告頁的新版
   var html = document.documentElement; html.classList.add("hz-gated");
+  try{[].forEach.call(document.body.children,function(el){if(el.tagName!=="SCRIPT"&&el.tagName!=="STYLE"){el.setAttribute("inert","");el.setAttribute("aria-hidden","true");el.setAttribute("data-hz-inert","");}});}catch(e){}
   var g = document.createElement("div"); g.id = "hz-gate"; g.setAttribute("role","region"); g.setAttribute("aria-label","HANZT 2027");
   try { g.style.backgroundImage = "url(" + ASSETS["images/hero/landscape.jpg"] + ")"; } catch(e) {}
   var logo = ""; try { logo = ASSETS["images/logo/hanzt-logo.webp"]; } catch(e) {}
@@ -1513,7 +1529,7 @@ const CONFIG = {
   var taps = 0, last = 0;
   g.querySelector(".g-logo").addEventListener("click", function(){
     var now = Date.now(); taps = (now - last < 2500) ? taps + 1 : 1; last = now;
-    if (taps >= 10) { clearInterval(timer); g.remove(); html.classList.remove("hz-gated"); window.dispatchEvent(new Event("resize")); }
+    if (taps >= 10) { clearInterval(timer); g.remove(); html.classList.remove("hz-gated"); [].forEach.call(document.querySelectorAll("[data-hz-inert]"),function(el){el.removeAttribute("inert");el.removeAttribute("aria-hidden");el.removeAttribute("data-hz-inert");}); window.dispatchEvent(new Event("resize")); }
   });
 })();
 
@@ -1713,7 +1729,7 @@ V.info=()=>`${head("About",T("會議資訊","Conference information"),`${prange(
 <section style="display:grid;gap:16px"><h3>${T("大會組織架構","Organization")}</h3><p class="note">${T("實際名單以正式公告為準。","Subject to official announcement.")}</p>
  <div class="grid3">${C.committeeKey.map(([r,n,o])=>`<div class="card"><span class="eyebrow">${L(r)}</span><p style="font-weight:700;margin-top:6px">${n}</p>${o?`<p class="note">${o}</p>`:""}</div>`).join("")}</div></section>
 <section style="display:grid;gap:16px"><h3>${T("籌備工作小組","Working groups")}</h3><div class="tw"><table><thead><tr><th>${T("組別","Group")}</th><th>${T("負責人","Lead")}</th><th>${T("主要工作","Responsibilities")}</th></tr></thead><tbody>${C.workgroups.map(r=>`<tr><td>${L(r[0])}</td><td>${L(r[1])}</td><td>${L(r[2])}</td></tr>`).join("")}</tbody></table></div></section>
-${C.members.map(([g,ns,o])=>{const sep=o&&o.list?"；":"、",arr=ns.split(sep).filter(Boolean);return `<section style="display:grid;gap:12px"><h3>${L(g)}<span class="note" style="font-weight:500;margin-left:10px">${arr.length} ${T("位","members")}</span></h3><div class="card"><ul class="names${o&&o.list?" wide":""}">${arr.map(x=>`<li>${x}</li>`).join("")}</ul></div></section>`;}).join("")}`;
+${C.members.map(([g,ns,o])=>{const sep=o&&o.list?"；":"、",arr=ns.split(sep).filter(Boolean);return `<details class="mem" data-mem><summary><h3>${L(g)}<span class="note" style="font-weight:500;margin-left:10px">${arr.length} ${T("位","members")}</span></h3></summary><div class="card"><ul class="names${o&&o.list?" wide":""}">${arr.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`;}).join("")}`;
 
 function agendaDay(day){
   const names={keynote:T("大會演講","Plenary"),forum:T("產業演講","Industrial talk"),paper:T("論文發表","Papers"),break:T("報到／休息","Break"),social:T("餐敘","Social"),ceremony:T("典禮","Ceremony"),tour:T("參訪","Tour")};
@@ -1734,11 +1750,12 @@ function paperTable(list){
 }
 V.agenda=()=>`${head("Program",T("議程資訊","Program"),T("6/17 報到、6/18 主題演講、6/19 產業論壇與論文發表、6/20 實驗室參訪。議程為暫定版本，以大會最新公告為準。","17 Jun registration, 18 Jun keynotes, 19 Jun industrial talks & papers, 20 Jun lab tour. Provisional."))}
 <div class="toolbar"><input type="search" id="agSearch" placeholder="${T("搜尋論文編號、題目、作者或講者","Search by ID, title, author or speaker")}" aria-label="search">${linkBtn(C.links.agendaPdf,T("下載議程 PDF","Program PDF"))}</div>
-<div id="agWrap">${tabs("agenda",[
- ...C.agenda.map(d=>{const md=`${+d.day.slice(5,7)}/${+d.day.slice(8,10)}`;return [{zh:`${md} ${d.name.zh}`,en:`${md} ${d.name.en}`},()=>`<p class="note">${fd(d.day)}</p>`+agendaDay(d)];}),
- [{zh:"一般論文發表",en:"Oral papers"},()=>paperTable(C.papers.oral)],
- [{zh:"學生論文競賽",en:"Student competition"},()=>paperTable(C.papers.student)],
- [{zh:"海報競賽",en:"Posters"},()=>paperTable(C.papers.poster)]
+<div id="agWrap" class="ag2">${tabs("agMode",[
+ [{zh:"每日議程",en:"Daily schedule"},()=>tabs("agenda",C.agenda.map(d=>{const md=`${+d.day.slice(5,7)}/${+d.day.slice(8,10)}`;return [{zh:`${md} ${d.name.zh}`,en:`${md} ${d.name.en}`},()=>`<p class="note">${fd(d.day)}</p>`+agendaDay(d)];}))],
+ [{zh:"論文與競賽場次",en:"Papers & competitions"},()=>tabs("agPapers",[
+   [{zh:"一般論文發表",en:"Oral papers"},()=>paperTable(C.papers.oral)],
+   [{zh:"學生論文競賽",en:"Student competition"},()=>paperTable(C.papers.student)],
+   [{zh:"海報競賽",en:"Posters"},()=>paperTable(C.papers.poster)]])]
 ])}</div>`;
 
 V.speakers=()=>`${head("Featured speakers",T("大會講者","Plenary speakers"),T(`大會演講・${fd((C.agenda.find(d=>d.items.some(x=>x[2]==="keynote"))||C.agenda[0]).day)}`,`Plenary · ${fd((C.agenda.find(d=>d.items.some(x=>x[2]==="keynote"))||C.agenda[0]).day)}`))}
@@ -1776,6 +1793,7 @@ const PAPER_ADDONS=["oral","student"];
 const addonFee=(a,s,cat)=>a.fee==="stage"?((s.iop||[])[cat]||0):(a.fee[curIdx(cat)]||0);
 const amtF=(cur,n)=>Number(n)===0?T("免費","Free"):amt(cur,n);
 function curStage(){ return stageIndex(iso(todayD())); }
+const preOpen=()=>iso(todayD())<C.feeStages[0].start;
 function calcReg(cat,picked){
   const k=curStage(), s=C.feeStages[k], cur=C.feeCur[cat], ci=curIdx(cat);
   const items=[{name:T("基本註冊費","Registration"),amount:s.conf[cat]}];
@@ -1785,14 +1803,14 @@ function calcReg(cat,picked){
 function feeBreakdown(r,noNote){
   return `<div style="display:grid;gap:4px;width:100%">${r.items.map(i=>`<div style="display:flex;justify-content:space-between;gap:12px"><span>${esc(i.name)}</span><span class="mono">${amtF(r.cur,i.amount)}</span></div>`).join("")}
   <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:6px;margin-top:2px"><b>${T("總計","Total")}</b><b class="mono" style="font-size:1.3rem;color:var(--accent)">${amt(r.cur,r.total)}</b></div>
-  ${noNote?"":`<span class="note">${T(`目前為「${r.stage}」費率（依報名當天自動判斷）`,`${r.stage} rate (based on today's date)`)}</span>`}</div>`;
+  ${noNote?"":`<span class="note">${preOpen()?T(`以「${r.stage}」費率試算（報名 ${fd(C.feeStages[0].start,true)} 起開放）`,`Estimated at the ${r.stage} rate (registration opens ${fd(C.feeStages[0].start,true)})`):T(`目前為「${r.stage}」費率（依報名當天自動判斷）`,`${r.stage} rate (based on today's date)`)}</span>`}</div>`;
 }
-const stageBanner=()=>{const s=C.feeStages[curStage()];return `<div class="banner info"><b>${T("目前費率：","Current rate: ")}${L(s.name)}</b>　<span class="note">${fd(s.start,true)}–${fd(s.end,true)}・${T("系統依報名當天日期自動判斷","set automatically by the registration date")}</span></div>`;};
+const stageBanner=()=>{const s=C.feeStages[curStage()];return `<div class="banner info"><b>${preOpen()?T(`報名將於 ${fd(s.start)} 開放，費率：`,`Registration opens ${fd(s.start)}. Rate: `):T("目前費率：","Current rate: ")}${L(s.name)}</b>　<span class="note">${fd(s.start,true)}–${fd(s.end,true)}・${T("系統依報名當天日期自動判斷","set automatically by the registration date")}</span></div>`;};
 const bankCard=()=>`<div class="card"><h3>${T("匯款資訊","Bank details")}</h3><dl class="kv" style="margin-top:12px">${C.bank.map(([a,b])=>`<dt>${a}</dt><dd class="mono">${b}</dd><span></span>`).join("")}</dl><p class="note" style="margin-top:10px"><b>${T("匯款時請務必在備註欄填寫報名流水號（例：HZ27-0001），以便工作人員登記。","Please put your registration number (e.g. HZ27-0001) in the transfer remarks so we can match your payment.")}</b></p></div>`;
 
 V.register=()=>{
   const k=curStage();
-  const th=C.feeStages.map((s,i)=>`<th class="num">${L(s.name)}<br><span class="mono note" style="font-weight:400">${fd(s.start,true)}–${fd(s.end,true)}</span>${i===k?`<br><span class="tag now">${T("目前","Now")}</span>`:""}${s.onsite?`<br><span class="note" style="font-weight:400">${T("僅限現場，供參考","On-site only, for reference")}</span>`:""}</th>`).join("");
+  const th=C.feeStages.map((s,i)=>`<th class="num">${L(s.name)}<br><span class="mono note" style="font-weight:400">${fd(s.start,true)}–${fd(s.end,true)}</span>${i===k?`<br><span class="tag now">${preOpen()?T(`${fd(s.start,true)}起開放`,`Opens ${fd(s.start,true)}`):T("目前","Now")}</span>`:""}${s.onsite?`<br><span class="note" style="font-weight:400">${T("僅限現場，供參考","On-site only, for reference")}</span>`:""}</th>`).join("");
   return `${head("Registration",T("研討會註冊","Registration"),T("系統依報名當天日期自動判斷早鳥或一般費率；身分決定以新台幣或美金計價。金額屬暫定。","Early-bird or regular rates are applied automatically by date; your category sets the currency. Provisional amounts."))}
   <section style="display:grid;gap:12px"><h3>${T("基本註冊費","Registration fee")} ${tbd()}</h3>
   <div class="tw"><table><thead><tr><th>${T("身分","Category")}</th>${th}</tr></thead><tbody>${C.feeCats.map((c,ci)=>`<tr><td>${L(c)}</td>${C.feeStages.map((s,i)=>`<td class="num${i===k?" cur":""}">${amt(C.feeCur[ci],s.conf[ci])}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
@@ -1823,10 +1841,10 @@ const IDN=[{v:"general",zh:"國內一般",en:"Domestic"},{v:"student",zh:"國內
 const IDX={general:0,student:1,intl:2,intlStudent:3};
 const demoNote=()=>C.apiUrl?"":`<div class="banner info">${T("展示模式：尚未連接後端，資料只會暫存在這個頁面，不會真的送出或寄信。","Demo mode: not connected to the backend; nothing is sent.")}</div>`;
 V.submit=()=>`${head("Registration",T("線上報名","Online registration"),T("論文請先到 Microsoft CMT 投稿，本頁是大會報名。送出後會取得報名流水號並收到確認信，匯款時請在備註欄填寫流水號。","Submit papers on Microsoft CMT first; this page is for registration. You will get a registration number and a confirmation email — put the number in your bank-transfer remarks."))}
-<div class="banner info"><b>${T("要投稿論文？","Submitting a paper?")}</b> ${T("論文一律透過 Microsoft CMT 投稿，請見","All papers are submitted via Microsoft CMT — see")} <a href="#cfp">${T("徵稿與投稿","Call for papers")}</a>。</div>
+<div class="banner info"><b>${T("要投稿論文？","Submitting a paper?")}</b> ${T("論文一律透過 Microsoft CMT 投稿，請見","All papers are submitted via Microsoft CMT — see")} <a href="#cfp">${T("徵稿與投稿","Call for papers")}</a>${T("。",".")}</div>
 ${demoNote()}
 ${tabs("sub",[
- [{zh:"線上報名",en:"Register"},()=>`<form class="form card" id="subForm" novalidate>
+ [{zh:"線上報名",en:"Register"},()=>preOpen()?`<div class="card" style="display:grid;gap:12px;text-align:center;padding:36px 20px"><span class="eyebrow">${T("尚未開放","Not open yet")}</span><h3 style="font-size:1.35rem">${T(`線上報名將於 ${fd(C.feeStages[0].start)} 開放`,`Online registration opens on ${fd(C.feeStages[0].start)}`)}</h3><p class="note">${T("開放後即可在此填寫報名表；早鳥優惠至 "+fd(C.feeStages[0].end)+"。費用可先參考「註冊費用」頁的試算。",`Early-bird rates apply until ${fd(C.feeStages[0].end)}. Meanwhile, see the Fees page to estimate your fee.`)}</p><div class="cta" style="justify-content:center;margin-top:4px"><a class="btn primary" href="#register">${T("查看註冊費用","See fees")}</a></div></div>`:`<form class="form card" id="subForm" novalidate>
   ${stageBanner()}
   <div class="field"><span class="lbl req">${T("1. 身分","1. Category")}</span><div class="seg">${IDN.map((d,i)=>`<label><input type="radio" name="identity" value="${d.v}" ${i===0?"checked":""}><span>${T(d.zh,d.en)}</span></label>`).join("")}</div><span class="hint">${T("國內身分以新台幣計價，國際身分以美金計價。","Domestic: NTD. International: USD.")}</span></div>
   <div class="field"><span class="lbl">${T("2. 基本註冊費","2. Registration fee")}</span><p class="mono" id="sBase" style="font-size:1.1rem"></p></div>
@@ -2183,7 +2201,7 @@ function buildIndex(){
   C.dates.filter(showDate).forEach(d=>add(d.label,`${!isD(d.extendedTo||d.start)?d.start:d.extendedTo?fd(d.extendedTo):range(d.start,d.end)}${d.tbd?T("（暫定）"," (TBC)"):""}`,"home"));
   C.news.forEach(n=>add(L(n.title),`${n.date} ${L(n.text)}`,"home"));
   C.feeCats.forEach((c,ci)=>add(`${L(c)} ${T("基本註冊費","registration fee")}`,C.feeStages.map(st=>`${L(st.name)}（${st.start}～${st.end}）${C.feeCur[ci]} ${st.conf[ci]}`).join("；"),"register"));
-  C.addons.forEach(a=>add(`${T("加選","Add-on")}：${L(a.name)}`,`NTD ${a.fee[0]}／USD ${a.fee[1]}`,"register"));
+  C.addons.forEach(a=>add(`${T("加選","Add-on")}：${L(a.name)}`,a.fee==="stage"?C.feeCats.map((c,ci)=>`${L(c)} ${C.feeCur[ci]} ${(C.feeStages[0].iop||[])[ci]||0}`).join("；"):(a.fee[0]||a.fee[1]?`NTD ${a.fee[0]}／USD ${a.fee[1]}`:T("免費","Free")),"register"));
   add(T("匯款帳戶","Bank details"),C.bank.map(([a,b])=>`${a}：${b}`).join("；"),"register");
   add(T("取消與退費規定","Refund policy"),C.refund,"register");
   add(T("報名流程","How to register"),T("線上報名 → 取得流水號與確認信 → 匯款（備註填流水號）→ 收到繳費確認信","Register online → get your number & email → pay by transfer with the number in remarks → confirmation"),"register");
@@ -2288,6 +2306,7 @@ function render(){
   document.getElementById("menuBtn").setAttribute("aria-label",T("選單","Menu"));
   document.getElementById("hero").innerHTML=cur==="home"?hero():"";
   document.getElementById("app").innerHTML=`<div class="view">${V[cur]()}</div>`;
+  if(innerWidth>700) document.querySelectorAll("details[data-mem]").forEach(d=>d.open=true);
   document.getElementById("foot").innerHTML=`${(()=>{const og=C.organizers,ls=[og[1],og[0],...og.slice(2)].filter(Boolean).flatMap(g=>g.items).filter(x=>x&&x.logo);return ls.length?`<div class="foot-logos">${ls.map(x=>{const im=`<img src="${asset(x.logo)}" alt="${esc(oname(x))}" class="${x.wordmark?"wm":""}">`;return x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(oname(x))}">${im}</a>`:`<span title="${esc(oname(x))}">${im}</span>`;}).join("")}</div>`:"";})()}<div class="foot-org"><div><b>EVENT</b><span>${L(C.title)}</span>${lang==="zh"?`<br>${C.title.en}`:""}</div><div><b>ORGANIZER</b><span>${C.organizers[0].items.map(olink).join(T("、",", "))}</span>${footEn(C.organizers[0])}</div><div><b>HOST</b><span>${C.organizers[1].items.map(olink).join(T("、",", "))}</span>${footEn(C.organizers[1])}</div></div>
    <div>${T("往屆網站：","Past editions: ")}${C.pastSites.map(([y,u])=>`<a href="${u}" target="_blank" rel="noopener">${y}</a>`).join(T("　"," · "))}</div>`;
   document.getElementById("footEnd").innerHTML=`<div class="mono">© ${C.year} ${C.short}</div><img class="foot-logo" src="${asset("images/logo/hanzt-logo.webp")}" alt="HANZT ${C.year}" width="1274" height="360" loading="lazy">`;
