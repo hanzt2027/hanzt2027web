@@ -598,6 +598,8 @@ footer .wrap+.wrap{margin-top:12px}
 /* v54 committee names + visa */
 ul.names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6em,1fr));gap:6px 14px}
 ul.names li{white-space:nowrap}
+ul.names.wide{grid-template-columns:repeat(auto-fill,minmax(19em,1fr));gap:8px 18px}
+ul.names.wide li{white-space:normal;line-height:1.45}
 .visa-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
 .visa-cats a{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px 16px;transition:border-color .2s}
 .visa-cats a:hover{border-color:var(--accent)}
@@ -726,8 +728,8 @@ const CONFIG = {
     [
       {zh:"出版", en:"Publication"},
       {
-        zh: "規劃中：會後擬向期刊 Fuel 或 International Journal of Hydrogen Energy 申請特刊（Special Issue），並規劃 IOP 會議論文集；確定後另行公告。",
-        en: "Planned: a special issue in Fuel or the International Journal of Hydrogen Energy, and IOP conference proceedings. Details will be announced once confirmed."
+        zh: "規劃中：特刊目標期刊為 Fuel（特刊申請審核中）與 Fuel Cells（Wiley），並出版 IOP Publishing 會議論文集（Scopus 收錄）；確定後另行公告。",
+        en: "Planned: special issues in Fuel (proposal under review) and Fuel Cells (Wiley), plus IOP Publishing conference proceedings (Scopus-indexed). Details will be announced once confirmed."
       }
     ]
   ],
@@ -785,8 +787,8 @@ const CONFIG = {
       cat: "cfp",
       title: {zh:"徵稿資訊公布", en:"Call for papers announced"},
       text: {
-        zh: "本屆投稿領域為 A. 氫能與燃料電池、B. 應用能源系統、C. 永續科技，投稿將透過 Microsoft CMT 系統進行（開放時間另行公告）。摘要截止 2027/2/28，學生論文競賽截止 2027/3/15。",
-        en: "Topic areas: A. H2 & Fuel Cell, B. Applied Energy System, C. Technology for Sustainability. Submissions will be handled through Microsoft CMT (opening date to be announced). Abstract deadline: 28 Feb 2027; student competition: 15 Mar 2027."
+        zh: "本屆投稿領域為 A. 氫能與燃料電池、B. 應用能源系統、C. 永續科技，投稿將透過 Microsoft CMT 系統進行（開放時間另行公告）。摘要截止 2027/2/1，學生論文競賽截止 2027/2/15。",
+        en: "Topic areas: A. H2 & Fuel Cell, B. Applied Energy System, C. Technology for Sustainability. Submissions will be handled through Microsoft CMT (opening date to be announced). Abstract deadline: 1 Feb 2027; student competition: 15 Feb 2027."
       }
     },
     {
@@ -902,10 +904,10 @@ const CONFIG = {
     [{zh:"論文委員會主任委員", en:"Paper Committee Chair"}, "陳永松", ""],
     [{zh:"論文審查召集人", en:"Review Committee Chairs"}, "陳震宇、黃文堯", ""],
     [{zh:"籌備委員會主席", en:"Organizing Chair"}, "何若丹", ""],
-    [{zh:"議程委員會主席", en:"Program Chair"}, "洪翰帝", ""],
-    [{zh:"財務主席", en:"Finance Chairs"}, "蔡欣凌、何侑霖", ""],
-    [{zh:"出版主席", en:"Publication Chair"}, "柯諾貢", ""],
-    [{zh:"公關主席", en:"Publicity Chairs"}, "鄭仁豪、陳穎星、張晉發", ""]
+    [{zh:"議程委員會主席", en:"Program Chairs"}, "洪翰帝、蔡欣凌", ""],
+    [{zh:"財務主席", en:"Finance Chairs"}, "鄭沅沅、何侑霖", ""],
+    [{zh:"出版主席", en:"Publication Chairs"}, "鄭仁豪、柯諾貢", ""],
+    [{zh:"公關主席", en:"Chairs of Public Relations"}, "陳穎星、張晉發", ""]
   ],
   workgroups: [
     [
@@ -924,6 +926,12 @@ const CONFIG = {
     ["財務組", "Pan、蔡欣凌 Cinny", "經費規劃與核銷"]
   ],
   members: [
+    [
+      {zh:"國際指導委員", en:"International Steering Committee"},
+      "Prof. William L. Roberts, King Abdullah Science and Technology, Saudi Arabia；Prof. Mohammed Farid, University of Auckland, New Zealand；Prof. Ryoichi Kurose, Kyoto University, Japan；Prof. Agata Mlonka-Mędrala, AGH University of Krakow, Poland；Prof. Robert Malina, Hasselt University, Belgium；Prof. Penjit Srinophakun, Kasetsart University, Thailand；Prof. Lavi Rizki Zuhal, Bandung Institute of Technology, Indonesia；Prof. Tiegang Fang, North Carolina State University, USA；Prof. Adi Surjosatyo, University of Indonesia, Indonesia；Prof. Akhmad Faruq Alhikami, Universitas Islam Malang, Indonesia；Prof. Rex Demafelis, University of the Philippines Los Banos, Philippines；Dr. J. Ryšavý, VŠB – Technical University of Ostrava, Czech Republic；Dr. Jakub Čespiva, VŠB – Technical University of Ostrava, Czech Republic；Prof. Hiew Mun Poon, The University of Nottingham Malaysia, Malaysia；Prof. Hunyn Thanh Cong, VNUHCM-University of Technology, Vietnam；Prof. Wen Tong Chong, University of Malaya, Malaysia；Prof. Herman Saputro, Universitas Sebelas Maret, Indonesia；Prof. Rizalinda De Leon, University of the Philippines Diliman, Philippines；Prof. Michael Angelo B. Promentilla, De La Salle University, Philippines；Prof. Tiong Sieh Kiong, University Tenaga National, Malaysia；Prof. Hong Duc Thong, VNUHCM-University of Technology, Vietnam；Prof. Yong Tae Kang, Korea University, Korea；Prof. Seo Jeong Gil, Hanyang University, Korea；Prof. Naoya Sakoda, Kyushu University, Japan；Prof. Viet Dung Duong, VNU Hanoi, Vietnam；Prof. Lee Hwei Voon, University of Malaya, Malaysia；Prof. Hasanuzzaman, University of Malaya, Malaysia；Prof. Hwai Chyuan Ong, Sunway University, Malaysia；Prof. Meng Choung Chiong, UCSI University, Malaysia；Prof. Van Man Tran, VNUHCM-University of Science, Vietnam；Prof. Sureewan Sittijunda, Mahidol University, Thailand；Prof. Bernard Saw Lip Huat, University Tunku Abdul Rahman, Malaysia；Prof. Bryan G. Alamani, University of the Philippines Diliman, Philippines；Prof. David Alique, Rey Juan Carlos University, Spain；Prof. Satya Sekhar Bhogilla, Indian Institute of Technology, Jammu, India；Prof. Yusuf Wibisono, University of Brawijaya, Indonesia；Prof. Mani Sarathy, King Abdullah Science and Technology, Saudi Arabia；Prof. Panji Prawisudha, Bandung Institute of Technology, Indonesia；Prof. KwangKook Jeong, Arkansas State University, USA；Prof. Kok Hoe Wong, University of Southampton Malaysia, Malaysia；Prof. Nutchapon Chiarasumran, Kasetsart University, Thailand；Prof. Gianfranco Scribano, University of Nottingham Malaysia, Malaysia；Prof. Maythee Saisriyoot, Kasetsart University, Thailand；Prof. Abhishek L. Pillai, Kyoto University, Japan；Prof. Chungen Yin, Aalborg University, Denmark；Prof. Abdenour Achour, Nanjing Tech University, China；Prof. Atthapon Srifa, Mahidol University, Thailand；Prof. Tat-Hien Le, VNUHCM-University of Technology, Vietnam；Prof. Paweena Prapainainar, Kasetsart University, Thailand；Prof. Supareak Praserthdam, Chulalongkorn University, Thailand；Prof. Ukrit Thamma, King Mongkut's University of Technology North Bangkok, Thailand；Prof. Jun Hayashi, Kyoto University, Japan；Prof. Sheila Tobing, University of Indonesia, Indonesia；Prof. Huynh Van Vu, Nha Trang University, Vietnam；Prof. Suyn Gan, The University of Nottingham Malaysia, Malaysia；Prof. Arunachala Mada Kannan, Arizona State University, USA；Prof. Thunyaseth Sethaput, Thammasat University, Thailand；Dr. Thomas Gao, University of NSW, Australia；Prof. Hui Jing Lee, University Tenaga National, Malaysia；Prof. Nugroho Agung Pambudi, Universitas Sebelas Maret, Indonesia；Prof. Tran Huu Nhan, VNUHCM-University of Technology, Vietnam；Prof. Ngo Khanh Hieu, VNUHCM-University of Technology, Vietnam；Prof. Kathleen Aviso, De La Salle University, Philippines；Dr. Hai Hung Pham, Vin University, Vietnam；Prof. Karl Ezra Pilario, University of the Philippines Diliman, Philippines",
+      {list:true}
+    ],
+    [{zh:"技術委員", en:"Conference Technical Committee"}, "穆和德、杜黃山、阮福後、黃利、艾承齊、承勝"],
     [
       {zh:"籌備委員", en:"Organizing Committee"},
       "方冠榮、王丞浩、王宜達、王金燦、王誠佑、王錫福、白益豪、石蕙菱、江姿萱、吳建勳、吳振利、李其源、李宜庭、李勝偉、李鈞函、沈家傑、沈頌欽、周哲平、林大偉、林若蓁、林振生、林煒淳、施孟鎧、洪翊軒、洪逸明、胡毓忠、翁芳柏、張文昇、張宏宜、張美濙、張烔堡、張崴縉、許聖彥、郭俊賢、陳永松、陳建仲、陳致源、陳朝光、陳道星、陳嘉鴻、陳維新、陳震宇、陳燦耀、曾重仁、曾鵬庭、黃治文、黃振康、黃崇能、黃崧任、楊永欽、楊昌中、楊政晁、楊添福、楊錫杭、廖學隆、管衍德、趙裕、潘正堂、潘詠庭、蔡文蔭、蔡宇洲、蔡麗端、蕭逢祥、謝曉星、簡瑞與、闕志哲、鐘國濱"
@@ -1009,6 +1017,7 @@ const CONFIG = {
       name: {zh:"產業論壇與論文發表", en:"Industrial talks & papers"},
       items: [
         ["08:00", "08:30", "break", {zh:"報到", en:"Registration"}, ""],
+        ["08:00", "17:00", "paper", {zh:"海報發表（全天）", en:"Poster session (all day)"}, "SAC"],
         ["08:30", "08:40", "ceremony", {zh:"開幕", en:"Opening"}, ""],
         ["08:40", "10:10", "forum", {zh:"產業演講 1", en:"Industrial talk 1"}, "第一演講室|First Seminar Room"],
         ["08:40", "10:10", "paper", {zh:"口頭發表", en:"Oral presentations"}, "第二演講室|Second Seminar Room"],
@@ -1024,7 +1033,6 @@ const CONFIG = {
           {zh:"口頭發表", en:"Oral presentations"},
           "第二演講室、第三演講室|Second & Third Seminar Rooms"
         ],
-        ["13:00", "15:00", "paper", {zh:"海報發表", en:"Poster session"}, "SAC"],
         ["13:00", "15:00", "paper", {zh:"學生論文競賽", en:"Student competition"}, ""],
         ["15:00", "15:20", "break", {zh:"茶敘交流", en:"Tea break & networking"}, ""],
         ["15:20", "17:00", "forum", {zh:"產業演講 4", en:"Industrial talk 4"}, "第一演講室|First Seminar Room"],
@@ -1035,7 +1043,6 @@ const CONFIG = {
           {zh:"口頭發表", en:"Oral presentations"},
           "第二演講室、第三演講室|Second & Third Seminar Rooms"
         ],
-        ["15:20", "17:00", "paper", {zh:"海報發表", en:"Poster session"}, "SAC"],
         ["15:20", "17:00", "paper", {zh:"學生論文競賽", en:"Student competition"}, ""],
         ["17:30", "21:00", "social", {zh:"VIP 晚宴（受邀貴賓）", en:"VIP dinner (by invitation)"}, ""]
       ]
@@ -1082,14 +1089,14 @@ const CONFIG = {
       start: "2027-01-15",
       end: "2027-04-15",
       conf: [4300, 3600, 200, 150, 5000],
-      iop: [3200, 2400, 30, 50, 3200]
+      iop: [3900, 3900, 120, 120, 3900]
     },
     {
       name: {zh:"一般報名", en:"Regular"},
       start: "2027-04-16",
       end: "2027-06-16",
       conf: [5000, 4000, 230, 180, 6000],
-      iop: [3000, 2500, 20, 50, 3000]
+      iop: [3900, 3900, 120, 120, 3900]
     },
     {
       name: {zh:"現場報名", en:"On-site"},
@@ -1097,7 +1104,7 @@ const CONFIG = {
       end: "2027-06-20",
       onsite: true,
       conf: [5500, 4500, 250, 200, 7000],
-      iop: [3500, 3000, 30, 50, 3500]
+      iop: [3900, 3900, 120, 120, 3900]
     }
   ],
   addons: [
@@ -1112,19 +1119,19 @@ const CONFIG = {
     {
       cat: {zh:"論文發表注意事項", en:"Presenting"},
       items: [
-        ["學生論文競賽的發表時間？", "〔待填〕發表時間與報到規定"],
-        ["一般論文的發表時間？", "〔待填〕發表時間"],
-        ["海報如何張貼？", "〔待填〕海報列印、張貼與拆除規定"],
-        ["評分標準是什麼？", "〔待填〕學生論文與海報競賽評分比例"]
+        [{zh:"學生論文競賽的發表時間？", en:"When do student competition presentations take place?"}, "〔待填〕發表時間與報到規定"],
+        [{zh:"一般論文的發表時間？", en:"When are regular papers presented?"}, "〔待填〕發表時間"],
+        [{zh:"海報如何張貼？", en:"How do I put up my poster?"}, "〔待填〕海報列印、張貼與拆除規定"],
+        [{zh:"評分標準是什麼？", en:"How are presentations judged?"}, "〔待填〕學生論文與海報競賽評分比例"]
       ]
     },
     {
       cat: {zh:"投稿", en:"Submitting"},
       items: [
-        ["可以用英文投稿嗎？", "〔待填〕投稿語言規定"],
-        ["摘要字數限制？", "〔待填〕摘要字數限制"],
-        ["一定要用大會範本嗎？", "〔待填〕範本使用規定"],
-        ["無法出席怎麼辦？", "〔待填〕代理發表規定"]
+        [{zh:"可以用英文投稿嗎？", en:"Can I submit in English?"}, "〔待填〕投稿語言規定"],
+        [{zh:"摘要字數限制？", en:"Is there a word limit for abstracts?"}, "〔待填〕摘要字數限制"],
+        [{zh:"一定要用大會範本嗎？", en:"Must I use the conference template?"}, "〔待填〕範本使用規定"],
+        [{zh:"無法出席怎麼辦？", en:"What if I cannot attend?"}, "〔待填〕代理發表規定"]
       ]
     },
     {
@@ -1161,8 +1168,8 @@ const CONFIG = {
         [
           {zh:"費用怎麼計算？", en:"How are fees calculated?"},
           {
-            zh: "系統依報名當天日期自動判斷早鳥或一般費率：基本註冊費依身分而定，再加上勾選的海報、一般論文、學生競賽或 IOP 出版費用。可先用「註冊」頁的費用試算器估算。",
-            en: "The early-bird or regular rate is applied automatically by your registration date: the registration fee depends on your category, plus any add-ons (poster, oral paper, student competition, IOP publication). Use the fee calculator on the Registration page."
+            zh: "系統依報名當天日期自動判斷早鳥（1/15–4/15）、一般或現場費率，基本註冊費依身分而定。海報、口頭發表與學生論文競賽不另收費，只有勾選 IOP 出版需加收費用。可先用「註冊」頁的費用試算器估算。",
+            en: "The early-bird (15 Jan–15 Apr), regular or on-site rate is applied automatically by your registration date, and the registration fee depends on your category. Posters, oral papers and the student competition are free; only IOP publication costs extra. Use the fee calculator on the Registration page."
           }
         ]
       ]
@@ -1196,8 +1203,7 @@ const CONFIG = {
     ["國際會議廳", "64 席", "委員會議、口頭發表（一）"],
     ["第二演講室", "157 席", "口頭發表（二）"],
     ["第三演講室", "124 席", "口頭發表（三）"],
-    ["SAC 教室（5 間）", "", "學生論文競賽"],
-    ["走廊", "", "海報發表"],
+    ["SAC 教室（5 間）", "", "學生論文競賽、海報發表（6/19 全天）"],
     ["多功能大廳", "", "報到、午餐、學生休息區、廠商攤位"]
   ],
   transport: [
@@ -1557,7 +1563,7 @@ V.info=()=>`${head("About",T("會議資訊","Conference information"),`${prange(
 <section style="display:grid;gap:16px"><h3>${T("大會組織架構","Organization")}</h3><p class="note">${T("實際名單以正式公告為準。","Subject to official announcement.")}</p>
  <div class="grid3">${C.committeeKey.map(([r,n,o])=>`<div class="card"><span class="eyebrow">${L(r)}</span><p style="font-weight:700;margin-top:6px">${n}</p>${o?`<p class="note">${o}</p>`:""}</div>`).join("")}</div></section>
 <section style="display:grid;gap:16px"><h3>${T("籌備工作小組","Working groups")}</h3><div class="tw"><table><thead><tr><th>${T("組別","Group")}</th><th>${T("負責人","Lead")}</th><th>${T("主要工作","Responsibilities")}</th></tr></thead><tbody>${C.workgroups.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div></section>
-${C.members.map(([g,ns])=>`<section style="display:grid;gap:12px"><h3>${L(g)}<span class="note" style="font-weight:500;margin-left:10px">${ns.split("、").filter(Boolean).length} ${T("位","members")}</span></h3><div class="card"><ul class="names">${ns.split("、").filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul></div></section>`).join("")}`;
+${C.members.map(([g,ns,o])=>{const sep=o&&o.list?"；":"、",arr=ns.split(sep).filter(Boolean);return `<section style="display:grid;gap:12px"><h3>${L(g)}<span class="note" style="font-weight:500;margin-left:10px">${arr.length} ${T("位","members")}</span></h3><div class="card"><ul class="names${o&&o.list?" wide":""}">${arr.map(x=>`<li>${x}</li>`).join("")}</ul></div></section>`;}).join("")}`;
 
 function agendaDay(day){
   const names={keynote:T("大會演講","Plenary"),forum:T("產業演講","Industrial talk"),paper:T("論文發表","Papers"),break:T("報到／休息","Break"),social:T("餐敘","Social"),ceremony:T("典禮","Ceremony")};
@@ -1957,7 +1963,7 @@ async function api(p){
 }
 const DMEAL={l18:"出席",l19:"出席",d18:"非受邀",d19:"出席"};
 const demo={seq:3,rows:[
-  {serial:"HZ27-0001",createdAt:"2027-01-20 10:12",name:"王小明",affiliation:"示範大學",position:"教授",email:"demo@example.com",phone:"0912-345-678",identity:"國內一般",currency:"NTD",stage:"早鳥報名",items:[{name:"基本註冊費",amount:4300},{name:"一般論文發表",amount:500},{name:"IOP 會議論文集出版",amount:2000}],total:6800,addonText:"一般論文、IOP",titles:"一般論文 #12：示範論文題目",payment:"待核對",paidAt:"",note:"",formAt:"2027-01-25 09:30",payDate:"2027-01-24",payAmount:"6800",payRef:"12345",payProof:"#",check:"自動比對通過，請核對是否入帳",meals:DMEAL,diet:"葷食",allergy:"",receiptTitle:"示範大學",taxId:"12345678"},
+  {serial:"HZ27-0001",createdAt:"2027-01-20 10:12",name:"王小明",affiliation:"示範大學",position:"教授",email:"demo@example.com",phone:"0912-345-678",identity:"國內一般",currency:"NTD",stage:"早鳥報名",items:[{name:"基本註冊費",amount:4300},{name:"一般論文發表",amount:0},{name:"IOP 會議論文集出版",amount:3900}],total:8200,addonText:"一般論文、IOP",titles:"一般論文 #12：示範論文題目",payment:"待核對",paidAt:"",note:"",formAt:"2027-01-25 09:30",payDate:"2027-01-24",payAmount:"6800",payRef:"12345",payProof:"#",check:"自動比對通過，請核對是否入帳",meals:DMEAL,diet:"葷食",allergy:"",receiptTitle:"示範大學",taxId:"12345678"},
   {serial:"HZ27-0002",createdAt:"2027-01-22 15:40",name:"Jane Doe",affiliation:"Example University",position:"PhD student",email:"jane@example.com",phone:"+1 555 0100",identity:"國際學生",currency:"USD",stage:"早鳥報名",items:[{name:"Registration",amount:150},{name:"Poster competition",amount:20}],total:170,addonText:"海報",titles:"海報：Sample poster",payment:"已繳費",paidAt:"2027-02-01 09:00",note:"",proof:"#",nationality:"United States",invite:"已附 2027-02-01 09:00",formAt:"2027-01-28 21:10",payDate:"2027-01-27",payAmount:"US$170",payRef:"FT2701",payProof:"#",check:"自動比對通過，請核對是否入帳",meals:{l18:"出席",l19:"不出席",d18:"非受邀",d19:"出席"},diet:"清真",allergy:"Peanuts"},
   {serial:"HZ27-0003",createdAt:"2027-01-23 11:05",name:"陳同學",affiliation:"示範科大",position:"碩士生",email:"chen@example.com",phone:"0987-000-111",identity:"國內學生",currency:"NTD",stage:"早鳥報名",items:[{name:"基本註冊費",amount:3600}],total:3600,addonText:"",titles:"",payment:"需處理",paidAt:"",note:"",formAt:"2027-01-26 14:02",payDate:"2027-01-26",payAmount:"3000",payRef:"67890",payProof:"#",check:"金額不符：應繳 NT$ 3,600，表單填 NT$ 3,000；學生身分但沒有上傳學生證明",meals:DMEAL,diet:"蛋奶素",allergy:""}
 ]};
