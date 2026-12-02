@@ -33,7 +33,7 @@
 :root{
   --bg:#f3f6f8; --surface:#ffffff; --sunk:#e8eef3; --ink:#0d1b2a; --muted:#566576; --line:#d5dee6; --line-strong:#b6c4d1;
   --accent:#0f5bd8; --accent-ink:#ffffff; --flame:#1e9be8; --warn:#b26a00; --ok:#1e7f4f; --bad:#b4372f;
-  --c-keynote:#1747c4; --c-forum:#7a4bc0; --c-paper:#139fc4; --c-break:#8a96a3; --c-social:#b26a00; --c-ceremony:#1e7f4f;
+  --c-keynote:#1747c4; --c-forum:#7a4bc0; --c-paper:#139fc4; --c-break:#8a96a3; --c-social:#b26a00; --c-ceremony:#1e7f4f; --c-tour:#0f766e;
   --serif:"Poppins","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --mono:"Poppins","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
@@ -649,6 +649,27 @@ html.hz-gated body>*:not(#hz-gate):not(script):not(style){visibility:hidden!impo
 #hz-gate .g-soon{font-size:clamp(1.1rem,3vw,1.5rem);font-weight:700;color:#0b2e59;margin:14px 0 0}
 #hz-gate .g-foot{padding:14px 16px 20px;text-align:center;font-size:.9rem;color:#33475b}
 #hz-gate .g-foot a{color:#0b2e59}
+/* v80 fixes */
+.lang,.search-btn kbd{white-space:nowrap}
+html[lang="en"] nav.main{flex-wrap:nowrap}
+html[lang="en"] nav.main a,html[lang="en"] .dd-btn{padding:7px 7px;font-size:.84rem}
+@media (max-width:1400px){html[lang="en"] .search-btn kbd{display:none}}
+@media (max-width:1180px){html[lang="en"] .search-btn .lbl{display:none}}
+a[href^="mailto:"]{white-space:nowrap}
+dd{min-width:0}
+.nobr{white-space:nowrap}
+.mapbox{background:#eef2f6}
+.visa-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.visa-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.visa-steps,.visa-cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.visa-steps,.visa-cats{grid-template-columns:1fr}}
+.grid-pk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.grid-pk>*{grid-column:span 2}
+.grid-pk>*:nth-last-child(-n+2):nth-child(3n+1),.grid-pk>*:nth-last-child(-n+2):nth-child(3n+1)~*{grid-column:span 3}
+@media (max-width:900px){.grid-pk{grid-template-columns:1fr 1fr}.grid-pk>*,.grid-pk>*:nth-last-child(-n+2):nth-child(3n+1),.grid-pk>*:nth-last-child(-n+2):nth-child(3n+1)~*{grid-column:auto}.grid-pk>*:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:560px){.grid-pk{grid-template-columns:1fr}}
+@media (min-width:1000px){.kv-main .cta{flex-wrap:nowrap}.kv-main .cta .btn{white-space:nowrap}}
+@media (max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.tabs>*{flex:0 0 auto}}
 </style>
 </head>
 <body>
@@ -686,7 +707,7 @@ const CONFIG = {
   end: "2027-06-19",
   openTime: "09:00",
   period: {start:"2027-06-17", end:"2027-06-20"},
-  heroKicker: "HYDROGEN | CLEAN ENERGY | NET-ZERO",
+  heroKicker: "HYDROGEN | CLEAN ENERGY | NET‑ZERO",
   tagline: ["Many paths", "One net zero future"],
   contributions: {
     title: {zh:"誠摯邀請投稿", en:"Invitation and Call for Contributions"},
@@ -911,19 +932,50 @@ const CONFIG = {
   ],
   workgroups: [
     [
-      "籌辦小組 Chair／Co-Chair",
+      {zh:"籌辦小組 Chair／Co-Chair", en:"Organizing team Chair / Co-Chair"},
       "林哲愷 Jhe-Kai Lin（Chair）、Rusdan Aditya Aji Nugroho（Co-Chair）",
-      "承辦單位燃料與燃燒實驗室籌辦小組召集與統籌"
+      {zh:"承辦單位燃料與燃燒實驗室籌辦小組召集與統籌", en:"Leads and coordinates the host lab's organizing team"}
     ],
-    ["議程與場地組", "Pan、蔡欣凌 Cinny、陳穎星 Danny", "議程安排、場地商借與配置"],
-    ["海報組", "Tan Phat Truong、Nguyen Phuc Hau", "大會海報設計"],
-    ["網站組", "Harry Wibowo Ruani、鄭仁豪 Roy", "大會網站建置與更新"],
-    ["期刊專刊組", "Rusdan Aditya Aji Nugroho、Agung Cahyono", "期刊特刊與會議論文集"],
-    ["文宣與攤位組", "林哲愷、Rusdan Aditya Aji Nugroho、陳穎星 Danny", "旗幟、大會手冊、名牌、紀念品、餐點、攤位與海報架"],
-    ["報名與金流組", "何侑霖 Jack、Taqi Arrafi", "註冊費、贊助方案與線上付款"],
-    ["交通與住宿組", "Do Hoang Son、Nguyen Viet Thang、Muhammad Azmi", "交通、簽證與住宿資訊"],
-    ["晚宴組", "陳穎星 Danny", "大會晚宴與 VIP 晚宴"],
-    ["財務組", "Pan、蔡欣凌 Cinny", "經費規劃與核銷"]
+    [
+      {zh:"議程與場地組", en:"Program & venue"},
+      "洪翰帝、蔡欣凌、陳穎星",
+      {zh:"議程安排、場地商借與配置", en:"Program planning, venue booking and layout"}
+    ],
+    [
+      {zh:"海報組", en:"Poster design"},
+      "Tan Phat Truong、Nguyen Phuc Hau",
+      {zh:"大會海報設計", en:"Conference poster design"}
+    ],
+    [
+      {zh:"網站組", en:"Website"},
+      "Harry Wibowo Ruani、鄭仁豪",
+      {zh:"大會網站建置與更新", en:"Builds and updates the conference website"}
+    ],
+    [
+      {zh:"期刊專刊組", en:"Journal special issue"},
+      "Rusdan Aditya Aji Nugroho、Agung Cahyono",
+      {zh:"期刊特刊與會議論文集", en:"Journal special issues and conference proceedings"}
+    ],
+    [
+      {zh:"文宣與攤位組", en:"Publicity & booths"},
+      "林哲愷、Rusdan Aditya Aji Nugroho、陳穎星",
+      {
+        zh: "旗幟、大會手冊、名牌、紀念品、餐點、攤位與海報架",
+        en: "Banners, programme book, name badges, merchandise, catering, booths and poster stands"
+      }
+    ],
+    [
+      {zh:"報名與金流組", en:"Registration & payment"},
+      "何侑霖、Taqi Arrafi",
+      {zh:"註冊費、贊助方案與線上付款", en:"Registration fees, sponsorship packages and online payment"}
+    ],
+    [
+      {zh:"交通與住宿組", en:"Travel & accommodation"},
+      "Do Hoang Son、Nguyen Viet Thang、Muhammad Azmi",
+      {zh:"交通、簽證與住宿資訊", en:"Transport, visa and accommodation information"}
+    ],
+    [{zh:"晚宴組", en:"Dinners"}, "陳穎星", {zh:"大會晚宴與 VIP 晚宴", en:"Conference banquet and VIP dinner"}],
+    [{zh:"財務組", en:"Finance"}, "洪翰帝、蔡欣凌", {zh:"經費規劃與核銷", en:"Budget planning and reimbursement"}]
   ],
   members: [
     [
@@ -1018,7 +1070,7 @@ const CONFIG = {
       items: [
         ["08:00", "08:30", "break", {zh:"報到", en:"Registration"}, ""],
         ["08:00", "17:00", "paper", {zh:"海報發表（全天）", en:"Poster session (all day)"}, "SAC"],
-        ["08:30", "08:40", "ceremony", {zh:"開幕", en:"Opening"}, ""],
+        ["08:30", "08:40", "ceremony", {zh:"第二天開場", en:"Day 2 opening"}, ""],
         ["08:40", "10:10", "forum", {zh:"產業演講 1", en:"Industrial talk 1"}, "第一演講室|First Seminar Room"],
         ["08:40", "10:10", "paper", {zh:"口頭發表", en:"Oral presentations"}, "第二演講室|Second Seminar Room"],
         ["10:10", "10:30", "break", {zh:"茶敘交流", en:"Tea break & networking"}, ""],
@@ -1050,7 +1102,7 @@ const CONFIG = {
     {
       day: "2027-06-20",
       name: {zh:"實驗室參訪", en:"Lab tour"},
-      items: [["09:00", "12:00", "social", {zh:"實驗室參訪", en:"Lab tour"}, ""]]
+      items: [["09:00", "12:00", "tour", {zh:"實驗室參訪", en:"Lab tour"}, ""]]
     }
   ],
   papers: {
@@ -1079,32 +1131,31 @@ const CONFIG = {
     {zh:"一般人士（學研／業界）", en:"Domestic"},
     {zh:"學生（需附證明）", en:"Domestic student"},
     {zh:"國際一般", en:"International"},
-    {zh:"國際學生", en:"International student"},
-    {zh:"產業論壇／其他", en:"Industrial forum / Other"}
+    {zh:"國際學生", en:"International student"}
   ],
-  feeCur: ["NTD", "NTD", "USD", "USD", "NTD"],
+  feeCur: ["NTD", "NTD", "USD", "USD"],
   feeStages: [
     {
       name: {zh:"早鳥報名", en:"Early bird"},
       start: "2027-01-15",
       end: "2027-04-15",
-      conf: [4300, 3600, 200, 150, 5000],
-      iop: [3900, 3900, 120, 120, 3900]
+      conf: [4300, 3600, 200, 150],
+      iop: [3900, 3900, 120, 120]
     },
     {
       name: {zh:"一般報名", en:"Regular"},
       start: "2027-04-16",
       end: "2027-06-16",
-      conf: [5000, 4000, 230, 180, 6000],
-      iop: [3900, 3900, 120, 120, 3900]
+      conf: [5000, 4000, 230, 180],
+      iop: [3900, 3900, 120, 120]
     },
     {
       name: {zh:"現場報名", en:"On-site"},
       start: "2027-06-17",
       end: "2027-06-20",
       onsite: true,
-      conf: [5500, 4500, 250, 200, 7000],
-      iop: [3900, 3900, 120, 120, 3900]
+      conf: [5500, 4500, 250, 200],
+      iop: [3900, 3900, 120, 120]
     }
   ],
   addons: [
@@ -1199,12 +1250,36 @@ const CONFIG = {
     }
   ],
   floors: [
-    ["第一演講室", "232 席", "開幕典禮、主題演講、產業演講"],
-    ["國際會議廳", "64 席", "委員會議、口頭發表（一）"],
-    ["第二演講室", "157 席", "口頭發表（二）"],
-    ["第三演講室", "124 席", "口頭發表（三）"],
-    ["SAC 教室（5 間）", "", "學生論文競賽、海報發表（6/19 全天）"],
-    ["多功能大廳", "", "報到、午餐、學生休息區、廠商攤位"]
+    [
+      {zh:"第一演講室", en:"First Seminar Room"},
+      {zh:"232 席", en:"232 seats"},
+      {zh:"開幕典禮、主題演講、產業演講", en:"Opening ceremony, keynotes, industrial talks"}
+    ],
+    [
+      {zh:"國際會議廳", en:"International Room"},
+      {zh:"64 席", en:"64 seats"},
+      {zh:"委員會議、口頭發表（一）", en:"Committee meetings, oral session 1"}
+    ],
+    [
+      {zh:"第二演講室", en:"Second Seminar Room"},
+      {zh:"157 席", en:"157 seats"},
+      {zh:"口頭發表（二）", en:"Oral session 2"}
+    ],
+    [
+      {zh:"第三演講室", en:"Third Seminar Room"},
+      {zh:"124 席", en:"124 seats"},
+      {zh:"口頭發表（三）", en:"Oral session 3"}
+    ],
+    [
+      {zh:"SAC 教室（5 間）", en:"SAC rooms (5)"},
+      "",
+      {zh:"學生論文競賽、海報發表（6/19 全天）", en:"Student competition; posters (all day, 19 June)"}
+    ],
+    [
+      {zh:"多功能大廳", en:"Multifunctional Hall"},
+      "",
+      {zh:"報到、午餐、學生休息區、廠商攤位", en:"Registration, lunch, student lounge, exhibition booths"}
+    ]
   ],
   transport: [
     [
@@ -1272,51 +1347,126 @@ const CONFIG = {
   hotels: [
     [
       "台南遠東香格里拉 Shangri-La's Far Eastern 5★",
-      "會場對面，約 0.5–0.8 km，步行 7–12 分鐘",
-      "1 人 NT$3,300–5,000／2 人 NT$3,500–5,500"
+      {zh:"會場對面，約 0.5–0.8 km，步行 7–12 分鐘", en:"Across from the venue, about 0.5–0.8 km, 7–12 min walk"},
+      {zh:"1 人 NT$3,300–5,000／2 人 NT$3,500–5,500", en:"Single NT$3,300–5,000 / Double NT$3,500–5,500"}
     ],
-    ["成大會館 Academy Hotel 3★", "成大勝利校區內，步行 2–5 分鐘", "1 人 NT$4,510–4,950／2 人 NT$5,390"],
-    ["台南大飯店 Hotel Tainan 4★", "0.8–1.1 km，步行 11–15 分鐘", "1 人 NT$2,300–2,600／2 人 NT$2,800–3,100"],
-    ["禧榕軒大飯店 Grand Banyan Hotel 5★", "0.9–1.2 km，步行 12–16 分鐘", "1 人 NT$3,200–4,500／2 人 NT$3,200–5,000"],
+    [
+      "成大會館 Academy Hotel 3★",
+      {zh:"成大勝利校區內，步行 2–5 分鐘", en:"On NCKU Sheng-Li Campus, 2–5 min walk"},
+      {zh:"1 人 NT$4,510–4,950／2 人 NT$5,390", en:"Single NT$4,510–4,950 / Double NT$5,390"}
+    ],
+    [
+      "台南大飯店 Hotel Tainan 4★",
+      {zh:"0.8–1.1 km，步行 11–15 分鐘", en:"0.8–1.1 km, 11–15 min walk"},
+      {zh:"1 人 NT$2,300–2,600／2 人 NT$2,800–3,100", en:"Single NT$2,300–2,600 / Double NT$2,800–3,100"}
+    ],
+    [
+      "禧榕軒大飯店 Grand Banyan Hotel 5★",
+      {zh:"0.9–1.2 km，步行 12–16 分鐘", en:"0.9–1.2 km, 12–16 min walk"},
+      {zh:"1 人 NT$3,200–4,500／2 人 NT$3,200–5,000", en:"Single NT$3,200–4,500 / Double NT$3,200–5,000"}
+    ],
     [
       "路徒行旅 台南成大館 Roaders Hotel Tainan ChengDa 3★",
-      "0.9–1.2 km，步行 12–16 分鐘",
-      "1 人 NT$1,000–1,800／2 人 NT$1,200–2,000"
+      {zh:"0.9–1.2 km，步行 12–16 分鐘", en:"0.9–1.2 km, 12–16 min walk"},
+      {zh:"1 人 NT$1,000–1,800／2 人 NT$1,200–2,000", en:"Single NT$1,000–1,800 / Double NT$1,200–2,000"}
     ],
-    ["長悅旅棧 Changyu Hotel 3★", "1.2–1.5 km，步行 16–20 分鐘", "1 人 NT$1,800–2,800／2 人 NT$2,000–3,200"],
-    ["台南富信大飯店 Tainan Fushin Hotel 4★", "1.5–1.8 km，步行 20–25 分鐘", "1 人 NT$7,700／2 人 NT$7,700–8,800"],
-    ["赤崁璽樓 Provintia Hotel 3★", "1.5–1.8 km，步行 20–25 分鐘", "1 人 NT$1,800–2,500／2 人 NT$2,000–3,000"],
-    ["台南晶英酒店 Silks Place Tainan 5★", "2.5–3 km，計程車 8–12 分鐘", "1 人 NT$3,500–5,000／2 人 NT$3,500–5,500"],
-    ["台南煙波大飯店 Lakeshore Hotel Tainan 4★", "2.5–3 km，計程車 8–12 分鐘", "1 人 NT$2,800–4,000／2 人 NT$2,800–4,500"],
-    ["台南老爺行旅 The Place Tainan 4★", "3.5–4 km，計程車 10–15 分鐘", "1 人 NT$2,500–3,500／2 人 NT$2,800–4,000"],
-    ["台邦商旅 Taipung Suites 4★", "4–5 km，計程車 12–15 分鐘", "1 人 NT$2,500–3,500／2 人 NT$2,800–4,000"],
-    ["福爾摩沙遊艇酒店 Formosa Yacht Resort 5★", "6–8 km，計程車 15–20 分鐘", "1 人 NT$3,000–4,500／2 人 NT$3,500–5,000"]
+    [
+      "長悅旅棧 Changyu Hotel 3★",
+      {zh:"1.2–1.5 km，步行 16–20 分鐘", en:"1.2–1.5 km, 16–20 min walk"},
+      {zh:"1 人 NT$1,800–2,800／2 人 NT$2,000–3,200", en:"Single NT$1,800–2,800 / Double NT$2,000–3,200"}
+    ],
+    [
+      "台南富信大飯店 Tainan Fushin Hotel 4★",
+      {zh:"1.5–1.8 km，步行 20–25 分鐘", en:"1.5–1.8 km, 20–25 min walk"},
+      {zh:"1 人 NT$7,700／2 人 NT$7,700–8,800", en:"Single NT$7,700 / Double NT$7,700–8,800"}
+    ],
+    [
+      "赤崁璽樓 Provintia Hotel 3★",
+      {zh:"1.5–1.8 km，步行 20–25 分鐘", en:"1.5–1.8 km, 20–25 min walk"},
+      {zh:"1 人 NT$1,800–2,500／2 人 NT$2,000–3,000", en:"Single NT$1,800–2,500 / Double NT$2,000–3,000"}
+    ],
+    [
+      "台南晶英酒店 Silks Place Tainan 5★",
+      {zh:"2.5–3 km，計程車 8–12 分鐘", en:"2.5–3 km, 8–12 min by taxi"},
+      {zh:"1 人 NT$3,500–5,000／2 人 NT$3,500–5,500", en:"Single NT$3,500–5,000 / Double NT$3,500–5,500"}
+    ],
+    [
+      "台南煙波大飯店 Lakeshore Hotel Tainan 4★",
+      {zh:"2.5–3 km，計程車 8–12 分鐘", en:"2.5–3 km, 8–12 min by taxi"},
+      {zh:"1 人 NT$2,800–4,000／2 人 NT$2,800–4,500", en:"Single NT$2,800–4,000 / Double NT$2,800–4,500"}
+    ],
+    [
+      "台南老爺行旅 The Place Tainan 4★",
+      {zh:"3.5–4 km，計程車 10–15 分鐘", en:"3.5–4 km, 10–15 min by taxi"},
+      {zh:"1 人 NT$2,500–3,500／2 人 NT$2,800–4,000", en:"Single NT$2,500–3,500 / Double NT$2,800–4,000"}
+    ],
+    [
+      "台邦商旅 Taipung Suites 4★",
+      {zh:"4–5 km，計程車 12–15 分鐘", en:"4–5 km, 12–15 min by taxi"},
+      {zh:"1 人 NT$2,500–3,500／2 人 NT$2,800–4,000", en:"Single NT$2,500–3,500 / Double NT$2,800–4,000"}
+    ],
+    [
+      "福爾摩沙遊艇酒店 Formosa Yacht Resort 5★",
+      {zh:"6–8 km，計程車 15–20 分鐘", en:"6–8 km, 15–20 min by taxi"},
+      {zh:"1 人 NT$3,000–4,500／2 人 NT$3,500–5,000", en:"Single NT$3,000–4,500 / Double NT$3,500–5,000"}
+    ]
   ],
   contacts: [
     {
       role: {zh:"大會聯絡人", en:"Conference contact"},
-      name: "國立成功大學 燃料與燃燒實驗室",
+      name: {zh:"國立成功大學 燃料與燃燒實驗室", en:"Fuel & Combustion Laboratory, NCKU"},
       email: "hanzt2027@gmail.com",
-      phone: "+886-6-2757575 分機 63628／63642"
+      phone: {zh:"+886-6-2757575 分機 63628／63642", en:"+886-6-2757575 ext. 63628 / 63642"}
     },
     {role:{zh:"贊助商聯絡人", en:"Sponsorship contact"}, name:"〔待填〕姓名", email:"〔待填〕Email", phone:"〔待填〕電話"}
   ],
   packages: [
-    [{zh:"廣告刊登", en:"Advertising"}, "大會摘要集 A4 全頁廣告一頁", "NTD 30,000"],
-    [{zh:"標準展示", en:"Standard booth"}, "展示攤位＋大會摘要集 A4 全頁廣告", "NTD 60,000"],
-    [{zh:"重點展示", en:"Premium booth"}, "展示攤位＋A4 全頁廣告＋摘要集封面列名（公司名稱或 logo）", "NTD 70,000"],
-    [{zh:"參展加購", en:"Extra staff"}, "參展廠商加購人員（含晚宴）", "NTD 15,000"],
+    [
+      {zh:"廣告刊登", en:"Advertising"},
+      {zh:"大會摘要集 A4 全頁廣告一頁", en:"One full-page A4 advertisement in the abstract book"},
+      "NTD 30,000"
+    ],
+    [
+      {zh:"標準展示", en:"Standard booth"},
+      {zh:"展示攤位＋大會摘要集 A4 全頁廣告", en:"Exhibition booth + full-page A4 advertisement in the abstract book"},
+      "NTD 60,000"
+    ],
+    [
+      {zh:"重點展示", en:"Premium booth"},
+      {
+        zh: "展示攤位＋A4 全頁廣告＋摘要集封面列名（公司名稱或 logo）",
+        en: "Exhibition booth + full-page A4 advertisement + name or logo on the abstract book cover"
+      },
+      "NTD 70,000"
+    ],
+    [
+      {zh:"參展加購", en:"Extra staff"},
+      {zh:"參展廠商加購人員（含晚宴）", en:"Additional staff for exhibitors (banquet included)"},
+      "NTD 15,000"
+    ],
     [
       {zh:"單純贊助", en:"Supporter"},
-      "直接贊助大會經費，公司名稱或 logo 列於網站與摘要集贊助名單（非封面）；每份含 1 人註冊、2 日午餐與 6/18 晚宴",
+      {
+        zh: "直接贊助大會經費，公司名稱或 logo 列於網站與摘要集贊助名單（非封面）；每份含 1 人註冊、2 日午餐與 6/18 晚宴",
+        en: "Direct support for the conference; company name or logo in the sponsor list on the website and in the abstract book (not the cover). Includes 1 registration, lunch on both days and the 18 June banquet."
+      },
       "NTD 20,000"
     ]
   ],
   booth: [
-    ["攤位規格", "2 × 2 m 展示空間；含長桌 1 張、椅子 2 張"],
-    ["攤位權益", "含 2 人註冊、2 日午餐與 6/18 晚宴"],
-    ["網站曝光", "公司名稱或 logo 列於大會網站贊助名單"],
-    ["申請截止", "〔待填〕日期"]
+    [
+      {zh:"攤位規格", en:"Booth size"},
+      {zh:"2 × 2 m 展示空間；含長桌 1 張、椅子 2 張", en:"2 × 2 m space with 1 table and 2 chairs"}
+    ],
+    [
+      {zh:"攤位權益", en:"Benefits"},
+      {zh:"含 2 人註冊、2 日午餐與 6/18 晚宴", en:"2 registrations, lunch on both days and the 18 June banquet"}
+    ],
+    [
+      {zh:"網站曝光", en:"Website exposure"},
+      {zh:"公司名稱或 logo 列於大會網站贊助名單", en:"Company name or logo in the sponsor list on the conference website"}
+    ],
+    [{zh:"申請截止", en:"Application deadline"}, "〔待填〕日期"]
   ],
   h2car: {rules:["〔待填〕競賽日期與地點", "〔待填〕車輛規定", "〔待填〕組別與獎項"], deadline:"〔待填〕報名截止日", schedule:"〔待填〕競賽議程"},
   pastSites: [
@@ -1341,8 +1491,8 @@ const CONFIG = {
     '<div class="g-top"><button type="button" class="g-logo" aria-label="HANZT 2027"><img alt="HANZT 2027" src="' + logo + '"></button></div>' +
     '<div class="g-main"><div class="g-kicker">COMING SOON・網站即將開放</div>' +
     '<h1>2027 氫能與淨零國際研討會</h1>' +
-    '<p class="g-en">International Conference on Hydrogen Application and Net Zero Technologies (HANZT 2027)</p>' +
-    '<p class="g-meta">2027 年 6 月 17–20 日｜國立成功大學光復校區 國際會議廳<br>17–20 June 2027｜NCKU International Conference Building, Tainan, Taiwan</p>' +
+    '<p class="g-en">International Conference on Hydrogen Application and Net Zero Technologies <span style="white-space:nowrap">(HANZT 2027)</span></p>' +
+    '<p class="g-meta"><span style="white-space:nowrap">2027 年 6 月 17–20 日</span>｜<span style="white-space:nowrap">國立成功大學光復校區</span> <span style="white-space:nowrap">國際會議廳</span><br>17–20 June 2027｜NCKU International Conference Building, Tainan, Taiwan</p>' +
     '<div class="g-cd" aria-live="off"><div><b id="gD">--</b><span>天 Days</span></div><div><b id="gH">--</b><span>時 Hours</span></div><div><b id="gM">--</b><span>分 Min</span></div><div><b id="gS">--</b><span>秒 Sec</span></div></div>' +
     '<p class="g-soon" id="gSoon">網站將於 2026 年 12 月 5 日開放<br><small style="font-weight:400">Website opens on 5 December 2026</small></p></div>' +
     '<div class="g-foot">聯絡我們 Contact：<a href="mailto:hanzt2027@gmail.com">hanzt2027@gmail.com</a></div>';
@@ -1383,13 +1533,13 @@ const WK=["日","一","二","三","四","五","六"],WKE=["Sun","Mon","Tue","Wed
 function fd(s,short){const d=D(s);return lang==="en"?`${WKE[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}${short?"":", "+d.getFullYear()}`:`${short?"":d.getFullYear()+"/"}${d.getMonth()+1}/${d.getDate()}（${WK[d.getDay()]}）`;}
 const isD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
 const showDate=d=>{const a=d.extendedTo||d.start;return !isD(a)||state(a,d.end)!=="past";};
-const cmtBtn=(primary)=>C.cmt&&C.cmt.submitUrl?`<a class="btn${primary?" primary":""}" href="${esc(C.cmt.submitUrl)}" target="_blank" rel="noopener">${T("前往 CMT 投稿","Submit on CMT")}</a>`:`<span class="btn" aria-disabled="true">CMT submission link coming soon</span>`;
+const cmtBtn=(primary)=>C.cmt&&C.cmt.submitUrl?`<a class="btn${primary?" primary":""}" href="${esc(C.cmt.submitUrl)}" target="_blank" rel="noopener">${T("前往 CMT 投稿","Submit on CMT")}</a>`:`<span class="btn" aria-disabled="true">${T("CMT 投稿連結即將開放","CMT submission link coming soon")}</span>`;
 const sightsHtml=()=>`<section style="display:grid;gap:14px"><h3>${T("台南旅遊","Around Tainan")}</h3><div class="grid4">${C.sights.map(([z,e,d])=>`<div class="card" style="display:grid;gap:10px">${ph(T("景點照片","Photo"))}<h3>${T(z,e)}</h3><p class="note">${d}</p></div>`).join("")}</div></section>`;
 const oname=x=>typeof x==="string"?x:L(x.name);
 const footEn=g=>{if(lang!=="zh")return"";const e=g.items.map(x=>x&&typeof x.name==="object"?x.name.en:"").filter(Boolean);return e.length?`<br>${esc(e.join(" / "))}`:"";};
 const olink=x=>x&&x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${oname(x)}</a>`:oname(x);
 const prange=()=>{const P=C.period||{start:C.start,end:C.end};return range(P.start,P.end);};
-const range=(a,b)=>b&&b!==a?`${fd(a)} – ${fd(b,true)}`:fd(a);
+const range=(a,b)=>b&&b!==a?(lang==="en"?`${fd(a,true)} – ${fd(b)}`:`${fd(a)} – ${fd(b,true)}`):fd(a);
 const days=s=>Math.round((D(s)-todayD())/864e5);
 function state(a,b){b=b||a;const t=todayD();if(t>D(b))return"past";if(t>=D(a))return"now";return"up";}
 function stTag(a,b){const s=state(a,b);if(s==="past")return`<span class="tag past">${T("已截止","Closed")}</span>`;if(s==="now")return`<span class="tag now">${T("進行中","Open")}</span>`;return`<span class="tag">${T("倒數 ","in ")}${days(a)}${T(" 天"," days")}</span>`;}
@@ -1527,9 +1677,9 @@ V.home=()=>{
   const f=tabState.news||"all";
   const allNews=C.news.filter(n=>!(C.hideTodo&&/〔待填〕/.test(L(n.title)))).filter(n=>f==="all"||n.cat===f).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.date.localeCompare(a.date));
   const news=tabState.newsAll?allNews:allNews.slice(0,3);
-  const e=D(C.end);e.setDate(e.getDate()+1);
-  const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(C.short)}&dates=${C.start.replace(/-/g,"")}/${iso(e).replace(/-/g,"")}&location=${encodeURIComponent(L(C.venue))}`;
-  const quick=[["cfp","Call for papers",T("徵稿與投稿","Call for papers"),T("投稿主題、CMT 投稿方式、作者須知與範本","Topics, CMT submission, guidelines, templates")],["submit","Register",T("線上報名","Register"),T("報名、繳費、查詢狀態","Register, pay, check status")],["register","Fees",T("註冊費用","Fees"),T("各階段費用與費用試算","Fees by stage and calculator")],["agenda","Program",T("議程","Program"),T("兩日議程與逐篇發表時間","Two-day program and paper slots")],["venue","Travel",T("交通住宿","Travel & venue"),T("交通方式、地圖、住宿與晚宴","Getting there, map, hotels, banquet")],["faq","FAQ","FAQ",T("報名、投稿、費用、交通問答","Common questions")]];
+  const GP=C.period||{start:C.start,end:C.end}, e=D(GP.end);e.setDate(e.getDate()+1);
+  const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(C.short)}&dates=${GP.start.replace(/-/g,"")}/${iso(e).replace(/-/g,"")}&location=${encodeURIComponent(L(C.venue))}`;
+  const quick=[["cfp","Call for papers",T("徵稿與投稿","Call for papers"),T("投稿主題、CMT 投稿方式、作者須知與範本","Topics, CMT submission, guidelines, templates")],["submit","Register",T("線上報名","Register"),T("報名、繳費、查詢狀態","Register, pay, check status")],["register","Fees",T("註冊費用","Fees"),T("各階段費用與費用試算","Fees by stage and calculator")],["agenda","Program",T("議程","Program"),T("6/17–6/20 議程與逐篇發表時間","17–20 June program and paper slots")],["venue","Travel",T("交通住宿","Travel & venue"),T("交通方式、地圖、住宿與晚宴","Getting there, map, hotels, banquet")],["faq","FAQ","FAQ",T("報名、投稿、費用、交通問答","Common questions")]];
   return `
   <section class="section">${head("Important dates",T("重要日程","Important dates"),(C.hideTodo?T("依今天日期自動標示狀態。","Status updates automatically."):T("依今天日期自動標示狀態；標示「暫定」者尚待確認。","Status updates automatically; TBC items are provisional.")))}
     <div class="card rv" style="padding:28px 24px"><ol class="htl" style="--n:${C.dates.filter(showDate).length}">${C.dates.filter(showDate).map(d=>{const a=d.extendedTo||d.start,ok=isD(a),st=ok?state(a,d.end):"up";return`<li class="${st}"><span class="d">${!ok?esc(a):d.extendedTo?`<s>${fd(d.start,true)}</s> → ${fd(d.extendedTo,true)}`:range(d.start,d.end).replace(/^\d{4}\//,"")}</span><span class="l">${L(d.label)}</span><span>${d.tbd?tbd():""} ${ok?stTag(a,d.end):""}</span></li>`}).join("")}</ol></div>
@@ -1562,11 +1712,11 @@ V.info=()=>`${head("About",T("會議資訊","Conference information"),`${prange(
 <section style="display:grid;gap:16px"><h3>${T("核心主題","Core topics")}</h3><div class="grid3">${C.topics.map(g=>`<a class="card rv" href="#cfp"><h3>${L(g.area)}</h3><p class="note">${g.items.map(i=>i[0]+" "+L(i[1])).join("、")}</p></a>`).join("")}</div></section>
 <section style="display:grid;gap:16px"><h3>${T("大會組織架構","Organization")}</h3><p class="note">${T("實際名單以正式公告為準。","Subject to official announcement.")}</p>
  <div class="grid3">${C.committeeKey.map(([r,n,o])=>`<div class="card"><span class="eyebrow">${L(r)}</span><p style="font-weight:700;margin-top:6px">${n}</p>${o?`<p class="note">${o}</p>`:""}</div>`).join("")}</div></section>
-<section style="display:grid;gap:16px"><h3>${T("籌備工作小組","Working groups")}</h3><div class="tw"><table><thead><tr><th>${T("組別","Group")}</th><th>${T("負責人","Lead")}</th><th>${T("主要工作","Responsibilities")}</th></tr></thead><tbody>${C.workgroups.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div></section>
+<section style="display:grid;gap:16px"><h3>${T("籌備工作小組","Working groups")}</h3><div class="tw"><table><thead><tr><th>${T("組別","Group")}</th><th>${T("負責人","Lead")}</th><th>${T("主要工作","Responsibilities")}</th></tr></thead><tbody>${C.workgroups.map(r=>`<tr><td>${L(r[0])}</td><td>${L(r[1])}</td><td>${L(r[2])}</td></tr>`).join("")}</tbody></table></div></section>
 ${C.members.map(([g,ns,o])=>{const sep=o&&o.list?"；":"、",arr=ns.split(sep).filter(Boolean);return `<section style="display:grid;gap:12px"><h3>${L(g)}<span class="note" style="font-weight:500;margin-left:10px">${arr.length} ${T("位","members")}</span></h3><div class="card"><ul class="names${o&&o.list?" wide":""}">${arr.map(x=>`<li>${x}</li>`).join("")}</ul></div></section>`;}).join("")}`;
 
 function agendaDay(day){
-  const names={keynote:T("大會演講","Plenary"),forum:T("產業演講","Industrial talk"),paper:T("論文發表","Papers"),break:T("報到／休息","Break"),social:T("餐敘","Social"),ceremony:T("典禮","Ceremony")};
+  const names={keynote:T("大會演講","Plenary"),forum:T("產業演講","Industrial talk"),paper:T("論文發表","Papers"),break:T("報到／休息","Break"),social:T("餐敘","Social"),ceremony:T("典禮","Ceremony"),tour:T("參訪","Tour")};
   const now=new Date(), isToday=iso(todayD())===day.day, hm=`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
   const groups=[]; day.items.forEach(it=>{const g=groups.find(x=>x.a===it[0]&&x.b===it[1]); if(g) g.list.push(it); else groups.push({a:it[0],b:it[1],list:[it]});});
   const wl=w=>{w=L(w)||"";const p=String(w).split("|");return p.length>1?T(p[0],p[1]):w;};
@@ -1580,17 +1730,16 @@ function agendaDay(day){
   }).join("")}</div>`;
 }
 function paperTable(list){
-  const mine=store.get("hefc-mine",[]);
-  return `<div class="tw"><table><thead><tr><th style="width:40px"><span class="note">★</span></th><th>${T("編號","ID")}</th><th>${T("時間","Time")}</th><th>${T("題目","Title")}</th><th>${T("作者","Authors")}</th><th>${T("地點","Room")}</th></tr></thead><tbody>${list.map(r=>`<tr data-paper="${r[0]}" data-search="${esc(r.join(" ").toLowerCase())}"><td><button class="star" data-star="${r[0]}" aria-pressed="${mine.includes(r[0])}" aria-label="${T("加入我的場次","Add to my schedule")}">★</button></td><td class="mono">${r[0]}</td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody></table></div>`;
+  return `<div class="tw"><table><thead><tr><th>${T("編號","ID")}</th><th>${T("時間","Time")}</th><th>${T("題目","Title")}</th><th>${T("作者","Authors")}</th><th>${T("地點","Room")}</th></tr></thead><tbody>${list.map(r=>`<tr data-paper="${r[0]}" data-search="${esc(r.join(" ").toLowerCase())}"><td class="mono">${r[0]}</td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody></table></div>`;
 }
 V.agenda=()=>`${head("Program",T("議程資訊","Program"),T("6/17 報到、6/18 主題演講、6/19 產業論壇與論文發表、6/20 實驗室參訪。議程為暫定版本，以大會最新公告為準。","17 Jun registration, 18 Jun keynotes, 19 Jun industrial talks & papers, 20 Jun lab tour. Provisional."))}
-<div class="toolbar"><input type="search" id="agSearch" placeholder="${T("搜尋論文編號、題目、作者或講者","Search by ID, title, author or speaker")}" aria-label="search"><button class="chip" id="mineOnly" aria-pressed="false">★ ${T("只看我的場次","My schedule only")}</button>${linkBtn(C.links.agendaPdf,T("下載議程 PDF","Program PDF"))}</div>
+<div class="toolbar"><input type="search" id="agSearch" placeholder="${T("搜尋論文編號、題目、作者或講者","Search by ID, title, author or speaker")}" aria-label="search">${linkBtn(C.links.agendaPdf,T("下載議程 PDF","Program PDF"))}</div>
 <div id="agWrap">${tabs("agenda",[
  ...C.agenda.map(d=>{const md=`${+d.day.slice(5,7)}/${+d.day.slice(8,10)}`;return [{zh:`${md} ${d.name.zh}`,en:`${md} ${d.name.en}`},()=>`<p class="note">${fd(d.day)}</p>`+agendaDay(d)];}),
  [{zh:"一般論文發表",en:"Oral papers"},()=>paperTable(C.papers.oral)],
  [{zh:"學生論文競賽",en:"Student competition"},()=>paperTable(C.papers.student)],
  [{zh:"海報競賽",en:"Posters"},()=>paperTable(C.papers.poster)]
-])}</div><p class="note">${T("★ 標記的場次只存在你這台裝置的瀏覽器裡。","Starred sessions are saved in this browser only.")}</p>`;
+])}</div>`;
 
 V.speakers=()=>`${head("Featured speakers",T("大會講者","Plenary speakers"),T(`大會演講・${fd((C.agenda.find(d=>d.items.some(x=>x[2]==="keynote"))||C.agenda[0]).day)}`,`Plenary · ${fd((C.agenda.find(d=>d.items.some(x=>x[2]==="keynote"))||C.agenda[0]).day)}`))}
 ${C.hideTodo&&!C.keynotes.some(k=>!/〔待填〕/.test(k.name))?`<p class="note tba">${T("大會講者將於近期公布。","Plenary speakers will be announced soon.")}</p>`:""}<div class="grid2">${C.keynotes.filter(k=>!(C.hideTodo&&/〔待填〕/.test(k.name))).map(k=>`<div class="card rv"><div class="person">${ph(T("講者照片","Photo"))}<div style="min-width:0"><span class="eyebrow">${k.time.slice(11)}・${fd(k.time.slice(0,10),true)}</span><h3 style="margin-top:4px">${k.name}</h3><p class="note">${k.org}</p><p style="margin-top:8px;font-weight:700">${k.title}</p><p class="note" style="margin-top:4px">${T("引言人","Chair")}：${k.chair}</p></div></div>
@@ -1670,8 +1819,8 @@ function updateCalc(){
 }
 
 /* ---------- 線上報名 ---------- */
-const IDN=[{v:"general",zh:"國內一般",en:"Domestic"},{v:"student",zh:"國內學生",en:"Domestic student"},{v:"intl",zh:"國際一般（USD）",en:"International (USD)"},{v:"intlStudent",zh:"國際學生（USD）",en:"International student (USD)"},{v:"industry",zh:"產業論壇／其他",en:"Industrial forum / Other"}];
-const IDX={general:0,student:1,intl:2,intlStudent:3,industry:4};
+const IDN=[{v:"general",zh:"國內一般",en:"Domestic"},{v:"student",zh:"國內學生",en:"Domestic student"},{v:"intl",zh:"國際一般（USD）",en:"International (USD)"},{v:"intlStudent",zh:"國際學生（USD）",en:"International student (USD)"}];
+const IDX={general:0,student:1,intl:2,intlStudent:3};
 const demoNote=()=>C.apiUrl?"":`<div class="banner info">${T("展示模式：尚未連接後端，資料只會暫存在這個頁面，不會真的送出或寄信。","Demo mode: not connected to the backend; nothing is sent.")}</div>`;
 V.submit=()=>`${head("Registration",T("線上報名","Online registration"),T("論文請先到 Microsoft CMT 投稿，本頁是大會報名。送出後會取得報名流水號並收到確認信，匯款時請在備註欄填寫流水號。","Submit papers on Microsoft CMT first; this page is for registration. You will get a registration number and a confirmation email — put the number in your bank-transfer remarks."))}
 <div class="banner info"><b>${T("要投稿論文？","Submitting a paper?")}</b> ${T("論文一律透過 Microsoft CMT 投稿，請見","All papers are submitted via Microsoft CMT — see")} <a href="#cfp">${T("徵稿與投稿","Call for papers")}</a>。</div>
@@ -1793,6 +1942,8 @@ function initSubmit(){
 function initManage(){
   const v=document.getElementById("verForm"); if(!v) return;
   v.addEventListener("submit",async e=>{e.preventDefault();
+    const miss=[[vSerial,T("報名流水號","Registration number")],[vEmail,"Email"]].filter(([el])=>!el.value.trim()).map(([,n])=>n);
+    if(miss.length){showMsg("verMsg",false,T("請補齊：","Please fill in: ")+miss.join(T("、",", ")));(miss[0]===T("報名流水號","Registration number")?vSerial:vEmail).focus();return;}
     const btn=v.querySelector("button[type=submit]"); document.getElementById("verMsg").innerHTML=`<p class="note">${T("查詢中，約需 5～10 秒…","Looking up… this can take 5–10 seconds")}</p>`;
     try{const r=await busy(btn,T("查詢中…","Looking up…"),()=>api({action:"lookup",serial:vSerial.value.trim().toUpperCase(),email:vEmail.value.trim()})); if(!r.ok) throw new Error(r.error||T("查無資料","Not found"));
       document.getElementById("verMsg").innerHTML=""; document.getElementById("manageArea").innerHTML=recordCard(r.record);}
@@ -1802,7 +1953,7 @@ function initManage(){
 
 V.faq=()=>`${head("FAQ",T("常見問題","Frequently asked questions"),T("依主題整理報名、投稿、系統操作與交通的常見問題，可用上方搜尋框找關鍵字。","Questions on registration, submission, the online system and travel. Use the search box to filter."))}
 <div class="toolbar"><input type="search" id="faqSearch" placeholder="${T("搜尋問題","Search questions")}" aria-label="search"></div>
-<div class="faq" style="display:grid;gap:28px">${C.faq.map(g=>`<section class="faq-cat"><h3 style="margin-bottom:10px">${L(g.cat)}</h3><div class="list">${g.items.map(([q,a])=>`<details data-search="${esc((L(q)+" "+L(a)).toLowerCase())}"><summary>${L(q)}</summary><div><p>${L(a)}</p></div></details>`).join("")}</div></section>`).join("")}</div>
+<div class="faq" style="display:grid;gap:28px">${C.faq.filter(g=>g.items.some(([q,a])=>!(C.hideTodo&&/〔待填〕/.test(L(a))||!String(L(a)).trim()))).map(g=>`<section class="faq-cat"><h3 style="margin-bottom:10px">${L(g.cat)}</h3><div class="list">${g.items.filter(([q,a])=>!(C.hideTodo&&/〔待填〕/.test(L(a))||!String(L(a)).trim())).map(([q,a])=>`<details data-search="${esc((L(q)+" "+L(a)).toLowerCase())}"><summary>${L(q)}</summary><div><p>${L(a)}</p></div></details>`).join("")}</div></section>`).join("")}</div>
 <p class="note">${T("沒有找到答案？請到「聯絡與贊助」頁聯絡大會。","Can't find it? Contact us.")}</p>`;
 
 V.venue=()=>`${head("Travel, stay & venue",T("交通、住宿與會場","Travel, stay & venue"),T("會場位置與地圖、晚宴地點、各種交通方式、樓層配置與建議住宿。","Venue and map, banquet, how to get here, floor plan and hotels."))}
@@ -1811,10 +1962,10 @@ V.venue=()=>`${head("Travel, stay & venue",T("交通、住宿與會場","Travel,
  <div class="mapbox"><p class="note">${T("地圖載入中；若沒有顯示，請按下方按鈕開啟 Google 地圖。","Loading map. If it doesn't appear, use the button below.")}</p><iframe title="${T("會場位置地圖","Venue map")}" src="https://www.google.com/maps?q=${encodeURIComponent(C.mapQuery)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
  <div class="cta" style="margin-top:0"><a class="btn primary" href="${C.mapsUrl}" target="_blank" rel="noopener">${T("在 Google 地圖開啟","Open in Google Maps")}</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(C.mapQuery)}" target="_blank" rel="noopener">${T("規劃路線","Get directions")}</a></div></section>
 <section style="display:grid;gap:14px"><h3>${T("會場空間","Rooms")}</h3><p class="note">${T("實際動線與教室安排以會前公告為準。","Final room assignments will be announced.")}</p>
- <div class="tw"><table><thead><tr><th>${T("場地","Room")}</th><th>${T("座位","Seats")}</th><th>${T("用途","Use")}</th></tr></thead><tbody>${C.floors.map(([f,d,r])=>`<tr><td>${f}</td><td>${d}</td><td>${Array.isArray(r)?r.join("、"):r}</td></tr>`).join("")}</tbody></table></div>
+ <div class="tw"><table><thead><tr><th>${T("場地","Room")}</th><th>${T("座位","Seats")}</th><th>${T("用途","Use")}</th></tr></thead><tbody>${C.floors.map(([f,d,r])=>`<tr><td>${L(f)}</td><td>${L(d)}</td><td>${Array.isArray(r)?r.map(L).join(T("、",", ")):L(r)}</td></tr>`).join("")}</tbody></table></div>
  <div class="grid2">${ph(T("樓層平面圖","Floor plan"),"（建議 1600×1000）")}${ph(T("校園地圖","Campus map"),"（建議 1600×1000）")}</div></section>
 <section style="display:grid;gap:14px"><h3>${T("交通資訊","Getting there")}</h3><div class="grid3">${C.transport.map(([h,d,chk])=>`<div class="card"><h3>${L(h)}</h3><p class="note">${L(d)}</p>${chk?`<p style="margin-top:6px"><span class="tag tbd">${T("步行時間待確認","walk time TBC")}</span></p>`:""}</div>`).join("")}</div></section>
-<section style="display:grid;gap:14px"><h3>${T("建議住宿","Hotels")}</h3><div class="tw"><table><thead><tr><th>${T("名稱","Hotel")}</th><th>${T("距離","Distance")}</th><th>${T("備註","Notes")}</th></tr></thead><tbody>${C.hotels.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div><p class="note">${T("實際房價與空房以各飯店公告為準。","Rates subject to each hotel.")}</p></section>
+<section style="display:grid;gap:14px"><h3>${T("建議住宿","Hotels")}</h3><div class="tw"><table><thead><tr><th>${T("名稱","Hotel")}</th><th>${T("距離","Distance")}</th><th>${T("備註","Notes")}</th></tr></thead><tbody>${C.hotels.map(r=>`<tr><td>${L(r[0])}</td><td>${L(r[1])}</td><td>${L(r[2])}</td></tr>`).join("")}</tbody></table></div><p class="note">${T("實際房價與空房以各飯店公告為準。","Rates subject to each hotel.")}</p></section>
 ${(C.sights&&C.sights.length)?sightsHtml():""}`;
 
 const VISA=[
@@ -1895,10 +2046,10 @@ ${tabs("car",[
 ])}`;
 
 V.contact=()=>`${head("Contact & sponsorship",T("聯絡與贊助","Contact & sponsorship"),T("大會與贊助聯絡窗口，以及參展、廣告與贊助方案。","Contacts, exhibition, advertising and sponsorship packages."))}
-<div class="grid2">${(C.hideTodo&&!C.contacts.some(c=>!/〔待填〕/.test(c.email))?`<div class="card rv"><span class="eyebrow">${T("大會信箱","Conference email")}</span><dl class="kv" style="margin-top:10px"><dt>Email</dt><dd id="ceMain"><a href="mailto:hanzt2027@gmail.com">hanzt2027@gmail.com</a></dd><button class="copy" data-copy="ceMain">${T("複製","Copy")}</button></dl></div>`:"")}${C.contacts.filter(c=>!(C.hideTodo&&/〔待填〕/.test(c.email))).map((c,ci)=>`<div class="card rv"><span class="eyebrow">${L(c.role)}</span><h3 style="margin-top:6px">${c.name}</h3><dl class="kv" style="margin-top:10px"><dt>Email</dt><dd id="ce${ci}">${c.email}</dd><button class="copy" data-copy="ce${ci}">${T("複製","Copy")}</button><dt>${T("電話","Phone")}</dt><dd id="cp${ci}" class="mono">${c.phone}</dd><button class="copy" data-copy="cp${ci}">${T("複製","Copy")}</button></dl></div>`).join("")}</div>
+<div class="grid2">${(C.hideTodo&&!C.contacts.some(c=>!/〔待填〕/.test(c.email))?`<div class="card rv"><span class="eyebrow">${T("大會信箱","Conference email")}</span><dl class="kv" style="margin-top:10px"><dt>Email</dt><dd id="ceMain"><a href="mailto:hanzt2027@gmail.com">hanzt2027@gmail.com</a></dd><button class="copy" data-copy="ceMain">${T("複製","Copy")}</button></dl></div>`:"")}${C.contacts.filter(c=>!(C.hideTodo&&/〔待填〕/.test(c.email))).map((c,ci)=>`<div class="card rv"><span class="eyebrow">${L(c.role)}</span><h3 style="margin-top:6px">${L(c.name)}</h3><dl class="kv" style="margin-top:10px"><dt>Email</dt><dd id="ce${ci}">${c.email}</dd><button class="copy" data-copy="ce${ci}">${T("複製","Copy")}</button><dt>${T("電話","Phone")}</dt><dd id="cp${ci}" class="mono">${L(c.phone)}</dd><button class="copy" data-copy="cp${ci}">${T("複製","Copy")}</button></dl></div>`).join("")}</div>
 <section style="display:grid;gap:16px"><h3>${T("參展與贊助方案","Sponsorship packages")} ${tbd()}</h3>
-<div class="grid3">${C.packages.map(([n,d,p])=>`<div class="card rv"><span class="eyebrow">${L(n)}</span><p class="mono" style="font-size:1.2rem;margin-top:6px">${p}</p><p class="note" style="margin-top:6px">${d}</p></div>`).join("")}</div>
-<div class="tw"><table><tbody>${C.booth.map(([a,b])=>`<tr><th style="width:160px">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table></div>
+<div class="grid-pk">${C.packages.map(([n,d,p])=>`<div class="card rv"><span class="eyebrow">${L(n)}</span><p class="mono" style="font-size:1.2rem;margin-top:6px">${L(p)}</p><p class="note" style="margin-top:6px">${L(d)}</p></div>`).join("")}</div>
+<div class="tw"><table><tbody>${C.booth.map(([a,b])=>`<tr><th style="width:160px">${L(a)}</th><td>${L(b)}</td></tr>`).join("")}</tbody></table></div>
 <div class="dl">${linkBtn(C.links.sponsorForm,T("下載贊助辦法與申請表","Sponsorship form"),true)}</div></section>
 ${spList().length?`<section style="display:grid;gap:16px"><h3>${T("贊助夥伴","Sponsors")}</h3>${marquee()}</section>`:""}`;
 
@@ -1969,7 +2120,7 @@ const demo={seq:3,rows:[
 ]};
 async function demoApi(p){
   await new Promise(r=>setTimeout(r,300));
-  const IDZ={general:"國內一般",student:"國內學生",intl:"國際一般",intlStudent:"國際學生",industry:"產業論壇／其他"};
+  const IDZ={general:"國內一般",student:"國內學生",intl:"國際一般",intlStudent:"國際學生"};
   switch(p.action){
     case "register":{
       const cat=IDX[p.identity]??0, r=calcReg(cat,p.addons||[]); const serial="HZ27-"+String(++demo.seq).padStart(4,"0");
@@ -2050,13 +2201,13 @@ function buildIndex(){
   C.transport.forEach(([h,d])=>add(`${T("交通","Transport")}：${L(h)}`,L(d),"venue"));
   C.hotels.forEach(h=>add(`${T("住宿","Hotel")}：${h[0]}`,`${h[1]}｜${h[2]}`,"venue"));
   C.floors.forEach(([f,d,r])=>add(`${T("會場","Room")} ${f}`,`${d}｜${Array.isArray(r)?r.join("、"):r}`,"venue"));
-  C.contacts.forEach(c=>add(L(c.role),`${c.name}｜${c.email}｜${c.phone}`,"contact"));
+  C.contacts.forEach(c=>add(L(c.role),`${L(c.name)}｜${c.email}｜${L(c.phone)}`,"contact"));
   C.packages.forEach(([n,d,pr])=>add(`${T("贊助方案","Package")}：${L(n)}`,`${d}｜${pr}`,"contact"));
   C.booth.forEach(([a,b])=>add(a,b,"contact"));
   C.committeeKey.forEach(([r,n,o])=>add(`${L(r)} ${n}`,o,"info"));
   C.members.forEach(([g,ns])=>add(L(g),ns,"info"));
   VISA.forEach(v=>add(`${T("簽證","Visa")}：${L(v.h)}`,L(v.p).replace(/<[^>]+>/g,""),"visa"));
-  C.workgroups.forEach(([g,n,w])=>add(`${g}（${n}）`,w,"info"));
+  C.workgroups.forEach(([g,n,w])=>add(`${L(g)}（${L(n)}）`,L(w),"info"));
   if(C.showH2Car) add(T("氫能車競賽","H₂ car contest"),C.h2car.rules.join("；"),"h2car");
   return I;
 }
@@ -2132,13 +2283,13 @@ function render(){
   const cur=current();
   const navA=([k,n])=>`<a href="#${k}" ${k===cur?'aria-current="page"':""}>${L(n)}</a>`;
   document.getElementById("nav").innerHTML=NAV.map(x=>Array.isArray(x)?navA(x):`<div class="dd${x.items.some(i=>i[0]===cur)?" active":""}"><button type="button" class="dd-btn" aria-expanded="false">${L(x.group)}<span class="car" aria-hidden="true">▾</span></button><div class="dd-menu">${x.items.map(navA).join("")}</div></div>`).join("");
-  document.getElementById("langBtn").textContent=lang==="en"?"中文":"EN";
+  document.getElementById("langBtn").textContent=lang==="en"?"中文":"EN"; document.documentElement.lang=lang==="en"?"en":"zh-Hant";
   const sb=document.getElementById("searchBtn"); sb.querySelector(".lbl").textContent=T("搜尋","Search"); sb.setAttribute("aria-label",T("搜尋網站","Search the site"));
   document.getElementById("menuBtn").setAttribute("aria-label",T("選單","Menu"));
   document.getElementById("hero").innerHTML=cur==="home"?hero():"";
   document.getElementById("app").innerHTML=`<div class="view">${V[cur]()}</div>`;
-  document.getElementById("foot").innerHTML=`${(()=>{const og=C.organizers,ls=[og[1],og[0],...og.slice(2)].filter(Boolean).flatMap(g=>g.items).filter(x=>x&&x.logo);return ls.length?`<div class="foot-logos">${ls.map(x=>{const im=`<img src="${asset(x.logo)}" alt="${esc(oname(x))}" class="${x.wordmark?"wm":""}">`;return x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(oname(x))}">${im}</a>`:`<span title="${esc(oname(x))}">${im}</span>`;}).join("")}</div>`:"";})()}<div class="foot-org"><div><b>EVENT</b><span>${L(C.title)}</span>${lang==="zh"?`<br>${C.title.en}`:""}</div><div><b>ORGANIZER</b><span>${C.organizers[0].items.map(olink).join("、")}</span>${footEn(C.organizers[0])}</div><div><b>HOST</b><span>${C.organizers[1].items.map(olink).join("、")}</span>${footEn(C.organizers[1])}</div></div>
-   <div>${T("往屆網站","Past editions")}：${C.pastSites.map(([y,u])=>`<a href="${u}" target="_blank" rel="noopener">${y}</a>`).join("　")}</div>`;
+  document.getElementById("foot").innerHTML=`${(()=>{const og=C.organizers,ls=[og[1],og[0],...og.slice(2)].filter(Boolean).flatMap(g=>g.items).filter(x=>x&&x.logo);return ls.length?`<div class="foot-logos">${ls.map(x=>{const im=`<img src="${asset(x.logo)}" alt="${esc(oname(x))}" class="${x.wordmark?"wm":""}">`;return x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(oname(x))}">${im}</a>`:`<span title="${esc(oname(x))}">${im}</span>`;}).join("")}</div>`:"";})()}<div class="foot-org"><div><b>EVENT</b><span>${L(C.title)}</span>${lang==="zh"?`<br>${C.title.en}`:""}</div><div><b>ORGANIZER</b><span>${C.organizers[0].items.map(olink).join(T("、",", "))}</span>${footEn(C.organizers[0])}</div><div><b>HOST</b><span>${C.organizers[1].items.map(olink).join(T("、",", "))}</span>${footEn(C.organizers[1])}</div></div>
+   <div>${T("往屆網站：","Past editions: ")}${C.pastSites.map(([y,u])=>`<a href="${u}" target="_blank" rel="noopener">${y}</a>`).join(T("　"," · "))}</div>`;
   document.getElementById("footEnd").innerHTML=`<div class="mono">© ${C.year} ${C.short}</div><img class="foot-logo" src="${asset("images/logo/hanzt-logo.webp")}" alt="HANZT ${C.year}" width="1274" height="360" loading="lazy">`;
   if(cur==="home"){startBubbles();startTilt();startCountdown();startParallax();}
   if(cur==="register"){const fc=document.getElementById("fcCat");if(fc)fc.addEventListener("input",updateCalc);document.querySelectorAll(".fcAdd").forEach(b=>b.addEventListener("change",updateCalc));updateCalc();}
@@ -2204,10 +2355,10 @@ function markTodos(){
   const pill=document.getElementById("todoPill");pill.hidden=!n;pill.textContent=T(`本頁還有 ${n} 處待填`,`${n} items to fill on this page`);
 }
 function initAgenda(){
-  const s=document.getElementById("agSearch"), m=document.getElementById("mineOnly");
-  const apply=()=>{const q=s.value.toLowerCase().trim(), only=m.getAttribute("aria-pressed")==="true", mine=store.get("hefc-mine",[]);
-    document.querySelectorAll("#agWrap [data-search]").forEach(r=>{r.hidden=!((!q||r.dataset.search.includes(q))&&(!only||(r.dataset.paper&&mine.includes(r.dataset.paper))||(!r.dataset.paper&&!only)));});};
-  s.addEventListener("input",apply); m.onclick=()=>{m.setAttribute("aria-pressed",m.getAttribute("aria-pressed")!=="true");apply();};
+  const s=document.getElementById("agSearch"); if(!s) return;
+  const apply=()=>{const q=s.value.toLowerCase().trim();
+    document.querySelectorAll("#agWrap [data-search]").forEach(r=>{r.hidden=!(!q||r.dataset.search.includes(q));});};
+  s.addEventListener("input",apply);
 }
 window.addEventListener("hashchange",()=>{let h="";try{h=location.hash.slice(1);}catch(e){} if(validView(h)&&h!==route) go(h);});
 document.addEventListener("click",e=>{
