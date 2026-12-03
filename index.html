@@ -1844,7 +1844,7 @@ V.submit=()=>`${head("Registration",T("線上報名","Online registration"),T("�
 <div class="banner info"><b>${T("要投稿論文？","Submitting a paper?")}</b> ${T("論文一律透過 Microsoft CMT 投稿，請見","All papers are submitted via Microsoft CMT — see")} <a href="#cfp">${T("徵稿與投稿","Call for papers")}</a>${T("。",".")}</div>
 ${demoNote()}
 ${tabs("sub",[
- [{zh:"線上報名",en:"Register"},()=>`<form class="form card" id="subForm" novalidate>
+ [{zh:"線上報名",en:"Register"},()=>preOpen()?`<div class="card" style="display:grid;gap:12px;text-align:center;padding:36px 20px"><span class="eyebrow">${T("尚未開放","Not open yet")}</span><h3 style="font-size:1.35rem">${T(`線上報名將於 ${fd(C.feeStages[0].start)} 開放`,`Online registration opens on ${fd(C.feeStages[0].start)}`)}</h3><p class="note">${T("開放後即可在此填寫報名表；早鳥優惠至 "+fd(C.feeStages[0].end)+"。費用可先參考「註冊費用」頁的試算。",`Early-bird rates apply until ${fd(C.feeStages[0].end)}. Meanwhile, see the Fees page to estimate your fee.`)}</p><div class="cta" style="justify-content:center;margin-top:4px"><a class="btn primary" href="#register">${T("查看註冊費用","See fees")}</a></div></div>`:`<form class="form card" id="subForm" novalidate>
   ${stageBanner()}
   <div class="field"><span class="lbl req">${T("1. 身分","1. Category")}</span><div class="seg">${IDN.map((d,i)=>`<label><input type="radio" name="identity" value="${d.v}" ${i===0?"checked":""}><span>${T(d.zh,d.en)}</span></label>`).join("")}</div><span class="hint">${T("國內身分以新台幣計價，國際身分以美金計價。","Domestic: NTD. International: USD.")}</span></div>
   <div class="field"><span class="lbl">${T("2. 基本註冊費","2. Registration fee")}</span><p class="mono" id="sBase" style="font-size:1.1rem"></p></div>
