@@ -1523,7 +1523,7 @@ const CONFIG = {
 </script>
 <script id="hz-app">/* ============================ 程式（一般不需修改） ============================ */
 /* ---------- 預告頁：12/5 前顯示；工作人員連點左上角 logo 10 次進入（不記憶，每次開啟都要點） ---------- */
-(function(){ return; /* 已正式開放：預告頁停用 */
+(function(){ return; /* 2026-12-05 起正式開放：預告頁停用（要再啟用就刪掉這個 return;） */
   var OPEN_AT = "2026-12-05T00:00:00+08:00";   // 倒數目標（台灣時間）。時間到仍停在預告頁，正式開放請上傳移除預告頁的新版
   var html = document.documentElement; html.classList.add("hz-gated");
   try{[].forEach.call(document.body.children,function(el){if(el.tagName!=="SCRIPT"&&el.tagName!=="STYLE"){el.setAttribute("inert","");el.setAttribute("aria-hidden","true");el.setAttribute("data-hz-inert","");}});}catch(e){}
@@ -1588,12 +1588,13 @@ function state(a,b){b=b||a;const t=todayD();if(t>D(b))return"past";if(t>=D(a))re
 function stTag(a,b){const s=state(a,b);if(s==="past")return`<span class="tag past">${T("已截止","Closed")}</span>`;if(s==="now")return`<span class="tag now">${T("進行中","Open")}</span>`;return`<span class="tag">${T("倒數 ","in ")}${days(a)}${T(" 天"," days")}</span>`;}
 const tbd=()=>`<span class="tag tbd">${T("暫定","TBC")}</span>`;
 const ph=(what,size)=>`<div class="ph"><span><b>〔待填〕${T("放圖","Image")}：${what}</b>${size||""}</span></div>`;
-const linkBtn=(url,label,primary)=>url?`<a class="btn${primary?" primary":""}" href="${url}" target="_blank" rel="noopener">${label}</a>`:`<span class="btn" aria-disabled="true">${label}・${T("準備中","Coming soon")}</span>`;
+const linkBtn=(url,label,primary)=>url?`<a class="btn${primary?" primary":""}" href="${url}" ${/^downloads\//.test(url)?"download":`target="_blank" rel="noopener"`}>${label}</a>`:`<span class="btn" aria-disabled="true">${label}・${T("準備中","Coming soon")}</span>`;
 const head=(eb,h,p)=>`<div class="head rv"><span class="eyebrow">${eb}</span><h2>${h}</h2>${p?`<p>${p}</p>`:""}</div>`;
 const tabState={}; let timers=[]; let rafId=0;
 
+const TAB_DEFAULT={};
 function tabs(id,list){
-  const cur=Math.min(tabState[id]??0,list.length-1);
+  const cur=Math.min(tabState[id]??(TAB_DEFAULT[id]??0),list.length-1);
   return `<div class="tabgroup"><div class="tabs" role="tablist">${list.map((t,i)=>`<button role="tab" aria-selected="${i===cur}" data-tabs="${id}" data-i="${i}">${L(t[0])}</button>`).join("")}</div>${list.map((t,i)=>`<div class="panel" role="tabpanel" data-panel="${id}" data-i="${i}" ${i===cur?"":"hidden"}>${t[1]()}</div>`).join("")}</div>`;
 }
 
@@ -1801,11 +1802,11 @@ return `${head("Call for papers",T("徵稿資訊","Call for papers"),T("三大�
  <section class="card prose"><h3>${T("作者須知","Author guidelines")}</h3><dl class="kv" style="grid-template-columns:auto minmax(0,1fr)">${C.authorGuide.map(([h,d])=>`<dt>${L(h)}</dt><dd>${L(d)}</dd>`).join("")}</dl></section>
  <section class="card prose"><h3>${T("投稿規定","Submission guidelines")}</h3><dl class="kv" style="grid-template-columns:auto minmax(0,1fr)">${C.subRules.map(([h,d])=>`<dt>${L(h)}</dt><dd>${L(d)}</dd>`).join("")}</dl></section>
 </div>
+<section style="display:grid;gap:14px;margin-bottom:8px"><h2 style="font-size:1.35rem">${T("投稿主題","Topics")}</h2><div class="grid3" style="align-items:start">${C.topics.map(g=>`<div class="${g.items.length?"":"card"}" style="display:grid;gap:4px"><h3>${L(g.area)}</h3><p class="note">${T(g.area.en.replace(/^[A-C]\.\s*/,""),g.area.zh.replace(/^[A-C]\.\s*/,""))}</p>${g.items.map(([c,n,d])=>`<div class="topic"><span class="code">${c}</span><div><div style="font-weight:700">${L(n)}</div><p class="note">${L(d)}</p></div></div>`).join("")}</div>`).join("")}</div></section>
+<section style="display:grid;gap:14px;margin-bottom:8px"><h2 style="font-size:1.35rem">${T("範本下載","Templates")}</h2><div class="grid2"><div class="card prose"><h3>${T("摘要範本","Abstract template")}</h3><p class="note">${T("摘要最多 1 頁、250 字；參加學生論文競賽須附圖像摘要（graphical abstract）。","Max. 1 page and 250 words. Student competition entries must include a graphical abstract.")}</p><div class="dl">${linkBtn(C.links.templateAbstract,T("下載摘要範本（Word）","Download (Word)"),true)}</div></div>    <div class="card prose"><h3>${T("全文範本","Full paper template")}</h3><p class="note">${T("全文最多 4 頁，A4 版面。","Max. 4 pages, A4.")}</p><div class="dl">${linkBtn(C.links.templateFull,T("下載全文範本（Word）","Download (Word)"))}</div></div>    <div class="card prose"><h3>${T("海報規格","Poster guidelines")}</h3><p class="note">${T("A1（59.4 × 84.1 公分），直式。","A1 (59.4 × 84.1 cm), portrait.")}</p><div class="dl">${linkBtn(C.links.templatePoster,T("下載海報規格（Word）","Download (Word)"))}</div></div>    <div class="card prose"><h3>${T("著作權授權書","Copyright form")}</h3><p class="note">${T("錄取後隨通知信提供（暫定）","Sent with acceptance (TBC)")}</p><div class="dl">${linkBtn(C.links.copyright,T("下載授權書","Download"))}</div></div></div></section>
 ${tabs("cfp",[
- [{zh:"投稿主題",en:"Topics"},()=>`<div class="grid3" style="align-items:start">${C.topics.map(g=>`<div class="${g.items.length?"":"card"}" style="display:grid;gap:4px"><h3>${L(g.area)}</h3>${g.items.map(([c,n,d])=>`<div class="topic"><span class="code">${c}</span><div><div style="font-weight:700">${L(n)}</div><p class="note">${L(d)}</p></div></div>`).join("")}</div>`).join("")}</div>`],
  [{zh:"格式與規定",en:"Formats"},()=>`<div class="grid3">${C.formats.map(([h,d])=>`<div class="card"><h3>${L(h)}</h3><p class="note">${d}</p></div>`).join("")}</div>`],
- [{zh:"獎項",en:"Prizes"},()=>`<div class="grid4">${C.prizes.map(([h,d])=>`<div class="card"><span class="eyebrow">${h}</span><p class="mono" style="font-size:1.2rem;margin-top:6px">${d}</p></div>`).join("")}</div>`],
- [{zh:"範本下載",en:"Templates"},()=>`<div class="grid2"><div class="card prose"><h3>${T("摘要範本","Abstract template")}</h3><p class="note">${T("摘要最多 1 頁、250 字；參加學生論文競賽須附圖像摘要（graphical abstract）。","Max. 1 page and 250 words. Student competition entries must include a graphical abstract.")}</p><div class="dl">${linkBtn(C.links.templateAbstract,T("下載摘要範本（Word）","Download (Word)"),true)}</div></div>    <div class="card prose"><h3>${T("全文範本","Full paper template")}</h3><p class="note">${T("全文最多 4 頁，A4 版面。","Max. 4 pages, A4.")}</p><div class="dl">${linkBtn(C.links.templateFull,T("下載全文範本（Word）","Download (Word)"))}</div></div>    <div class="card prose"><h3>${T("海報規格","Poster guidelines")}</h3><p class="note">${T("A1（59.4 × 84.1 公分），直式。","A1 (59.4 × 84.1 cm), portrait.")}</p><div class="dl">${linkBtn(C.links.templatePoster,T("下載海報規格（Word）","Download (Word)"))}</div></div>    <div class="card prose"><h3>${T("著作權授權書","Copyright form")}</h3><p class="note">${T("錄取後隨通知信提供（暫定）","Sent with acceptance (TBC)")}</p><div class="dl">${linkBtn(C.links.copyright,T("下載授權書","Download"))}</div></div></div>`]
+ [{zh:"獎項",en:"Prizes"},()=>`<div class="grid4">${C.prizes.map(([h,d])=>`<div class="card"><span class="eyebrow">${h}</span><p class="mono" style="font-size:1.2rem;margin-top:6px">${d}</p></div>`).join("")}</div>`]
 ])}`;};
 
 /* ====== v62 報名流程：自動判斷級距、身分決定幣別、基本費＋加選項目、流水號、匯款備註 ====== */
