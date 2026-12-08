@@ -816,7 +816,7 @@ const CONFIG = {
     awards: "",
     templateAbstract: "downloads/HANZT2027_Abstract_Template.docx",
     templateFull: "downloads/HANZT2027_Full_Paper_Template.docx",
-    templatePoster: "downloads/HANZT2027_Poster_Guidelines.docx",
+    templatePoster: "downloads/HANZT2027_Poster_Template.pptx",
     copyright: "",
     h2carRegister: ""
   },
@@ -1272,8 +1272,8 @@ const CONFIG = {
         [
           {zh:"海報如何張貼？", en:"How do I put up my poster?"},
           {
-            zh: "海報尺寸為 A1（寬 59.4 公分 × 高 84.1 公分），採直式版面，詳見「徵稿資訊」頁的海報規格；張貼與拆除時間將於近期公布。",
-            en: "Posters must be A1 (59.4 × 84.1 cm), portrait; see the poster guidelines on the Call for papers page. Mounting and removal times will be announced soon."
+            zh: "海報尺寸為 A1（寬 59.4 公分 × 高 84.1 公分），採直式版面，可下載「徵稿資訊」頁的海報範本；張貼與拆除時間將於近期公布。",
+            en: "Posters must be A1 (59.4 × 84.1 cm), portrait; download the poster template on the Call for papers page. Mounting and removal times will be announced soon."
           }
         ],
         [
@@ -1548,12 +1548,12 @@ const CONFIG = {
     [
       {zh:"廣告刊登", en:"Advertising"},
       {zh:"大會摘要集 A4 全頁廣告一頁", en:"One full-page A4 advertisement in the abstract book"},
-      "NTD 30,000"
+      "NTD 20,000"
     ],
     [
       {zh:"標準展示", en:"Standard booth"},
       {zh:"展示攤位＋大會摘要集 A4 全頁廣告", en:"Exhibition booth + full-page A4 advertisement in the abstract book"},
-      "NTD 60,000"
+      "NTD 40,000"
     ],
     [
       {zh:"重點展示", en:"Premium booth"},
@@ -1571,8 +1571,8 @@ const CONFIG = {
     [
       {zh:"單純贊助", en:"Supporter"},
       {
-        zh: "直接贊助大會經費，公司名稱或 logo 列於網站與摘要集贊助名單（非封面）；每份含 1 人註冊、2 日午餐與 6/18 晚宴",
-        en: "Direct support for the conference; company name or logo in the sponsor list on the website and in the abstract book (not the cover). Includes 1 registration, lunch on both days and the 18 June banquet."
+        zh: "直接贊助大會經費，公司名稱或 logo 列於網站與摘要集贊助名單（非封面）；每贊助 NTD 10,000 含 1 人註冊、2 日午餐與 6/18 晚宴",
+        en: "Direct support for the conference; company name or logo in the sponsor list on the website and in the abstract book (not the cover). Every NTD 10,000 covers 1 registration, lunch on both days and the 18 June banquet."
       },
       "NTD 20,000"
     ]
@@ -1886,7 +1886,7 @@ return `${head("Call for papers",T("徵稿資訊","Call for papers"),T("三大�
  <section class="card prose"><h3>${T("投稿規定","Submission guidelines")}</h3><dl class="kv" style="grid-template-columns:auto minmax(0,1fr)">${C.subRules.map(([h,d])=>`<dt>${L(h)}</dt><dd>${L(d)}</dd>`).join("")}</dl></section>
 </div>
 <section style="display:grid;gap:14px;margin-bottom:8px"><h2 style="font-size:1.35rem">${T("投稿主題","Topics")}</h2><div class="grid3" style="align-items:start">${C.topics.map(g=>`<div class="card" style="display:grid;gap:8px;align-content:start"><h3>${L(g.area)}</h3><p class="note">${T(g.area.en.replace(/^[A-C]\.\s*/,""),g.area.zh.replace(/^[A-C]\.\s*/,""))}</p>${g.items.map(([c,n,d])=>`<div class="topic"><span class="code">${c}</span><div><div style="font-weight:700">${L(n)}</div>${L(d)?`<p class="note">${L(d)}</p>`:""}</div></div>`).join("")}</div>`).join("")}</div></section>
-<section style="display:grid;gap:14px;margin-bottom:8px"><h2 style="font-size:1.35rem">${T("範本下載","Templates")}</h2><div class="grid2"><div class="card prose"><h3>${T("摘要範本","Abstract template")}</h3><p class="note">${T("摘要最多 1 頁、250 字；參加學生論文競賽須附圖像摘要（graphical abstract）。","Max. 1 page and 250 words. Student competition entries must include a graphical abstract.")}</p><div class="dl">${linkBtn(C.links.templateAbstract,T("下載摘要範本（Word）","Download (Word)"),true)}</div></div>    <div class="card prose"><h3>${T("全文範本","Full paper template")}</h3><p class="note">${T("全文最多 4 頁，A4 版面。","Max. 4 pages, A4.")}</p><div class="dl">${linkBtn(C.links.templateFull,T("下載全文範本（Word）","Download (Word)"))}</div></div>    <div class="card prose"><h3>${T("海報規格","Poster guidelines")}</h3><p class="note">${T("A1（59.4 × 84.1 公分），直式。","A1 (59.4 × 84.1 cm), portrait.")}</p><div class="dl">${linkBtn(C.links.templatePoster,T("下載海報規格（Word）","Download (Word)"))}</div></div>    <div class="card prose"><h3>${T("著作權授權書","Copyright form")}</h3><p class="note">${T("錄取後隨通知信提供（暫定）","Sent with acceptance (TBC)")}</p><div class="dl">${linkBtn(C.links.copyright,T("下載授權書","Download"))}</div></div></div></section>
+<section style="display:grid;gap:14px;margin-bottom:8px"><h2 style="font-size:1.35rem">${T("範本下載","Templates")}</h2><div class="grid2"><div class="card prose"><h3>${T("摘要範本","Abstract template")}</h3><p class="note">${T("摘要最多 1 頁、250 字；參加學生論文競賽須附圖像摘要（graphical abstract）。","Max. 1 page and 250 words. Student competition entries must include a graphical abstract.")}</p><div class="dl">${linkBtn(C.links.templateAbstract,T("下載摘要範本（Word）","Download (Word)"),true)}</div></div>    <div class="card prose"><h3>${T("全文範本","Full paper template")}</h3><p class="note">${T("全文最多 4 頁，A4 版面。","Max. 4 pages, A4.")}</p><div class="dl">${linkBtn(C.links.templateFull,T("下載全文範本（Word）","Download (Word)"))}</div></div>    <div class="card prose"><h3>${T("海報範本","Poster template")}</h3><p class="note">${T("A1（59.4 × 84.1 公分），直式。","A1 (59.4 × 84.1 cm), portrait.")}</p><div class="dl">${linkBtn(C.links.templatePoster,T("下載海報範本（PowerPoint）","Download (PowerPoint)"))}</div></div>    <div class="card prose"><h3>${T("著作權授權書","Copyright form")}</h3><p class="note">${T("錄取後隨通知信提供（暫定）","Sent with acceptance (TBC)")}</p><div class="dl">${linkBtn(C.links.copyright,T("下載授權書","Download"))}</div></div></div></section>
 ${tabs("cfp",[
  [{zh:"格式與規定",en:"Formats"},()=>`<div class="grid3">${C.formats.map(([h,d])=>`<div class="card"><h3>${L(h)}</h3><p class="note">${d}</p></div>`).join("")}</div>`],
  [{zh:"獎項",en:"Prizes"},()=>`<div class="grid4">${C.prizes.map(([h,d])=>`<div class="card"><span class="eyebrow">${h}</span><p class="mono" style="font-size:1.2rem;margin-top:6px">${d}</p></div>`).join("")}</div>`]
