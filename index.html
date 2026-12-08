@@ -713,6 +713,11 @@ dd{min-width:0}
 .s2g{display:grid;gap:12px;margin-top:26px;scroll-margin-top:80px}
 .s2list{margin:0;padding-left:1.4em;display:grid;gap:8px}
 .shot-slot{border:2px dashed var(--line);border-radius:12px;min-height:180px;display:grid;place-items:center;color:var(--muted);font-size:.9rem;background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--line) 30%,transparent) 10px 11px)}
+
+/* v98 CMT 同步 */
+.cmttag{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:6px;padding:1px 7px}
+.cmtlist{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:.9rem}
+.msg.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
 </style>
 </head>
 <body>
@@ -774,7 +779,7 @@ const CONFIG = {
   showH2Car: false,
   hideTodo: true,
   cmt: {
-    submitUrl: "",
+    submitUrl: "https://cmt3.research.microsoft.com/HANZT2027/Submission/Index",
     accountHelp: "https://cmt3.research.microsoft.com/docs/help/general/account-creation.html",
     submitHelp: "https://cmt3.research.microsoft.com/docs/help/author/author-submission-form.html"
   },
@@ -2244,7 +2249,7 @@ function renderStaff(){
   if(!staff.token){a.innerHTML=`<form class="form card" id="stLogin" style="max-width:420px"><div class="field"><label for="stKey">${T("工作人員密碼","Staff password")}</label><input id="stKey" type="password" autocomplete="current-password"></div><div id="stMsg"></div><div><button class="btn primary" type="submit">${T("登入","Sign in")}</button></div></form>`;
     document.getElementById("stLogin").addEventListener("submit",async e=>{e.preventDefault();try{const r=await busy(e.target.querySelector("button"),T("登入中…","Signing in…"),()=>api({action:"staffLogin",key:stKey.value}));if(!r.ok)throw new Error(r.error);staff.token=r.token;staff.sheetUrl=r.sheetUrl||"";showMsg("stMsg",true,T("登入成功，載入資料中…","Signed in, loading…"));await loadStaff();}catch(err){showMsg("stMsg",false,esc(err.message));}});return;}
   const s=staff.stats||{}, m=s.meals||{}, diet=s.diet||{};
-  const filters={all:T("全部","All"),issue:T("需處理","Needs attention"),review:T("待核對","To verify"),unpaid:T("未繳費（未交表單）","Unpaid"),paid:T("已繳費","Paid"),oral:T("一般論文","Oral"),student:T("學生競賽","Student"),poster:T("海報","Poster"),iop:"IOP"};
+  const filters={all:T("全部","All"),issue:T("需處理","Needs attention"),review:T("待核對","To verify"),unpaid:T("未繳費（未交表單）","Unpaid"),paid:T("已繳費","Paid"),oral:T("一般論文","Oral"),student:T("學生競賽","Student"),poster:T("海報","Poster"),iop:"IOP",cmt:T("CMT 已對應","Matched on CMT"),nocmt:T("報名但沒投稿","No CMT paper")};
   const lk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:"";
   const mealTxt=r=>r.formAt?[["l18","6/18午"],["l19","6/19午"],["d18","6/18晚"],["d19","6/19晚"]].map(([k,t])=>`${t}${r.meals?.[k]==="出席"?"✓":"✗"}`).join(" ")+(r.diet?`<br>${esc(r.diet)}`:"")+(r.allergy?`<br><span style="color:var(--bad)">${T("過敏","Allergy")}：${esc(r.allergy)}</span>`:""):"—";
   a.innerHTML=`<div style="display:grid;gap:18px">
@@ -2252,13 +2257,19 @@ function renderStaff(){
   <details class="card" style="padding:14px 18px;margin:0"><summary><b>${T("餐點統計","Meal counts")}</b>（${T("已交表單","forms received")} ${s.answered??0} ${T("人","")}）</summary>
    <div class="stats" style="margin-top:12px"><div><span class="note">6/18 ${T("午餐","lunch")}</span><b>${m.l18??0}</b></div><div><span class="note">6/19 ${T("午餐","lunch")}</span><b>${m.l19??0}</b></div><div><span class="note">6/18 ${T("大會晚宴","banquet")}</span><b>${m.d18??0}</b></div><div><span class="note">6/19 ${T("VIP 晚宴","VIP dinner")}</span><b>${m.d19??0}</b></div></div>
    <p class="note" style="margin-top:10px">${T("飲食","Diet")}：${Object.entries(diet).map(([k,v])=>`${esc(k)} ${v}`).join("・")||"—"}${T("。人數只算有交表單的人，過敏與「其他」細節請看每一列或試算表。","")}</p></details>
+  <details class="card cmtsync" style="padding:14px 18px;margin:0" ${staff.cmt?"open":""}><summary><b>${T("同步 CMT 投稿","Sync CMT submissions")}</b>${staff.cmt?`<span class="note">　${T("上次","last")}：${esc(staff.cmt.at)}</span>`:""}</summary>
+   <div style="display:grid;gap:10px;margin-top:10px">
+    <p class="note" style="margin:0">${T("到 CMT 主席介面按 Actions → Export to Excel → Submissions 下載 .xls，選這個檔案按「開始同步」。系統用投稿填的流水號對應報名資料（找不到時改用證件號碼），把 CMT 編號、題目、審查狀態寫回每一筆報名，並在試算表「CMT對應」分頁列出完整結果。每次同步都會整批覆寫 CMT 欄位。","In CMT: Actions → Export to Excel → Submissions, then upload the .xls here.")}</p>
+    <div class="toolbar" style="margin:0"><input type="file" id="cmtFile" accept=".xls,.xml" style="width:auto"><button class="btn small primary" id="cmtGo">${T("開始同步","Sync")}</button></div>
+    <div id="cmtMsg">${staff.cmt?cmtReport(staff.cmt):""}</div>
+   </div></details>
   <div class="toolbar"><input type="search" id="stQ" value="${esc(staff.q)}" placeholder="${T("搜尋流水號、姓名、Email、單位、題目、末5碼","Search number, name, email…")}"><select id="stF" style="width:auto">${Object.entries(filters).map(([k,v])=>`<option value="${k}" ${staff.filter===k?"selected":""}>${v}</option>`).join("")}</select>
    <button class="btn small" id="stGo">${T("搜尋","Search")}</button><button class="btn small" id="stSave" ${Object.keys(staff.dirty).length?"":"disabled"}>${T("儲存變更","Save changes")}（${Object.keys(staff.dirty).length}）</button>
    ${staff.sheetUrl?`<a class="btn small" href="${esc(staff.sheetUrl)}" target="_blank" rel="noopener">${T("開啟試算表","Open sheet")}</a>`:""}<button class="btn small" id="stOut">${T("登出","Sign out")}</button></div>
   <div id="stMsg"></div>
   <div class="tw"><table class="staff"><thead><tr><th>${T("流水號","No.")}</th><th>${T("姓名／單位","Name")}</th><th>${T("加選項目","Add-ons")}</th><th>${T("應繳","Amount")}</th><th>${T("繳費表單","Payment form")}</th><th>${T("繳費狀態","Status")}</th><th>${T("餐點","Meals")}</th><th>${T("備註","Note")}</th></tr></thead>
   <tbody>${staff.rows.length?staff.rows.map(r=>{const d=staff.dirty[r.serial]||{};return `<tr class="${staff.dirty[r.serial]?"dirty":""}"><td class="mono">${esc(r.serial)}<br><span class="note">${esc(r.createdAt||"")}</span></td><td>${esc(r.name)}<br><span class="note">${esc(r.affiliation)}・${esc(r.email)}・${esc(r.phone||"")}・${esc(r.identity)}${r.nationality?`・${esc(r.nationality)}`:""}</span></td>
-   <td>${esc(r.addonText||"—")}${r.titles?`<br><span class="note">${esc(r.titles)}</span>`:""}</td><td class="mono">${esc(r.currency)} ${Number(r.total).toLocaleString()}<br><span class="note">${esc(r.stage)}</span></td>
+   <td>${esc(r.addonText||"—")}${r.titles?`<br><span class="note">${esc(r.titles)}</span>`:""}${r.cmtId?`<br><span class="cmttag">CMT #${esc(r.cmtId)}・${esc(r.cmtStatus||"—")}</span><br><span class="note">${esc(r.cmtTitle)}${r.cmtType?`・${esc(r.cmtType)}`:""}${r.cmtHow&&r.cmtHow.includes("證件")?`・${T("用證件號碼對上","matched by ID")}`:""}</span>`:(staff.cmt?`<br><span class="note" style="color:var(--warn)">${T("CMT 沒有對應投稿","No CMT paper")}</span>`:"")}</td><td class="mono">${esc(r.currency)} ${Number(r.total).toLocaleString()}<br><span class="note">${esc(r.stage)}</span></td>
    <td>${r.formAt?`<span class="mono">${esc(r.payAmount)}</span><br><span class="note">${esc(r.payDate)}・${T("末碼","ref")} ${esc(r.payRef)}</span><br>${[lk(r.payProof,T("匯款證明","Transfer")),lk(r.proof,T("學生證明","Student ID"))].filter(Boolean).join("・")}${r.receiptTitle||r.taxId?`<br><span class="note">${T("收據","Receipt")}：${esc(r.receiptTitle||r.name)}${r.taxId?`・${T("統編","Tax ID")} ${esc(r.taxId)}`:""}</span>`:""}${r.check?`<br><span class="note chk" style="color:${r.payment==="需處理"?"var(--bad)":"var(--muted)"}">${esc(r.check)}</span>`:""}`:`<span class="note">${T("尚未填寫","Not yet")}</span>${r.proof?`<br>${lk(r.proof,T("學生證明","Student ID"))}`:""}`}</td>
    <td>${statusPill(d.payment??r.payment)}<br><select data-edit="${esc(r.serial)}" data-k="payment">${PAYS.map(o=>`<option ${(d.payment??r.payment)===o?"selected":""}>${o}</option>`).join("")}</select>${r.paidAt?`<br><span class="note">${esc(r.paidAt)}</span>`:""}${r.payment==="已繳費"?`<br><span class="note">${T("邀請函","Letter")}：${esc(r.invite||"—")}</span><br><button class="btn small" data-resend="${esc(r.serial)}">${T("重寄確認信＋邀請函","Resend letter")}</button>`:""}</td>
    <td class="note">${mealTxt(r)}</td>
@@ -2273,9 +2284,19 @@ function renderStaff(){
     else el.onchange=()=>{(staff.dirty[el.dataset.edit] ||= {})[el.dataset.k]=el.value;renderStaff();};
   });
   a.querySelectorAll("[data-resend]").forEach(b=>b.onclick=async()=>{const row=staff.rows.find(r=>r.serial===b.dataset.resend);if(row&&!(await confirmMail([row],T("重寄繳費確認信與邀請函？","Resend confirmation and letter?"),T("確認重寄","Resend"))))return;try{const r=await busy(b,T("寄送中…","Sending…"),()=>api({action:"staffResendInvite",token:staff.token,serial:b.dataset.resend}));if(!r.ok)throw new Error(r.error);showMsg("stMsg",true,T(`已重寄 ${b.dataset.resend} 的繳費確認信與邀請函`,"Resent"));}catch(err){showMsg("stMsg",false,esc(err.message));}});
+  cmtGo.onclick=async()=>{const fl=cmtFile.files[0];if(!fl){showMsg("cmtMsg",false,T("請先選擇 CMT 匯出的 .xls 檔","Choose the CMT .xls first"));return;}
+    try{const xml=await fl.text();const r=await busy(cmtGo,T("同步中…","Syncing…"),()=>api({action:"staffCmtSync",token:staff.token,xml}));if(!r.ok)throw new Error(r.error);staff.cmt=r;await loadStaff();}
+    catch(err){showMsg("cmtMsg",false,esc(err.message));}};
   stSave.onclick=async()=>{try{const changes=Object.entries(staff.dirty).map(([serial,c])=>({serial,...c}));
     const toPay=changes.filter(c=>c.payment==="已繳費").map(c=>staff.rows.find(r=>r.serial===c.serial)).filter(r=>r&&r.payment!=="已繳費");
     if(toPay.length&&!(await confirmMail(toPay,T("確認改為「已繳費」並寄出確認信？","Mark as paid and send emails?"),T(`確認寄出（${toPay.length} 封）`,`Send ${toPay.length}`)))){showMsg("stMsg",false,T("已取消，尚未儲存，也沒有寄信。修改內容仍保留。","Cancelled — nothing saved or sent."));return;}const r=await busy(stSave,T("儲存中…（會寄信，請稍候）","Saving…"),()=>api({action:"staffUpdate",token:staff.token,changes}));if(!r.ok)throw new Error(r.error);staff.dirty={};await loadStaff();showMsg("stMsg",true,T(`已更新 ${r.updated} 筆${r.mailed?`，寄出 ${r.mailed} 封繳費確認信`:""}`,`${r.updated} updated`));}catch(err){showMsg("stMsg",false,esc(err.message));}};
+}
+function cmtReport(r){
+  const bad=r.bad||[], miss=bad.filter(b=>/^對不上/.test(b.result)), warn=bad.filter(b=>!/^對不上/.test(b.result));
+  const li=b=>`<li><b>CMT #${esc(b.id)}</b> ${esc(b.title)}（${esc(b.contact)}・${esc(b.email)}）${b.serial?`・${T("填的流水號","entered")} <span class="mono">${esc(b.serial)}</span>`:""}<br><span class="note">${esc(b.result)}</span></li>`;
+  return `<div class="msg ${miss.length?"warn":"ok"}"><b>${T(`CMT 共 ${r.papers} 篇，已對應 ${r.matched} 篇，對不上 ${miss.length} 篇；網站報名但沒投稿 ${(r.noPaper||[]).length} 人`,`${r.papers} papers, ${r.matched} matched, ${miss.length} unmatched`)}</b>${r.sheetUrl?`　<a href="${esc(r.sheetUrl)}" target="_blank" rel="noopener">${T("看「CMT對應」分頁","Open sheet")}</a>`:""}</div>
+   ${miss.length?`<p style="margin:8px 0 4px"><b>${T("對不上（要聯絡作者補流水號）","Unmatched")}</b></p><ul class="cmtlist">${miss.map(li).join("")}</ul>`:""}
+   ${warn.length?`<p style="margin:8px 0 4px"><b>${T("已對應但要留意","Matched with warnings")}</b></p><ul class="cmtlist">${warn.map(li).join("")}</ul>`:""}`;
 }
 async function loadStaff(){
   const sm=document.getElementById("stMsg"); if(sm&&staff.rows.length) sm.innerHTML=`<p class="note">${T("載入中…","Loading…")}</p>`;
@@ -2307,6 +2328,7 @@ async function demoApi(p){
       demo.rows.push({serial,createdAt:iso(todayD()),name:p.name,docNo:p.docNo,affiliation:p.affiliation,position:p.position,email:p.email.toLowerCase(),phone:e164(p.phoneCc,p.phone),identity:IDZ[p.identity],currency:r.cur,stage:r.stage,items:r.items,total:r.total,addonText:(p.addons||[]).map(k=>L(ADDON(k).name)).join("、"),titles:"",payment:"未繳費",paidAt:"",note:""});
       return {ok:true,serial,total:r.total,currency:r.cur,stage:r.stage,items:r.items,demo:true};}
     case "lookup":{const ph=e164(p.phoneCc,p.phone);const rs=demo.rows.filter(x=>x.docNo===p.docNo&&x.phone===ph);return rs.length?{ok:true,records:rs.map(x=>({...x,name:x.name.split(/\s+/).map(w=>w.length<=1?w:w[0]+"＊".repeat(Math.min(w.length-1,4))).join(" ")})).reverse()}:{ok:false,error:T("查無資料，請確認證件號碼與電話（含國碼）是否與報名時相同","Not found — check your ID/passport number and phone (with country code)")};}
+    case "staffCmtSync":return {ok:false,error:T("展示模式不能同步 CMT，請在正式網站使用","Not available in demo mode")};
     case "staffLogin":return p.key==="demo"?{ok:true,token:"demo",sheetUrl:""}:{ok:false,error:T("密碼錯誤","Wrong password")};
     case "staffList":{const q=(p.q||"").toLowerCase();const has=(r,w)=>(r.addonText||"").includes(w);const ST={unpaid:"未繳費",review:"待核對",issue:"需處理",paid:"已繳費"};
       const list=demo.rows.filter(r=>(p.filter==="all"||(ST[p.filter]&&r.payment===ST[p.filter])||(p.filter==="oral"&&has(r,"一般論文"))||(p.filter==="student"&&has(r,"學生"))||(p.filter==="poster"&&has(r,"海報"))||(p.filter==="iop"&&has(r,"IOP")))&&(!q||[r.serial,r.name,r.email,r.affiliation,r.titles,r.payRef].join(" ").toLowerCase().includes(q)));
