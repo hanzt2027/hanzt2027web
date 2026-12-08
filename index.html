@@ -1983,11 +1983,11 @@ function doneCard(r){
    <p class="note" style="margin:0">${T("確認信已寄到你的 Email。請記下這組號碼，下一步要用。","A confirmation email is on its way. Keep this number — you need it next.")}${r.demo?T("（展示模式：不會真的寄信）"," (demo: no email sent)"):""}</p>
    <div class="feebox">${feeBreakdown({cur:r.currency,stage:r.stage,items:r.items,total:r.total},true)}<p class="note" style="margin:6px 0 0">${T("現在不需要繳費，錄取後透過成大繳費平台繳費。","No payment now — you will pay via the NCKU platform after acceptance.")}</p></div>
    <div class="next2"><b>${T("下一步：第 2 步 到 CMT 投稿","Next: step 2 — submit on CMT")}</b><span>${T("投稿時在「HANZT Registration No.」欄位貼上這組流水號（12 碼數字，不含空格）。","Paste this number (12 digits, no spaces) into the “HANZT Registration No.” field when you submit.")}</span>
-   <div class="cta">${u?`<a class="btn primary" href="${u}" target="_blank" rel="noopener">${T("前往 CMT 投稿 →","Go to CMT →")}</a>`:""}<a class="btn${u?"":" primary"}" href="#step2Guide" data-jump="step2Guide">${T("看第 2 步怎麼做","How to do step 2")}</a><button class="btn" type="button" id="regAgain">${T("再報名一位","Register another person")}</button></div></div></div>`;
+   <div class="cta">${u?`<a class="btn primary" href="${u}" target="_blank" rel="noopener">${T("前往 CMT 投稿 →","Go to CMT →")}</a>`:""}<button type="button" class="btn${u?"":" primary"}" data-scroll="step2Guide">${T("看第 2 步怎麼做","How to do step 2")}</button><button class="btn" type="button" id="regAgain">${T("再報名一位","Register another person")}</button></div></div></div>`;
 }
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-copy]"); if(c){const v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{c.textContent=T("已複製 ✓","Copied ✓");setTimeout(()=>c.textContent=T("複製","Copy"),1800);}).catch(()=>{c.textContent=T("請手動選取複製","Select and copy manually");});return;}
-  const j=e.target.closest("[data-jump]"); if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"});}
+  const j=e.target.closest("[data-scroll]"); if(j){e.preventDefault();document.getElementById(j.dataset.scroll)?.scrollIntoView({behavior:"smooth",block:"start"});}
 });
 
 /* ---------- 線上報名 ---------- */
