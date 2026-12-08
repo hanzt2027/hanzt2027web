@@ -685,6 +685,34 @@ dd{min-width:0}
 @media (max-width:560px){.grid-pk{grid-template-columns:1fr}}
 @media (min-width:1000px){.kv-main .cta{flex-wrap:nowrap}.kv-main .cta .btn{white-space:nowrap}}
 @media (max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.tabs>*{flex:0 0 auto}}
+
+/* ===== v91 報名流程 ===== */
+.rstep{scroll-margin-top:84px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:none}
+.rstep li{position:relative;display:flex;gap:12px;align-items:flex-start;padding:16px 14px 16px 0}
+.rstep li::after{content:"";position:absolute;left:44px;right:10px;top:34px;height:3px;border-radius:3px;background:var(--line)}
+.rstep li:last-child::after{display:none}
+.rstep li.done::after{background:var(--accent)}
+.rstep .n{flex:0 0 auto;position:relative;z-index:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:var(--mono);background:var(--surface);border:2px solid var(--line);color:var(--muted)}
+.rstep li>div{display:grid;gap:4px;padding-top:44px;margin-left:-50px;min-width:0}
+.rstep b{font-size:.98rem}
+.rstep li>div span{font-size:.86rem;color:var(--muted);line-height:1.45}
+.rstep li.cur .n{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent)}
+.rstep li.cur b{color:var(--accent)}
+.rstep li.done .n{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent);color:var(--accent)}
+@media (max-width:760px){.rstep{grid-template-columns:1fr}.rstep li{padding:0 0 18px 0}.rstep li>div{padding-top:6px;margin-left:0}.rstep li::after{left:18px;right:auto;top:40px;bottom:2px;width:3px;height:auto}}
+.ccrow{display:flex;gap:8px}
+.ccrow select.cc{flex:0 0 auto;max-width:48%}
+.ccrow .ccx{flex:0 0 5.5em}
+.ccrow input[type=tel]{flex:1 1 auto;min-width:0}
+.regdone{display:grid;gap:14px;border:2px solid var(--accent);margin-bottom:22px}
+.regdone .eyebrow.ok{color:#127a4a}
+.regdone .serial{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.regdone .serial b{font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:.06em;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));padding:6px 14px;border-radius:10px}
+.regdone .next2{display:grid;gap:8px;padding:16px 18px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-left:5px solid var(--accent)}
+.regdone .next2 b{font-size:1.1rem}
+.s2g{display:grid;gap:12px;margin-top:26px;scroll-margin-top:80px}
+.s2list{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.shot-slot{border:2px dashed var(--line);border-radius:12px;min-height:180px;display:grid;place-items:center;color:var(--muted);font-size:.9rem;background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--line) 30%,transparent) 10px 11px)}
 </style>
 </head>
 <body>
@@ -1301,15 +1329,15 @@ const CONFIG = {
         [
           {zh:"怎麼繳費？", en:"How do I pay?"},
           {
-            zh: "線上報名後會取得報名流水號（例：HZ27-0001）並收到確認信。請依確認信金額匯款，並在匯款備註欄填寫流水號，工作人員核對後會寄出繳費確認信。",
-            en: "After registering online you receive a registration number (e.g. HZ27-0001) and a confirmation email. Pay the amount by bank transfer with the number in the remarks; staff will email you once the payment is matched."
+            zh: "報名時不需要付款。錄取後會依報名資料造冊，透過成大繳費平台繳費，繳費方式與期限另行通知。",
+            en: "No payment is needed when you register. After acceptance, fees are collected through the NCKU payment platform; we will send you the payment method and deadline."
           }
         ],
         [
           {zh:"怎麼知道繳費完成？", en:"How do I know my payment is confirmed?"},
           {
-            zh: "工作人員依匯款備註的流水號核對後，會寄出繳費確認信；也可以在「線上報名」頁的「查詢報名狀態」用流水號與 Email 查詢。",
-            en: "Staff match your transfer by the registration number and email you a confirmation. You can also check your status under \"Check status\" on the registration page."
+            zh: "繳費完成後會寄出繳費確認信；也可以在「線上報名」頁的「忘記流水號／查詢」用證件號碼與電話（含國碼）查詢。",
+            en: "We email you a confirmation once your payment is received. You can also check under \"Find my number\" on the registration page with your ID/passport number and phone."
           }
         ],
         [
@@ -1851,7 +1879,7 @@ return `${head("Call for papers",T("徵稿資訊","Call for papers"),T("三大�
 <div class="grid3">${dls.map(d=>`<div class="card rv"><span class="eyebrow">Deadline</span><h3 style="margin-top:6px">${L(d.label)}</h3><p class="mono">${isD(d.extendedTo||d.start)?fd(d.extendedTo||d.start)+" 23:59":esc(d.start)}</p><p style="margin-top:6px">${d.tbd?tbd():""} ${isD(d.extendedTo||d.start)?stTag(d.extendedTo||d.start):""}</p></div>`).join("")}
 <div class="card rv" style="display:grid;gap:10px;align-content:center"><p>${T("每篇論文至少須有 1 人完成註冊。","At least one author must register per paper.")}</p>${cmtBtn(true)}</div></div>
 <section class="section"><h2>${T("如何投稿（Microsoft CMT）","How to submit (Microsoft CMT)")}</h2>
- <ol class="steps"><li>${T("投稿前請先註冊 Microsoft CMT 帳號。","Create a Microsoft CMT account before submitting.")}<br><a href="${esc(C.cmt.accountHelp)}" target="_blank" rel="noopener">${T("CMT 帳號註冊說明","How to create a CMT account")}</a></li><li>${T("依照 CMT 作者投稿說明填寫投稿表單並上傳稿件。","Follow the CMT author guide to fill in the form and upload your paper.")}<br><a href="${esc(C.cmt.submitHelp)}" target="_blank" rel="noopener">${T("CMT 作者投稿說明","CMT author submission guide")}</a></li><li>${T("到本會議的 CMT 頁面投稿：","Submit on this conference's CMT site:")}<div style="margin-top:8px">${cmtBtn(false)}</div></li><li>${T("論文錄取後，到本網站「線上報名」完成註冊與繳費，並填入 CMT 論文編號。","After acceptance, register and pay on this website with your CMT paper ID.")}</li></ol>
+ <ol class="steps"><li><b>${T("先到本網站「線上報名」完成報名，取得 12 碼報名流水號。","First register on this website to get your 12-digit registration number.")}</b><br><a href="#submit">${T("前往線上報名","Go to registration")}</a></li><li>${T("註冊 Microsoft CMT 帳號。","Create a Microsoft CMT account.")}<br><a href="${esc(C.cmt.accountHelp)}" target="_blank" rel="noopener">${T("CMT 帳號註冊說明","How to create a CMT account")}</a></li><li>${T("依照 CMT 作者投稿說明填寫投稿表單並上傳稿件。","Follow the CMT author guide to fill in the form and upload your paper.")}<br><a href="${esc(C.cmt.submitHelp)}" target="_blank" rel="noopener">${T("CMT 作者投稿說明","CMT author submission guide")}</a></li><li>${T("到本會議的 CMT 頁面投稿，並在「HANZT Registration No.」欄填入報名流水號（12 碼數字，不含空格）：","Submit on this conference's CMT site and enter your registration number (12 digits, no spaces) in the “HANZT Registration No.” field:")}<div style="margin-top:8px">${cmtBtn(false)}</div></li><li>${T("錄取後透過成大繳費平台繳費，方式另行通知。","After acceptance, pay through the NCKU payment platform; details will follow.")}</li></ol>
  <p class="note">${T("所有論文僅接受透過 CMT 投稿，不受理 Email 或其他方式投稿。","Papers are accepted only through CMT; email or other submissions are not accepted.")}</p></section>
 <div class="grid2" style="align-items:start">
  <section class="card prose"><h3>${T("作者須知","Author guidelines")}</h3><dl class="kv" style="grid-template-columns:auto minmax(0,1fr)">${C.authorGuide.map(([h,d])=>`<dt>${L(h)}</dt><dd>${L(d)}</dd>`).join("")}</dl></section>
@@ -1903,9 +1931,9 @@ V.register=()=>{
    <div class="field"><span class="lbl">${T("加選項目","Add-ons")}</span><div class="seg">${C.addons.map(a=>`<label><input type="checkbox" class="fcAdd" value="${a.key}"><span>${L(a.name)}</span></label>`).join("")}</div></div>
    <div class="feebox" id="fcOut" aria-live="polite"></div></section>
   <section style="display:grid;gap:14px"><h3>${T("報名流程","How to register")}</h3>
-  <ol class="steps"><li>${T("填寫線上報名表：選身分、勾選加選項目、填基本資料","Fill in the online form: category, add-ons and your details")}</li><li>${T("送出後取得報名流水號，並收到確認信","Get your registration number and a confirmation email")}</li><li>${T("依確認信金額匯款，備註欄填寫流水號","Pay by bank transfer with your registration number in the remarks")}</li><li>${T("填寫繳費表單：上傳匯款證明（學生另附學生證明），並回覆午餐、晚宴是否出席","Fill in the payment form: upload your transfer record (students: also student ID) and tell us about meals")}${payFormLink()}</li><li>${T("工作人員確認入帳後寄出繳費確認信","Staff confirm your payment by email")}</li></ol></section>
-  <div class="grid2">${bankCard()}
-  <div class="card prose"><h3>${T("注意事項","Notes")}</h3><ul><li>${T("每篇論文至少須有 1 人註冊。","At least one registration per paper.")}</li><li>${T("學生身分請於匯款後，在繳費表單上傳學生證明。","Students upload proof of status in the payment form after paying.")}${T("繳費確認後，繳費確認信會附上大會邀請函（PDF）：國際與會者為英文版，可用於簽證申請；國內與會者為中文版，可供申請公（差）假。"," Once your payment is confirmed, an official letter of invitation (PDF) is attached to the confirmation email — usable for your visa application.")}</li><li>${T("IOP 會議論文集出版須搭配一般論文或學生論文競賽。","IOP publication requires an oral paper or student competition entry.")}</li><li>${C.refund}</li><li>${T("未盡事宜以現場公告為主，大會保留最終解釋權。","The organizers reserve the right of final interpretation.")}</li></ul><div class="cta" style="margin-top:4px"><a class="btn primary" href="#submit">${T("前往報名","Register now")}</a></div></div></div>`;
+  <ol class="steps"><li>${T("在「線上報名」頁填寫報名表，取得 12 碼報名流水號與確認信","Register online and get your 12-digit registration number and confirmation email")} <a href="#submit">${T("前往報名","Register")}</a></li><li>${T("到 Microsoft CMT 投稿，在「HANZT Registration No.」欄填入流水號","Submit on Microsoft CMT and enter the number in the “HANZT Registration No.” field")}</li><li>${T("審查與錄取通知","Review and acceptance notification")}</li><li>${T("錄取後透過成大繳費平台繳費，方式另行通知","Pay through the NCKU payment platform after acceptance; details will follow")}</li></ol></section>
+  <div class="grid2"><div class="card prose"><h3>${T("繳費方式","Payment")}</h3><p>${T("本屆改由成大繳費平台收費：錄取後依報名資料造冊，再通知繳費方式與期限。報名時不需要先付款。","Fees are collected through the NCKU payment platform. After acceptance we prepare the payment list and send you the payment method and deadline. No payment is needed when you register.")}</p></div>
+  <div class="card prose"><h3>${T("注意事項","Notes")}</h3><ul><li>${T("每篇論文至少須有 1 人註冊。","At least one registration per paper.")}</li><li>${T("學生身分證明的繳交方式，會在繳費通知中說明。","How to provide proof of student status will be explained in the payment notice.")}${T("繳費確認後，繳費確認信會附上大會邀請函（PDF）：國際與會者為英文版，可用於簽證申請；國內與會者為中文版，可供申請公（差）假。"," Once your payment is confirmed, an official letter of invitation (PDF) is attached to the confirmation email — usable for your visa application.")}</li><li>${T("IOP 會議論文集出版須搭配一般論文或學生論文競賽。","IOP publication requires an oral paper or student competition entry.")}</li><li>${C.refund}</li><li>${T("未盡事宜以現場公告為主，大會保留最終解釋權。","The organizers reserve the right of final interpretation.")}</li></ul><div class="cta" style="margin-top:4px"><a class="btn primary" href="#submit">${T("前往報名","Register now")}</a></div></div></div>`;
 };
 function updateCalc(){
   const o=document.getElementById("fcOut"); if(!o) return;
@@ -1916,59 +1944,100 @@ function updateCalc(){
   o.innerHTML=feeBreakdown(calcReg(cat,boxes.filter(b=>b.checked).map(b=>b.value)));
 }
 
+/* ====== v91 報名流程：進度條、證件與國碼電話、12 碼流水號、CMT 引導 ====== */
+const CC=[["886","臺灣","Taiwan"],["60","馬來西亞","Malaysia"],["62","印尼","Indonesia"],["81","日本","Japan"],["82","韓國","Korea"],["86","中國大陸","China"],["852","香港","Hong Kong"],["853","澳門","Macau"],["65","新加坡","Singapore"],["66","泰國","Thailand"],["84","越南","Vietnam"],["63","菲律賓","Philippines"],["91","印度","India"],["92","巴基斯坦","Pakistan"],["880","孟加拉","Bangladesh"],["966","沙烏地阿拉伯","Saudi Arabia"],["971","阿聯","UAE"],["974","卡達","Qatar"],["98","伊朗","Iran"],["90","土耳其","Türkiye"],["20","埃及","Egypt"],["234","奈及利亞","Nigeria"],["1","美國／加拿大","USA / Canada"],["44","英國","UK"],["49","德國","Germany"],["33","法國","France"],["39","義大利","Italy"],["34","西班牙","Spain"],["31","荷蘭","Netherlands"],["61","澳洲","Australia"],["64","紐西蘭","New Zealand"]];
+const ccSelect=id=>`<select id="${id}" class="cc" aria-label="${T("國碼","Country code")}">${CC.map(([c,z,e])=>`<option value="${c}">+${c} ${T(z,e)}</option>`).join("")}<option value="other">${T("其他（手動輸入）","Other (type it)")}</option></select><input id="${id}X" class="ccx mono" inputmode="numeric" placeholder="+" aria-label="${T("國碼","Country code")}" hidden>`;
+const ccVal=id=>{const s=document.getElementById(id);return s.value==="other"?(document.getElementById(id+"X").value||"").replace(/\D/g,""):s.value;};
+const ccWire=id=>{const s=document.getElementById(id),x=document.getElementById(id+"X");if(!s)return;s.addEventListener("change",()=>{x.hidden=s.value!=="other";if(!x.hidden)x.focus();});};
+const e164=(cc,num)=>{const c=String(cc||"").replace(/\D/g,"");let n=String(num||"").replace(/\D/g,"");if(!c||c.length>4)return "";if(n.indexOf(c)===0&&String(num).trim()[0]==="+")n=n.slice(c.length);n=n.replace(/^0+/,"");return n.length<6||n.length>14?"":"+"+c+n;};
+const docNo=v=>String(v||"").toUpperCase().replace(/[\s-]/g,"");
+const twIdOk=id=>{if(!/^[A-Z][12]\d{8}$/.test(id))return false;const n="ABCDEFGHJKLMNPQRSTUVXYWZIO".indexOf(id[0])+10,d=[Math.floor(n/10),n%10,...id.slice(1).split("").map(Number)],w=[1,9,8,7,6,5,4,3,2,1,1];return d.reduce((t,x,i)=>t+x*w[i],0)%10===0;};
+const fmtS=s=>String(s).replace(/(\d{4})(?=\d)/g,"$1 ");
+const acceptDate=()=>{const d=C.dates.find(x=>/錄取/.test(x.label.zh||""));return d?fd(d.start):"";};
+function regSteps(active){
+  const st=[[T("網站報名","Register here"),T("填寫報名表，取得 12 碼報名流水號","Fill in the form, get your 12-digit number")],
+   [T("CMT 投稿","Submit on CMT"),T("投稿時在「HANZT Registration No.」欄填入流水號","Enter the number in the “HANZT Registration No.” field")],
+   [T("審查與錄取","Review & acceptance"),T(`錄取通知：${acceptDate()}`,`Notification: ${acceptDate()}`)],
+   [T("繳費","Payment"),T("錄取後透過成大繳費平台繳費，方式另行通知","Pay via the NCKU payment platform after acceptance")]];
+  return `<ol class="rstep" id="regSteps" aria-label="${T("報名流程","Registration steps")}">${st.map(([t,d],i)=>`<li class="${i+1<active?"done":i+1===active?"cur":""}" ${i+1===active?'aria-current="step"':""}><span class="n">${i+1<active?"✓":i+1}</span><div><b>${T("第 "+(i+1)+" 步","Step "+(i+1))}・${t}</b><span>${d}</span></div></li>`).join("")}</ol>`;
+}
+function setStep(n){const o=document.getElementById("regSteps");if(o)o.outerHTML=regSteps(n);}
+function step2Guide(){
+  const u=C.cmt&&C.cmt.submitUrl;
+  return `<section class="card s2g" id="step2Guide"><span class="eyebrow">${T("第 2 步","Step 2")}</span><h3>${T("到 Microsoft CMT 投稿，並填入報名流水號","Submit on Microsoft CMT and enter your registration number")}</h3>
+  <ol class="s2list">
+   <li>${T("先完成第 1 步，拿到 12 碼報名流水號（確認信裡也有）。","Finish step 1 and keep your 12-digit registration number (also in your confirmation email).")}</li>
+   <li>${T("登入 Microsoft CMT；第一次使用請先註冊帳號","Sign in to Microsoft CMT; first-time users create an account first")}（<a href="${C.cmt.accountHelp}" target="_blank" rel="noopener">${T("官方註冊說明","how to create an account")}</a>）。</li>
+   <li>${T("進入 HANZT 2027 投稿頁，按「+ Create new submission」。","Open the HANZT 2027 author console and click “+ Create new submission”.")}</li>
+   <li><b>${T("在「HANZT Registration No.」欄位填入流水號：只填 12 碼數字，不要空格。","In the “HANZT Registration No.” field, enter your registration number — 12 digits, no spaces.")}</b></li>
+   <li>${T("依「徵稿與投稿」頁的範本上傳摘要，送出。","Upload your abstract using the template on the Call for papers page and submit.")}</li>
+  </ol>
+  <div class="shot-slot" aria-hidden="true">${T("CMT 填寫畫面截圖（預留位置）","CMT screenshot (placeholder)")}</div>
+  <div class="cta">${u?`<a class="btn primary" href="${u}" target="_blank" rel="noopener">${T("前往 CMT 投稿","Go to CMT")}</a>`:`<span class="btn" aria-disabled="true">${T("CMT 投稿連結即將公布","CMT link coming soon")}</span>`}<a class="btn" href="#cfp">${T("徵稿與投稿說明","Call for papers")}</a></div></section>`;
+}
+function doneCard(r){
+  const u=C.cmt&&C.cmt.submitUrl;
+  return `<div class="card regdone"><span class="eyebrow ok">✓ ${T("第 1 步完成","Step 1 done")}</span>
+   <p style="margin:0">${T("你的報名流水號","Your registration number")}</p>
+   <div class="serial"><b class="mono" id="doneSerial">${esc(fmtS(r.serial))}</b><button class="btn" type="button" data-copy="${esc(r.serial)}">${T("複製","Copy")}</button></div>
+   <p class="note" style="margin:0">${T("確認信已寄到你的 Email。請記下這組號碼，下一步要用。","A confirmation email is on its way. Keep this number — you need it next.")}${r.demo?T("（展示模式：不會真的寄信）"," (demo: no email sent)"):""}</p>
+   <div class="feebox">${feeBreakdown({cur:r.currency,stage:r.stage,items:r.items,total:r.total},true)}<p class="note" style="margin:6px 0 0">${T("現在不需要繳費，錄取後透過成大繳費平台繳費。","No payment now — you will pay via the NCKU platform after acceptance.")}</p></div>
+   <div class="next2"><b>${T("下一步：第 2 步 到 CMT 投稿","Next: step 2 — submit on CMT")}</b><span>${T("投稿時在「HANZT Registration No.」欄位貼上這組流水號（12 碼數字，不含空格）。","Paste this number (12 digits, no spaces) into the “HANZT Registration No.” field when you submit.")}</span>
+   <div class="cta">${u?`<a class="btn primary" href="${u}" target="_blank" rel="noopener">${T("前往 CMT 投稿 →","Go to CMT →")}</a>`:""}<a class="btn${u?"":" primary"}" href="#step2Guide" data-jump="step2Guide">${T("看第 2 步怎麼做","How to do step 2")}</a><button class="btn" type="button" id="regAgain">${T("再報名一位","Register another person")}</button></div></div></div>`;
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-copy]"); if(c){const v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{c.textContent=T("已複製 ✓","Copied ✓");setTimeout(()=>c.textContent=T("複製","Copy"),1800);}).catch(()=>{c.textContent=T("請手動選取複製","Select and copy manually");});return;}
+  const j=e.target.closest("[data-jump]"); if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"});}
+});
+
 /* ---------- 線上報名 ---------- */
 const IDN=[{v:"general",zh:"國內一般",en:"Domestic"},{v:"student",zh:"國內學生",en:"Domestic student"},{v:"intl",zh:"國際一般（USD）",en:"International (USD)"},{v:"intlStudent",zh:"國際學生（USD）",en:"International student (USD)"}];
 const IDX={general:0,student:1,intl:2,intlStudent:3};
 const demoNote=()=>C.apiUrl?"":`<div class="banner info">${T("展示模式：尚未連接後端，資料只會暫存在這個頁面，不會真的送出或寄信。","Demo mode: not connected to the backend; nothing is sent.")}</div>`;
-V.submit=()=>`${head("Registration",T("線上報名","Online registration"),T("論文請先到 Microsoft CMT 投稿，本頁是大會報名。送出後會取得報名流水號並收到確認信，匯款時請在備註欄填寫流水號。","Submit papers on Microsoft CMT first; this page is for registration. You will get a registration number and a confirmation email — put the number in your bank-transfer remarks."))}
-<div class="banner info"><b>${T("要投稿論文？","Submitting a paper?")}</b> ${T("論文一律透過 Microsoft CMT 投稿，請見","All papers are submitted via Microsoft CMT — see")} <a href="#cfp">${T("徵稿與投稿","Call for papers")}</a>${T("。",".")}</div>
+V.submit=()=>`${head("Registration",T("線上報名","Online registration"),T("報名分四步：先在本頁報名取得 12 碼報名流水號，再到 Microsoft CMT 投稿並填入流水號，審查錄取後透過成大繳費平台繳費。","Four steps: register here to get your 12-digit registration number, submit your paper on Microsoft CMT with that number, then pay through the NCKU payment platform after acceptance."))}
+${regSteps(1)}
 ${demoNote()}
 ${tabs("sub",[
- [{zh:"線上報名",en:"Register"},()=>preOpen()?`<div class="card" style="display:grid;gap:12px;text-align:center;padding:36px 20px"><span class="eyebrow">${T("尚未開放","Not open yet")}</span><h3 style="font-size:1.35rem">${T(`線上報名將於 ${fd(C.feeStages[0].start)} 開放`,`Online registration opens on ${fd(C.feeStages[0].start)}`)}</h3><p class="note">${T("開放後即可在此填寫報名表；早鳥優惠至 "+fd(C.feeStages[0].end)+"。費用可先參考「註冊費用」頁的試算。",`Early-bird rates apply until ${fd(C.feeStages[0].end)}. Meanwhile, see the Fees page to estimate your fee.`)}</p><div class="cta" style="justify-content:center;margin-top:4px"><a class="btn primary" href="#register">${T("查看註冊費用","See fees")}</a></div></div>`:`<form class="form card" id="subForm" novalidate>
+ [{zh:"第 1 步：線上報名",en:"Step 1: Register"},()=>preOpen()?`<div class="card" style="display:grid;gap:12px;text-align:center;padding:36px 20px"><span class="eyebrow">${T("尚未開放","Not open yet")}</span><h3 style="font-size:1.35rem">${T(`線上報名將於 ${fd(C.feeStages[0].start)} 開放`,`Online registration opens on ${fd(C.feeStages[0].start)}`)}</h3><p class="note">${T("開放後即可在此填寫報名表；早鳥優惠至 "+fd(C.feeStages[0].end)+"。費用可先參考「註冊費用」頁的試算。",`Early-bird rates apply until ${fd(C.feeStages[0].end)}. Meanwhile, see the Fees page to estimate your fee.`)}</p><div class="cta" style="justify-content:center;margin-top:4px"><a class="btn primary" href="#register">${T("查看註冊費用","See fees")}</a></div></div>`:`<div id="regDone"></div><form class="form card" id="subForm" novalidate>
   ${stageBanner()}
   <div class="field"><span class="lbl req">${T("1. 身分","1. Category")}</span><div class="seg">${IDN.map((d,i)=>`<label><input type="radio" name="identity" value="${d.v}" ${i===0?"checked":""}><span>${T(d.zh,d.en)}</span></label>`).join("")}</div><span class="hint">${T("國內身分以新台幣計價，國際身分以美金計價。","Domestic: NTD. International: USD.")}</span></div>
   <div class="field"><span class="lbl">${T("2. 基本註冊費","2. Registration fee")}</span><p class="mono" id="sBase" style="font-size:1.1rem"></p></div>
-  <div class="field"><span class="lbl">${T("3. 加選項目（可複選）","3. Add-ons (choose any)")}</span><div class="seg">${C.addons.map(a=>`<label><input type="checkbox" name="addon" value="${a.key}"><span>${L(a.name)}<br><span class="note mono" data-addfee="${a.key}"></span></span></label>`).join("")}</div><span class="hint" id="iopHint">${T("IOP 會議論文集出版須同時勾選一般論文或學生論文競賽。","IOP publication requires an oral paper or student competition entry.")}</span></div>
-  <fieldset data-show="oral" hidden style="border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:12px"><legend class="lbl">${T("一般論文","Oral paper")}</legend>
-   <div class="frow"><div class="field"><label class="req" for="sOralCmt">${T("CMT 論文編號","CMT paper ID")}</label><input id="sOralCmt" name="oralCmt" class="mono" inputmode="numeric"></div><div class="field"><label class="req" for="sOralTitle">${T("論文題目","Paper title")}</label><input id="sOralTitle" name="oralTitle"></div></div></fieldset>
-  <fieldset data-show="student" hidden style="border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:12px"><legend class="lbl">${T("學生論文競賽","Student paper competition")}</legend>
-   <div class="frow"><div class="field"><label class="req" for="sStuCmt">${T("CMT 論文編號","CMT paper ID")}</label><input id="sStuCmt" name="studentCmt" class="mono" inputmode="numeric"></div><div class="field"><label class="req" for="sStuTitle">${T("論文題目","Paper title")}</label><input id="sStuTitle" name="studentTitle"></div></div></fieldset>
-  <fieldset data-show="poster" hidden style="border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:12px"><legend class="lbl">${T("海報競賽","Poster competition")}</legend>
-   <div class="field"><label class="req" for="sPosterTitle">${T("海報題目","Poster title")}</label><input id="sPosterTitle" name="posterTitle"></div></fieldset>
-  <div class="field"><span class="lbl">${T("4. 基本資料","4. Your details")}</span></div>
+  <div class="field"><span class="lbl">${T("3. 發表與加選項目（可複選）","3. Presentation & add-ons (choose any)")}</span><div class="seg">${C.addons.map(a=>`<label><input type="checkbox" name="addon" value="${a.key}"><span>${L(a.name)}<br><span class="note mono" data-addfee="${a.key}"></span></span></label>`).join("")}</div><span class="hint" id="iopHint">${T("論文題目與內容請在第 2 步到 CMT 投稿時填寫。IOP 會議論文集出版須同時勾選一般論文或學生論文競賽。","Paper titles and files go into CMT in step 2. IOP publication requires an oral paper or student competition entry.")}</span></div>
+  <div class="field"><span class="lbl">${T("4. 基本資料（用於造冊與繳費，請與證件相同）","4. Your details (used for payment records — match your ID/passport)")}</span></div>
+  <div class="field" data-dom><span class="lbl req">${T("證件類別","ID type")}</span><div class="seg"><label><input type="radio" name="docType" value="id" checked><span>${T("中華民國身分證","Taiwan national ID")}</span></label><label><input type="radio" name="docType" value="passport"><span>${T("外籍人士（填護照）","Foreign national (passport)")}</span></label></div><span class="hint">${T("在臺外籍生、外籍人士請選「外籍人士」，填護照號碼，不收居留證號。","Foreign nationals in Taiwan (incl. students): choose this and enter your passport number — ARC numbers are not accepted.")}</span></div>
   <div class="frow">
-   <div class="field"><label class="req" for="sName">${T("姓名","Full name")}</label><input id="sName" name="name" autocomplete="name"></div>
+   <div class="field"><label class="req" for="sName" id="sNameLbl">${T("姓名","Full name")}</label><input id="sName" name="name" autocomplete="name"><span class="hint" id="sNameHint"></span></div>
+   <div class="field"><label class="req" for="sDoc" id="sDocLbl">${T("身分證字號","National ID number")}</label><input id="sDoc" name="docNo" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false"><span class="hint" id="sDocHint"></span></div>
+  </div>
+  <div class="frow">
    <div class="field"><label class="req" for="sAff">${T("單位／學校","Affiliation")}</label><input id="sAff" name="affiliation" autocomplete="organization"></div>
-  </div>
-  <div class="frow">
    <div class="field"><label for="sJob">${T("職稱／系級","Position")}</label><input id="sJob" name="position"></div>
-   <div class="field"><label class="req" for="sPhone">${T("電話","Phone")}</label><input id="sPhone" name="phone" type="tel" autocomplete="tel" placeholder="0912-345-678"><span class="hint" id="sPhoneHint">${T("手機或市話皆可","Mobile or landline")}</span></div>
   </div>
+  <div class="field"><label class="req" for="sPhone">${T("電話（含國碼）","Phone (with country code)")}</label><div class="ccrow">${ccSelect("sCc")}<input id="sPhone" name="phone" type="tel" autocomplete="tel-national" placeholder="912 345 678"></div><span class="hint">${T("先選國碼，再填號碼（開頭的 0 可省略）。忘記流水號時，要用這支電話和證件號碼查詢。","Pick your country code, then your number (drop any leading 0). You will need this phone number and your ID/passport number to look up your registration number.")}</span></div>
   <div class="intlbox" data-intl hidden>
-   <p class="note" style="margin:0">${T("以下資料會印在邀請函上，供簽證申請使用，請與護照完全相同。護照號碼與出生日期可不填，但部分駐外館處會要求。","These details are printed on your invitation letter for visa purposes — enter them exactly as in your passport. Passport number and date of birth are optional, but some missions require them.")}</p>
+   <p class="note" style="margin:0">${T("國籍與出生日期會印在邀請函上，供簽證申請使用。出生日期可不填，但部分駐外館處會要求。","Nationality and date of birth are printed on your invitation letter for visa purposes. Date of birth is optional, but some missions require it.")}</p>
    <div class="frow">
-    <div class="field"><label for="sPName">${T("護照英文姓名","Name as in passport")}</label><input id="sPName" name="passportName" autocomplete="off" placeholder="e.g. PUTRI, ANA"><span class="hint">${T("留空＝使用上方姓名","Leave blank to use the name above")}</span></div>
     <div class="field"><label class="req" for="sNat">${T("國籍","Nationality")}</label><input id="sNat" name="nationality" autocomplete="country-name" placeholder="e.g. Indonesia"></div>
-   </div>
-   <div class="frow">
-    <div class="field"><label for="sPNo">${T("護照號碼","Passport number")}</label><input id="sPNo" name="passportNo" autocomplete="off"></div>
     <div class="field"><label for="sDob">${T("出生日期","Date of birth")}</label><input id="sDob" name="dob" type="date"></div>
    </div>
   </div>
   <div class="field"><label class="req" for="sEmail">Email</label><input id="sEmail" name="email" type="email" autocomplete="email"><span class="hint">${T("報名確認信與流水號會寄到這裡","Your confirmation and registration number will be sent here")}</span></div>
   <details class="card" style="padding:14px 18px;margin:0"><summary>${T("個人資料蒐集、處理及利用告知","Privacy notice")}</summary><div class="note" style="display:grid;gap:6px;padding-top:8px">${T(
-    `<p>依據《個人資料保護法》，${C.short} 大會（主辦：${C.organizers[0].items.map(oname).join("、")}；承辦：${C.organizers[1].items.map(oname).join("、")}）告知如下：</p><p>一、蒐集目的：研討會報名、繳費核對、收據開立、會議通知與會務聯繫。</p><p>二、蒐集類別：姓名、單位、職稱、Email、電話、學生身分證明、國籍與護照資料（國際與會者，用於邀請函）、論文或海報題目與 CMT 編號、繳費紀錄。</p><p>三、利用期間與方式：自蒐集起至會議結束後〔待填〕年內，由大會與主辦、承辦單位於上述目的範圍內利用。</p><p>四、您可依個資法第 3 條請求查詢、閱覽、更正、停止利用或刪除，請來信 hanzt2027@gmail.com。</p><p>五、若不提供必要資料，將無法完成報名。</p>`,
-    `<p>${C.short} collects your name, affiliation, position, email, phone, student proof, nationality and passport details (international delegates, for the invitation letter), paper/poster titles with CMT IDs and payment records solely for registration, payment matching, receipts and conference communication. Data are kept for 〔待填〕 years after the conference. To access, correct or delete your data, email hanzt2027@gmail.com. Without the required data we cannot process your registration.</p>`)}</div></details>
+    `<p>依據《個人資料保護法》，${C.short} 大會（主辦：${C.organizers[0].items.map(oname).join("、")}；承辦：${C.organizers[1].items.map(oname).join("、")}）告知如下：</p><p>一、蒐集目的：研討會報名、投稿與報名資料對應、造冊與透過成大繳費平台繳費、收據開立、邀請函、會議通知與會務聯繫。</p><p>二、蒐集類別：姓名、身分證字號（本國籍）或護照號碼（外籍人士）、國籍與出生日期（國際身分）、單位、職稱、Email、電話、學生身分證明、繳費紀錄。</p><p>三、利用期間與方式：自蒐集起至會議結束後〔待填〕年內，由大會與主辦、承辦單位於上述目的範圍內利用；造冊資料將提供本校出納單位辦理收費。</p><p>四、您可依個資法第 3 條請求查詢、閱覽、更正、停止利用或刪除，請來信 hanzt2027@gmail.com。</p><p>五、若不提供必要資料，將無法完成報名。</p>`,
+    `<p>${C.short} collects your name, national ID number (Taiwan citizens) or passport number (foreign nationals), nationality and date of birth (international), affiliation, position, email, phone, student proof and payment records solely for registration, matching your CMT submission, payment through the NCKU payment platform (the list is shared with the university cashier), receipts, invitation letters and conference communication. Data are kept for 〔待填〕 years after the conference. To access, correct or delete your data, email hanzt2027@gmail.com. Without the required data we cannot process your registration.</p>`)}</div></details>
   <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="consent" style="margin-top:6px"><span class="req">${T("我已閱讀並同意上述個人資料蒐集、處理及利用告知","I have read and agree to the privacy notice")}</span></label>
   <div class="feebox" id="subFee" aria-live="polite"></div>
+  <p class="note" style="margin:0">${T("現在不需要繳費。錄取後會透過成大繳費平台繳費，方式另行通知。","No payment is needed now. You will pay through the NCKU payment platform after acceptance.")}</p>
   <div id="subMsg" aria-live="polite"></div>
-  <div><button class="btn primary" type="submit" id="subBtn">${T("確認送出","Submit")}</button></div>
+  <div><button class="btn primary" type="submit" id="subBtn">${T("送出報名，取得流水號","Submit & get my number")}</button></div>
  </form>`],
- [{zh:"查詢報名狀態",en:"Check status"},()=>`<form class="form card" id="verForm" novalidate><h3>${T("查詢報名","Look up")}</h3><p class="note">${T("請輸入確認信中的報名流水號與 Email。","Enter your registration number and email.")}</p>
-   <div class="frow"><div class="field"><label class="req" for="vSerial">${T("報名流水號","Registration number")}</label><input id="vSerial" class="mono" placeholder="HZ27-0001" autocapitalize="characters"></div><div class="field"><label class="req" for="vEmail">Email</label><input id="vEmail" type="email" autocomplete="email"></div></div>
+ [{zh:"忘記流水號／查詢",en:"Find my number"},()=>`<form class="form card" id="verForm" novalidate><h3>${T("查詢報名流水號與狀態","Find your registration number")}</h3><p class="note">${T("請輸入報名時填的證件號碼與電話（含國碼）。","Enter the ID/passport number and phone number (with country code) you registered with.")}</p>
+   <div class="frow"><div class="field"><label class="req" for="vDoc">${T("身分證字號或護照號碼","National ID or passport number")}</label><input id="vDoc" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+   <div class="field"><label class="req" for="vPhone">${T("電話（含國碼）","Phone (with country code)")}</label><div class="ccrow">${ccSelect("vCc")}<input id="vPhone" type="tel" autocomplete="tel-national"></div></div></div>
    <div id="verMsg" aria-live="polite"></div><div><button class="btn primary" type="submit">${T("查詢","Look up")}</button></div></form>
    <div id="manageArea"></div>`]
-])}`;
+])}
+${step2Guide()}`;
 
 function confirmMail(rows,title,okLabel){return new Promise(res=>{
   const d=document.createElement("dialog");d.className="hz-dlg";
@@ -1987,26 +2056,36 @@ function readFile(f){return new Promise((res,rej)=>{if(f.size>20*1024*1024)retur
 const showMsg=(id,ok,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=`<div class="msg ${ok?"ok":"err"}">${html}</div>`;};
 function recordCard(rec){
   return `<div class="card" style="display:grid;gap:12px;margin-top:20px">
-   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="mono" style="font-size:1.3rem">${esc(rec.serial)}</span>${statusPill(rec.payment)}</div>
-   <p class="note">${esc(rec.name)}・${esc(rec.identity)}・${esc(rec.stage)}${T("費率","")}</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="mono" style="font-size:1.3rem;letter-spacing:.04em">${esc(fmtS(rec.serial))}</span><button class="btn" type="button" data-copy="${esc(rec.serial)}" style="padding:4px 12px">${T("複製","Copy")}</button>${statusPill(rec.payment)}</div>
+   <p class="note">${esc(rec.name)}・${esc(rec.identity)}・${esc(rec.stage)}${T("費率","")}${rec.createdAt?`・${T("報名於","registered")} ${esc(rec.createdAt)}`:""}</p>
    <div class="feebox">${feeBreakdown({cur:rec.currency,stage:rec.stage,items:rec.items,total:rec.total},true)}</div>
-   ${rec.payment==="已繳費"?`<div class="msg ok"><b>${T("已完成繳費","Payment confirmed")}</b>${rec.paidAt?`<br><span class="note">${esc(rec.paidAt)}</span>`:""}</div>`:rec.payment==="待核對"?`<p>${T("已收到你的繳費表單","We have your payment form")}${rec.formAt?`（${esc(rec.formAt)}）`:""}${T("，工作人員確認入帳後會寄出繳費確認信。","; we will email you once the transfer is confirmed.")}</p>`
-   :rec.payment==="需處理"?`<div class="msg err">${T("你的繳費表單有資料需要確認，請查看我們寄給你的 Email，或來信 hanzt2027@gmail.com。","Some details in your payment form need checking — see our email or write to hanzt2027@gmail.com.")}</div>`
-   :`<p>${T("尚未收到繳費表單。匯款時請在備註欄填寫","Payment form not received yet. Put")} <b class="mono">${esc(rec.serial)}</b>${T("，匯款後填寫繳費表單上傳匯款證明。"," in your transfer remarks, then fill in the payment form.")}${payFormLink(rec.formUrl)}</p>`}
+   ${rec.payment==="已繳費"?`<div class="msg ok"><b>${T("已完成繳費","Payment confirmed")}</b>${rec.paidAt?`<br><span class="note">${esc(rec.paidAt)}</span>`:""}</div>`
+   :`<p>${T("CMT 投稿時，請在「HANZT Registration No.」欄填入上方流水號（12 碼數字，不含空格）。繳費：錄取後透過成大繳費平台繳費，方式另行通知。","When submitting on CMT, enter the number above (12 digits, no spaces) in the “HANZT Registration No.” field. Payment: via the NCKU payment platform after acceptance; details will follow.")}</p>`}
   </div>`;
 }
 function initSubmit(){
   const f=document.getElementById("subForm"); if(!f) return;
+  ccWire("sCc");
   const picked=()=>[...f.querySelectorAll("input[name=addon]:checked")].map(b=>b.value);
+  const isIntl=()=>{const v=f.elements.identity.value;return v==="intl"||v==="intlStudent";};
+  const usePass=()=>isIntl()||f.elements.docType.value==="passport";
+  let lastIntl=null;
   const sync=()=>{
-    const idn=f.elements.identity.value, cat=IDX[idn]??0, ci=curIdx(cat), stu=idn==="student"||idn==="intlStudent";
+    const idn=f.elements.identity.value, cat=IDX[idn]??0, intl=isIntl();
     const paper=picked().some(k=>PAPER_ADDONS.includes(k));
     const iop=f.querySelector("input[name=addon][value=iop]"); if(iop){iop.disabled=!paper; if(!paper) iop.checked=false;}
     f.querySelectorAll("[data-addfee]").forEach(el=>{const a=ADDON(el.dataset.addfee), n=addonFee(a,C.feeStages[curStage()],cat); el.textContent=n?"+ "+amt(C.feeCur[cat],n):T("免費","Free");});
-    f.querySelectorAll("[data-show]").forEach(el=>el.hidden=!picked().includes(el.dataset.show));
-    const intl=idn==="intl"||idn==="intlStudent", ph=document.getElementById("sPhone"), phh=document.getElementById("sPhoneHint");
     f.querySelectorAll("[data-intl]").forEach(el=>el.hidden=!intl);
-    if(ph){ph.placeholder=intl?"+62 812 3456 7890":"0912-345-678"; phh.textContent=intl?T("國際電話請加國碼，例：+62 812 3456 7890（WhatsApp 號碼亦可）","Include your country code, e.g. +62 812 3456 7890 (WhatsApp number is fine)"):T("手機或市話皆可","Mobile or landline");}
+    f.querySelectorAll("[data-dom]").forEach(el=>el.hidden=intl);
+    const pass=usePass(), mode=(intl?"i":"d")+(pass?"p":"n");
+    if(mode!==lastIntl){lastIntl=mode;
+      document.getElementById("sNameLbl").textContent=pass?T("姓名（與護照相同）","Full name (as in passport)"):T("姓名（與身分證相同）","Full name (as on your ID card)");
+      document.getElementById("sNameHint").textContent=pass?T("請依護照英文姓名填寫，例：PUTRI, ANA","Exactly as in your passport, e.g. PUTRI, ANA"):T("請填身分證上的姓名","As shown on your national ID card");
+      document.getElementById("sDocLbl").textContent=pass?T("護照號碼","Passport number"):T("身分證字號","National ID number");
+      document.getElementById("sDocHint").textContent=pass?T("英文字母與數字，與護照相同（不收居留證號）","Letters and digits, exactly as in your passport (ARC numbers not accepted)"):T("例：A123456789","e.g. A123456789");
+      document.getElementById("sDoc").placeholder=pass?"e.g. X1234567":"A123456789";
+      const cc=document.getElementById("sCc"); if(!intl&&cc.value!=="886"){cc.value="886";cc.dispatchEvent(new Event("change"));}
+    }
     const r=calcReg(cat,picked());
     document.getElementById("sBase").textContent=`${amt(r.cur,r.items[0].amount)}（${r.stage}）`;
     document.getElementById("subFee").innerHTML=feeBreakdown(r);
@@ -2014,37 +2093,40 @@ function initSubmit(){
   f.addEventListener("input",sync); f.addEventListener("change",sync); sync();
   f.addEventListener("submit",async e=>{
     e.preventDefault(); const btn=document.getElementById("subBtn"); const v=n=>(f.elements[n]?.value||"").trim();
-    const p={action:"register",identity:f.elements.identity.value,addons:picked(),name:v("name"),affiliation:v("affiliation"),position:v("position"),phone:v("phone"),email:v("email"),consent:f.elements.consent.checked,lang:lang};
-    if(p.identity==="intl"||p.identity==="intlStudent")Object.assign(p,{passportName:v("passportName"),nationality:v("nationality"),passportNo:v("passportNo"),dob:v("dob")});
-    if(p.addons.includes("oral")) Object.assign(p,{oralCmt:v("oralCmt"),oralTitle:v("oralTitle")});
-    if(p.addons.includes("student")) Object.assign(p,{studentCmt:v("studentCmt"),studentTitle:v("studentTitle")});
-    if(p.addons.includes("poster")) p.posterTitle=v("posterTitle");
+    const intl=isIntl(), pass=usePass(), doc=docNo(v("docNo")), cc=ccVal("sCc"), phone=e164(cc,v("phone"));
+    const p={action:"register",docType:pass?"passport":"id",identity:f.elements.identity.value,addons:picked(),name:v("name"),docNo:doc,affiliation:v("affiliation"),position:v("position"),phoneCc:cc,phone:v("phone"),email:v("email"),consent:f.elements.consent.checked,lang:lang};
+    if(intl)Object.assign(p,{passportName:p.name,nationality:v("nationality"),dob:v("dob")});else if(pass)p.passportName=p.name;
     const miss=[];
-    if(!p.name)miss.push(T("姓名","name"));if((p.identity==="intl"||p.identity==="intlStudent")&&!p.nationality)miss.push(T("國籍","nationality"));if(!p.affiliation)miss.push(T("單位","affiliation"));if(!p.phone)miss.push(T("電話","phone"));else if((p.phone.match(/\d/g)||[]).length<6||/[^\d\s+\-()#ext.]/i.test(p.phone))miss.push(T("電話格式（只能有數字、空格、+、-）","phone number (digits, spaces, + and - only)"));
-    if((p.identity==="intl"||p.identity==="intlStudent")&&p.phone&&!/^\s*(\+|00)/.test(p.phone))miss.push(T("國際電話請加國碼（以 + 開頭）","phone with country code (start with +)"));if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email))miss.push("Email");
-    if(p.addons.includes("oral")){if(!p.oralCmt)miss.push(T("一般論文 CMT 編號","oral paper CMT ID"));if(!p.oralTitle)miss.push(T("一般論文題目","oral paper title"));}
-    if(p.addons.includes("student")){if(!p.studentCmt)miss.push(T("學生競賽 CMT 編號","student paper CMT ID"));if(!p.studentTitle)miss.push(T("學生競賽題目","student paper title"));}
-    if(p.addons.includes("poster")&&!p.posterTitle)miss.push(T("海報題目","poster title"));
-    const stuId=p.identity==="student"||p.identity==="intlStudent";
+    if(!p.name)miss.push(T("姓名","name"));
+    if(!doc)miss.push(pass?T("護照號碼","passport number"):T("身分證字號","national ID number"));
+    else if(pass?!/^[A-Z0-9]{5,20}$/.test(doc):!twIdOk(doc))miss.push(pass?T("護照號碼格式（英數字）","passport number (letters and digits)"):T("身分證字號格式不正確","a valid national ID number"));
+    if(intl&&!p.nationality)miss.push(T("國籍","nationality"));
+    if(!p.affiliation)miss.push(T("單位","affiliation"));
+    if(!v("phone"))miss.push(T("電話","phone"));else if(!phone)miss.push(T("電話格式（國碼＋號碼）","phone number (country code + number)"));
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email))miss.push("Email");
     if(!p.consent)miss.push(T("個資同意","privacy consent"));
-    if(miss.length) return showMsg("subMsg",false,T("請補齊：","Please complete: ")+miss.join("、"));
+    if(miss.length) return showMsg("subMsg",false,T("請補齊或修正：","Please complete or fix: ")+miss.join(T("、",", ")));
     btn.disabled=true; btn.textContent=T("送出中…","Submitting…");
     try{
       const r=await api(p); if(!r.ok) throw new Error(r.error||T("送出失敗，請稍後再試","Submission failed"));
-      showMsg("subMsg",true,`<b>${T("報名成功！","Registered!")}</b><br>${T("你的報名流水號","Your registration number")}：<b class="mono" style="font-size:1.4rem">${esc(r.serial)}</b><br>${T("應繳金額","Amount due")}：<b class="mono">${amt(r.currency,r.total)}</b>（${esc(r.stage)}）<br><b>${T("匯款時請在備註欄填寫流水號","Put this number in your bank-transfer remarks")} ${esc(r.serial)}</b><br><span class="note">${r.demo?T("展示模式：不會真的寄信。","Demo mode: no email sent."):T("確認信已寄到你的 Email，沒收到請檢查垃圾郵件匣。","A confirmation email has been sent (check your spam folder).")}</span><br>${T("匯款後請填寫繳費表單，上傳匯款證明","After paying, fill in the payment form and upload your transfer record")}${stuId?T("與學生證明"," and student ID proof"):""}${payFormLink(r.formUrl)}<br>${T("繳費確認後，我們會寄上大會邀請函（PDF）。","Your letter of invitation (PDF) will be emailed once payment is confirmed.")}`);
-      f.reset(); sync(); document.getElementById("subMsg").scrollIntoView({behavior:"smooth",block:"center"});
+      f.hidden=true; document.getElementById("regDone").innerHTML=doneCard(r); setStep(2);
+      document.getElementById("regAgain").onclick=()=>{document.getElementById("regDone").innerHTML="";f.reset();f.hidden=false;document.getElementById("subMsg").innerHTML="";lastIntl=null;sync();setStep(1);f.scrollIntoView({behavior:"smooth",block:"start"});};
+      document.getElementById("regSteps").scrollIntoView({behavior:"smooth",block:"start"});
     }catch(err){showMsg("subMsg",false,esc(err.message));}
-    finally{btn.disabled=false;btn.textContent=T("確認送出","Submit");}
+    finally{btn.disabled=false;btn.textContent=T("送出報名，取得流水號","Submit & get my number");}
   });
 }
 function initManage(){
   const v=document.getElementById("verForm"); if(!v) return;
+  ccWire("vCc");
   v.addEventListener("submit",async e=>{e.preventDefault();
-    const miss=[[vSerial,T("報名流水號","Registration number")],[vEmail,"Email"]].filter(([el])=>!el.value.trim()).map(([,n])=>n);
-    if(miss.length){showMsg("verMsg",false,T("請補齊：","Please fill in: ")+miss.join(T("、",", ")));(miss[0]===T("報名流水號","Registration number")?vSerial:vEmail).focus();return;}
+    const doc=docNo(vDoc.value), cc=ccVal("vCc"), ph=e164(cc,vPhone.value);
+    const miss=[]; if(!doc)miss.push(T("身分證字號或護照號碼","ID or passport number")); if(!vPhone.value.trim())miss.push(T("電話","phone")); else if(!ph)miss.push(T("電話格式（國碼＋號碼）","phone number (country code + number)"));
+    if(miss.length){showMsg("verMsg",false,T("請補齊或修正：","Please complete or fix: ")+miss.join(T("、",", ")));return;}
     const btn=v.querySelector("button[type=submit]"); document.getElementById("verMsg").innerHTML=`<p class="note">${T("查詢中，約需 5～10 秒…","Looking up… this can take 5–10 seconds")}</p>`;
-    try{const r=await busy(btn,T("查詢中…","Looking up…"),()=>api({action:"lookup",serial:vSerial.value.trim().toUpperCase(),email:vEmail.value.trim()})); if(!r.ok) throw new Error(r.error||T("查無資料","Not found"));
-      document.getElementById("verMsg").innerHTML=""; document.getElementById("manageArea").innerHTML=recordCard(r.record);}
+    try{const r=await busy(btn,T("查詢中…","Looking up…"),()=>api({action:"lookup",docNo:doc,phoneCc:cc,phone:vPhone.value.trim()})); if(!r.ok) throw new Error(r.error||T("查無資料","Not found"));
+      document.getElementById("verMsg").innerHTML=""; const recs=r.records||(r.record?[r.record]:[]);
+      document.getElementById("manageArea").innerHTML=(recs.length>1?`<p class="note" style="margin-top:16px">${T(`找到 ${recs.length} 筆報名`,`${recs.length} registrations found`)}</p>`:"")+recs.map(recordCard).join("");}
     catch(err){showMsg("verMsg",false,esc(err.message));}
   });
 }
@@ -2221,11 +2303,10 @@ async function demoApi(p){
   const IDZ={general:"國內一般",student:"國內學生",intl:"國際一般",intlStudent:"國際學生"};
   switch(p.action){
     case "register":{
-      const cat=IDX[p.identity]??0, r=calcReg(cat,p.addons||[]); const serial="HZ27-"+String(++demo.seq).padStart(4,"0");
-      const titles=[p.oralTitle&&`一般論文 #${p.oralCmt}：${p.oralTitle}`,p.studentTitle&&`學生競賽 #${p.studentCmt}：${p.studentTitle}`,p.posterTitle&&`海報：${p.posterTitle}`].filter(Boolean).join("；");
-      demo.rows.push({serial,createdAt:iso(todayD()),name:p.name,affiliation:p.affiliation,position:p.position,email:p.email.toLowerCase(),phone:p.phone,identity:IDZ[p.identity],currency:r.cur,stage:r.stage,items:r.items,total:r.total,addonText:(p.addons||[]).map(k=>L(ADDON(k).name)).join("、"),titles,payment:"未繳費",paidAt:"",note:""});
+      const cat=IDX[p.identity]??0, r=calcReg(cat,p.addons||[]); let serial; do{serial=String(1+Math.floor(Math.random()*9));while(serial.length<12)serial+=Math.floor(Math.random()*10);}while(demo.rows.some(x=>x.serial===serial));
+      demo.rows.push({serial,createdAt:iso(todayD()),name:p.name,docNo:p.docNo,affiliation:p.affiliation,position:p.position,email:p.email.toLowerCase(),phone:e164(p.phoneCc,p.phone),identity:IDZ[p.identity],currency:r.cur,stage:r.stage,items:r.items,total:r.total,addonText:(p.addons||[]).map(k=>L(ADDON(k).name)).join("、"),titles:"",payment:"未繳費",paidAt:"",note:""});
       return {ok:true,serial,total:r.total,currency:r.cur,stage:r.stage,items:r.items,demo:true};}
-    case "lookup":{const r=demo.rows.find(x=>x.serial===String(p.serial).toUpperCase()&&x.email===String(p.email).toLowerCase());return r?{ok:true,record:{...r}}:{ok:false,error:T("查無資料，請確認流水號與 Email","Not found — check the number and email")};}
+    case "lookup":{const ph=e164(p.phoneCc,p.phone);const rs=demo.rows.filter(x=>x.docNo===p.docNo&&x.phone===ph);return rs.length?{ok:true,records:rs.map(x=>({...x,name:x.name.split(/\s+/).map(w=>w.length<=1?w:w[0]+"＊".repeat(Math.min(w.length-1,4))).join(" ")})).reverse()}:{ok:false,error:T("查無資料，請確認證件號碼與電話（含國碼）是否與報名時相同","Not found — check your ID/passport number and phone (with country code)")};}
     case "staffLogin":return p.key==="demo"?{ok:true,token:"demo",sheetUrl:""}:{ok:false,error:T("密碼錯誤","Wrong password")};
     case "staffList":{const q=(p.q||"").toLowerCase();const has=(r,w)=>(r.addonText||"").includes(w);const ST={unpaid:"未繳費",review:"待核對",issue:"需處理",paid:"已繳費"};
       const list=demo.rows.filter(r=>(p.filter==="all"||(ST[p.filter]&&r.payment===ST[p.filter])||(p.filter==="oral"&&has(r,"一般論文"))||(p.filter==="student"&&has(r,"學生"))||(p.filter==="poster"&&has(r,"海報"))||(p.filter==="iop"&&has(r,"IOP")))&&(!q||[r.serial,r.name,r.email,r.affiliation,r.titles,r.payRef].join(" ").toLowerCase().includes(q)));
@@ -2282,12 +2363,12 @@ function buildIndex(){
   C.news.forEach(n=>add(L(n.title),`${n.date} ${L(n.text)}`,"home"));
   C.feeCats.forEach((c,ci)=>add(`${L(c)} ${T("基本註冊費","registration fee")}`,C.feeStages.map(st=>`${L(st.name)}（${st.start}～${st.end}）${C.feeCur[ci]} ${st.conf[ci]}`).join("；"),"register"));
   C.addons.forEach(a=>add(`${T("加選","Add-on")}：${L(a.name)}`,a.fee==="stage"?C.feeCats.map((c,ci)=>`${L(c)} ${C.feeCur[ci]} ${(C.feeStages[0].iop||[])[ci]||0}`).join("；"):(a.fee[0]||a.fee[1]?`NTD ${a.fee[0]}／USD ${a.fee[1]}`:T("免費","Free")),"register"));
-  add(T("匯款帳戶","Bank details"),C.bank.map(([a,b])=>`${a}：${b}`).join("；"),"register");
+  add(T("繳費方式","Payment"),T("錄取後透過成大繳費平台繳費，方式與期限另行通知；報名時不需付款","Pay via the NCKU payment platform after acceptance; no payment at registration"),"register");
   add(T("取消與退費規定","Refund policy"),C.refund,"register");
-  add(T("報名流程","How to register"),T("線上報名 → 取得流水號與確認信 → 匯款（備註填流水號）→ 收到繳費確認信","Register online → get your number & email → pay by transfer with the number in remarks → confirmation"),"register");
+  add(T("報名流程","How to register"),T("① 網站報名取得 12 碼流水號 → ② CMT 投稿填流水號 → ③ 審查錄取 → ④ 成大繳費平台繳費","① Register here for a 12-digit number → ② submit on CMT with that number → ③ acceptance → ④ pay via NCKU platform"),"submit");
   add(T("線上報名","Online registration"),T("選擇身分，再加選海報競賽、一般論文、學生論文競賽或 IOP 出版","Choose your category and add a poster, oral paper, student competition or IOP publication"),"submit",{tab:["sub",0]});
   add(T("CMT 投稿","Submit via CMT"),T("先註冊 Microsoft CMT 帳號，再依作者投稿說明到 CMT 投稿","Create a CMT account, then submit on CMT"),"cfp");
-  add(T("繳費與查詢狀態","Payment & status"),T("用報名流水號與 Email 查詢報名與繳費狀態","Check your status with your registration number and email"),"submit",{tab:["sub",1]});
+  add(T("忘記流水號／查詢狀態","Find my registration number"),T("用證件號碼（身分證字號或護照號碼）與電話（含國碼）查詢流水號與狀態","Look up your number and status with your ID/passport number and phone (with country code)"),"submit",{tab:["sub",1]});
   C.topics.forEach(g=>g.items.forEach(([c,n,d])=>add(`${c} ${L(n)}`,`${L(g.area)}：${L(d)}`,"cfp",{tab:["cfp",0]})));
   C.formats.forEach(([h,d])=>add(`${L(h)} ${T("格式規定","format")}`,d,"cfp",{tab:["cfp",1]}));
   C.prizes.forEach(([h,d])=>add(`${h} ${T("獎項","prize")}`,d,"cfp",{tab:["cfp",2]}));
