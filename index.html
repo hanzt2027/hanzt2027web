@@ -1901,7 +1901,7 @@ const PAPER_ADDONS=["oral","student"];
 const addonFee=(a,s,cat)=>a.fee==="stage"?((s.iop||[])[cat]||0):(a.fee[curIdx(cat)]||0);
 const amtF=(cur,n)=>Number(n)===0?T("免費","Free"):amt(cur,n);
 function curStage(){ return stageIndex(iso(todayD())); }
-const preOpen=()=>iso(todayD())<C.feeStages[0].start;
+const preOpen=()=>false; /* 2026-12-08 實驗室實戰測試：報名提前開放。正式要改回：const preOpen=()=>iso(todayD())<C.feeStages[0].start; */
 function calcReg(cat,picked){
   const k=curStage(), s=C.feeStages[k], cur=C.feeCur[cat], ci=curIdx(cat);
   const items=[{name:T("基本註冊費","Registration"),amount:s.conf[cat]}];
