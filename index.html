@@ -1251,6 +1251,8 @@ html[lang="en"] .hx-cd .cap{white-space:normal;min-height:2.8em;display:flex;ali
 }
 /* 連不到線上字型時，本機的 Noto Sans TC 會把 š、Č 畫壞，名單改用系統字型 */
 .nofont .cdir li{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+/* 分頁按鈕列只左右捲，不出現直向捲軸 */
+.tabs{overflow-y:hidden;padding-bottom:1px}
 </style>
 </head>
 <body>
@@ -1321,9 +1323,9 @@ const CONFIG = {
     [{zh:"抄襲與一稿多投", en:"Plagiarism & duplicate submission"}, "〔待填〕抄襲、一稿多投的認定與處理方式"],
     [{zh:"出席規定", en:"Attendance"}, "〔待填〕錄取論文須有作者親自出席發表的規定"],
     [
-      {zh:"註冊費", en:"Registration fee"},
+      {zh:"報名費", en:"Registration fee"},
       {
-        zh: "每篇錄取論文至少須有 1 位作者完成註冊並繳費，費用詳見「註冊費用」頁。",
+        zh: "每篇錄取論文至少須有 1 位作者完成報名並繳費，費用詳見「報名費用」頁。",
         en: "At least one author of each accepted paper must register and pay; see the Fees page."
       }
     ],
@@ -1359,15 +1361,33 @@ const CONFIG = {
     h2carRegister: ""
   },
   dates: [
-    {label:{zh:"早鳥註冊", en:"Early-bird registration"}, start:"2027-01-15", end:"2027-04-15"},
+    {label:{zh:"早鳥報名", en:"Early-bird registration"}, start:"2027-01-15", end:"2027-04-15"},
     {label:{zh:"摘要投稿截止", en:"Abstract submission deadline"}, start:"2027-02-01", deadline:true},
     {label:{zh:"學生論文競賽投稿截止", en:"Student paper competition deadline"}, start:"2027-02-15", deadline:true},
     {label:{zh:"錄取通知", en:"Notification of acceptance"}, start:"2027-02-20"},
-    {label:{zh:"一般註冊", en:"Regular registration"}, start:"2027-04-16", end:"2027-06-16"},
+    {label:{zh:"一般報名", en:"Regular registration"}, start:"2027-04-16", end:"2027-06-16"},
     {label:{zh:"全文投稿截止", en:"Full paper submission deadline"}, start:"2027-05-15", deadline:true},
-    {label:{zh:"大會舉行／現場註冊", en:"Conference & on-site registration"}, start:"2027-06-17", end:"2027-06-20"}
+    {label:{zh:"大會舉行／現場報名", en:"Conference & on-site registration"}, start:"2027-06-17", end:"2027-06-20"}
   ],
   news: [
+    {
+      date: "2026-12-04",
+      cat: "cfp",
+      title: {zh:"論文範本開放下載", en:"Paper templates available"},
+      text: {
+        zh: "摘要範本與全文範本已可在「徵稿與投稿」頁下載。摘要最多 1 頁、250 字；全文最多 4 頁。",
+        en: "The abstract and full paper templates can now be downloaded from the Call for papers page. Abstracts: max. 1 page and 250 words. Full papers: max. 4 pages."
+      }
+    },
+    {
+      date: "2026-12-02",
+      cat: "general",
+      title: {zh:"國際指導委員名單公布", en:"International Steering Committee announced"},
+      text: {
+        zh: "本屆國際指導委員共 62 位學者，來自 18 個國家。完整名單請見「會議資訊」頁。",
+        en: "The International Steering Committee brings together 62 scholars from 18 countries. See the full list on the Conference information page."
+      }
+    },
     {
       date: "2026-11-11",
       cat: "general",
@@ -1390,9 +1410,9 @@ const CONFIG = {
     {
       date: "2026-11-11",
       cat: "reg",
-      title: {zh:"註冊資訊公布", en:"Registration information"},
+      title: {zh:"報名資訊公布", en:"Registration information"},
       text: {
-        zh: "線上註冊預計 2027 年 1 月開放，早鳥優惠至 2027/4/15。費用與報名方式請見「註冊」頁。",
+        zh: "線上報名預計 2027 年 1 月開放，早鳥優惠至 2027/4/15。費用與報名方式請見「報名費用」頁。",
         en: "Online registration is expected to open in January 2027, with early-bird rates until 15 Apr 2027. See the Registration page for fees and details."
       }
     }
@@ -1542,7 +1562,7 @@ const CONFIG = {
     [
       {zh:"報名與金流組", en:"Registration & payment"},
       "何侑霖、Taqi Arrafi",
-      {zh:"註冊費、贊助方案與線上付款", en:"Registration fees, sponsorship packages and online payment"}
+      {zh:"報名費、贊助方案與線上付款", en:"Registration fees, sponsorship packages and online payment"}
     ],
     [
       {zh:"交通與住宿組", en:"Travel & accommodation"},
@@ -1880,7 +1900,7 @@ const CONFIG = {
         [
           {zh:"費用怎麼計算？", en:"How are fees calculated?"},
           {
-            zh: "系統依報名當天日期自動判斷早鳥（1/15–4/15）、一般或現場費率，基本註冊費依身分而定。海報、口頭發表與學生論文競賽不另收費，只有勾選 IOP 出版需加收費用。可先用「註冊」頁的費用試算器估算。",
+            zh: "系統依報名當天日期自動判斷早鳥（1/15–4/15）、一般或現場費率，基本報名費依身分而定。海報、口頭發表與學生論文競賽不另收費，只有勾選 IOP 出版需加收費用。可先用「報名費用」頁的費用試算器估算。",
             en: "The early-bird (15 Jan–15 Apr), regular or on-site rate is applied automatically by your registration date, and the registration fee depends on your category. Posters, oral papers and the student competition are free; only IOP publication costs extra. Use the fee calculator on the Registration page."
           }
         ]
@@ -2108,7 +2128,7 @@ const CONFIG = {
     [
       {zh:"單純贊助", en:"Supporter"},
       {
-        zh: "直接贊助大會經費，公司名稱或 logo 列於網站與摘要集贊助名單（非封面）；每贊助 NTD 10,000 含 1 人註冊、2 日午餐與 6/18 晚宴",
+        zh: "直接贊助大會經費，公司名稱或 logo 列於網站與摘要集贊助名單（非封面）；每贊助 NTD 10,000 含 1 人報名、2 日午餐與 6/18 晚宴",
         en: "Direct support for the conference; company name or logo in the sponsor list on the website and in the abstract book (not the cover). Every NTD 10,000 covers 1 registration, lunch on both days and the 18 June banquet."
       },
       "NTD 20,000"
@@ -2121,7 +2141,7 @@ const CONFIG = {
     ],
     [
       {zh:"攤位權益", en:"Benefits"},
-      {zh:"含 2 人註冊、2 日午餐與 6/18 晚宴", en:"2 registrations, lunch on both days and the 18 June banquet"}
+      {zh:"含 2 人報名、2 日午餐與 6/18 晚宴", en:"2 registrations, lunch on both days and the 18 June banquet"}
     ],
     [
       {zh:"網站曝光", en:"Website exposure"},
@@ -2262,7 +2282,7 @@ function hero(){
    <div class="cta">
      <a class="btn primary fx-water" href="#submit"><span class="tx">${T("線上報名","Register")}</span>${BTNFX.water}</a>
      <a class="btn fx-plane" href="#cfp"><span class="tx">${T("徵稿與投稿","Call for papers")}</span><img class="pl" src="${asset("images/hero/plane.webp")}" alt=""></a>
-     <a class="btn fx-drop" href="#register"><span class="tx">${T("註冊費用","Fees")}</span></a>
+     <a class="btn fx-drop" href="#register"><span class="tx">${T("報名費用","Fees")}</span></a>
      <a class="btn fx-arrow" href="#contact"><span class="tx">${T("參展贊助","Sponsor")}</span>${BTNFX.arrow}</a>
    </div>
    </div>
@@ -2518,13 +2538,13 @@ function ctryDir(list){
 /* ---------- views ---------- */
 const V={};
 V.home=()=>{
-  const cats={all:T("全部","All"),general:T("公告","General"),cfp:T("徵稿","Papers"),reg:T("註冊","Registration"),agenda:T("議程","Program"),notice:T("行前通知","Briefing"),award:T("得獎","Awards")};
+  const cats={all:T("全部","All"),general:T("公告","General"),cfp:T("徵稿","Papers"),reg:T("報名","Registration"),agenda:T("議程","Program"),notice:T("行前通知","Briefing"),award:T("得獎","Awards")};
   const f=tabState.news||"all";
   const allNews=C.news.filter(n=>!(C.hideTodo&&/〔待填〕/.test(L(n.title)))).filter(n=>f==="all"||n.cat===f).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.date.localeCompare(a.date));
   const news=tabState.newsAll?allNews:allNews.slice(0,3);
   const GP=C.period||{start:C.start,end:C.end}, e=D(GP.end);e.setDate(e.getDate()+1);
   const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(C.short)}&dates=${GP.start.replace(/-/g,"")}/${iso(e).replace(/-/g,"")}&location=${encodeURIComponent(L(C.venue))}`;
-  const quick=[["cfp","Call for papers",T("徵稿與投稿","Call for papers"),T("投稿主題、CMT 投稿方式、作者須知與範本","Topics, CMT submission, guidelines, templates")],["submit","Register",T("線上報名","Register"),T("報名、繳費、查詢狀態","Register, pay, check status")],["register","Fees",T("註冊費用","Fees"),T("各階段費用與費用試算","Fees by stage and calculator")],["agenda","Program",T("議程","Program"),T("6/17–6/20 議程與逐篇發表時間","17–20 June program and paper slots")],["venue","Travel",T("交通住宿","Travel & venue"),T("交通方式、地圖、住宿與晚宴","Getting there, map, hotels, banquet")],["faq","FAQ","FAQ",T("報名、投稿、費用、交通問答","Common questions")]];
+  const quick=[["cfp","Call for papers",T("徵稿與投稿","Call for papers"),T("投稿主題、CMT 投稿方式、作者須知與範本","Topics, CMT submission, guidelines, templates")],["submit","Register",T("線上報名","Register"),T("報名、繳費、查詢狀態","Register, pay, check status")],["register","Fees",T("報名費用","Fees"),T("各階段費用與費用試算","Fees by stage and calculator")],["agenda","Program",T("議程","Program"),T("6/17–6/20 議程與逐篇發表時間","17–20 June program and paper slots")],["venue","Travel",T("交通住宿","Travel & venue"),T("交通方式、地圖、住宿與晚宴","Getting there, map, hotels, banquet")],["faq","FAQ","FAQ",T("報名、投稿、費用、交通問答","Common questions")]];
   return `
   <section class="section" id="news">${head("News",T("最新消息","News"))}
     <div class="filters">${Object.entries(cats).map(([k,v])=>`<button class="chip" data-news="${k}" aria-pressed="${f===k}">${v}</button>`).join("")}</div>
@@ -2594,7 +2614,7 @@ ${C.hideTodo&&!C.keynotes.some(k=>!/〔待填〕/.test(k.name))?`<p class="note 
 V.cfp=()=>{const dls=C.dates.filter(d=>d.deadline&&showDate(d));
 return `${head("Call for papers",T("徵稿資訊","Call for papers"),T("三大投稿領域；一般論文、學生論文競賽與海報三種發表形式。","Three topic areas; oral, student competition and poster."))}
 <div class="grid3">${dls.map(d=>`<div class="card rv"><span class="eyebrow">Deadline</span><h3 style="margin-top:6px">${L(d.label)}</h3><p class="mono">${isD(d.extendedTo||d.start)?fd(d.extendedTo||d.start)+" 23:59":esc(d.start)}</p><p style="margin-top:6px">${d.tbd?tbd():""} ${isD(d.extendedTo||d.start)?stTag(d.extendedTo||d.start):""}</p></div>`).join("")}
-<div class="card rv" style="display:grid;gap:10px;align-content:center"><p>${T("每篇論文至少須有 1 人完成註冊。","At least one author must register per paper.")}</p>${cmtBtn(true)}</div></div>
+<div class="card rv" style="display:grid;gap:10px;align-content:center"><p>${T("每篇論文至少須有 1 人完成報名。","At least one author must register per paper.")}</p>${cmtBtn(true)}</div></div>
 <section class="section"><h2>${T("如何投稿（Microsoft CMT）","How to submit (Microsoft CMT)")}</h2>
  <ol class="steps"><li><b>${T("先到本網站「線上報名」完成報名，取得 12 碼報名流水號。","First register on this website to get your 12-digit registration number.")}</b><br><a href="#submit">${T("前往線上報名","Go to registration")}</a></li><li>${T("註冊 Microsoft CMT 帳號。","Create a Microsoft CMT account.")}<br><a href="${esc(C.cmt.accountHelp)}" target="_blank" rel="noopener">${T("CMT 帳號註冊說明","How to create a CMT account")}</a></li><li>${T("依照 CMT 作者投稿說明填寫投稿表單並上傳稿件。","Follow the CMT author guide to fill in the form and upload your paper.")}<br><a href="${esc(C.cmt.submitHelp)}" target="_blank" rel="noopener">${T("CMT 作者投稿說明","CMT author submission guide")}</a></li><li>${T("到本會議的 CMT 頁面投稿，並在「HANZT Registration No.」欄填入報名流水號（12 碼數字，不含空格）：","Submit on this conference's CMT site and enter your registration number (12 digits, no spaces) in the “HANZT Registration No.” field:")}<div style="margin-top:8px">${cmtBtn(false)}</div></li><li>${T("錄取後透過成大繳費平台繳費，方式另行通知。","After acceptance, pay through the NCKU payment platform; details will follow.")}</li></ol>
  <p class="note">${T("所有論文僅接受透過 CMT 投稿，不受理 Email 或其他方式投稿。","Papers are accepted only through CMT; email or other submissions are not accepted.")}</p></section>
@@ -2621,7 +2641,7 @@ function curStage(){ return stageIndex(iso(todayD())); }
 const preOpen=()=>false; /* 2026-12-08 實驗室實戰測試：報名提前開放。正式要改回：const preOpen=()=>iso(todayD())<C.feeStages[0].start; */
 function calcReg(cat,picked){
   const k=curStage(), s=C.feeStages[k], cur=C.feeCur[cat], ci=curIdx(cat);
-  const items=[{name:T("基本註冊費","Registration"),amount:s.conf[cat]}];
+  const items=[{name:T("基本報名費","Registration"),amount:s.conf[cat]}];
   C.addons.forEach(a=>{ if(picked.includes(a.key)) items.push({name:L(a.name),amount:addonFee(a,s,cat),key:a.key}); });
   return {k,stage:L(s.name),stageEnd:s.end,cur,items,total:items.reduce((t,i)=>t+i.amount,0)};
 }
@@ -2636,13 +2656,13 @@ const bankCard=()=>`<div class="card"><h3>${T("匯款資訊","Bank details")}</h
 V.register=()=>{
   const k=curStage();
   const th=C.feeStages.map((s,i)=>`<th class="num">${L(s.name)}<br><span class="mono note" style="font-weight:400">${fd(s.start,true)}–${fd(s.end,true)}</span>${i===k?`<br><span class="tag now">${preOpen()?T(`${fd(s.start,true)}起開放`,`Opens ${fd(s.start,true)}`):T("目前","Now")}</span>`:""}${s.onsite?`<br><span class="note" style="font-weight:400">${T("僅限現場，供參考","On-site only, for reference")}</span>`:""}</th>`).join("");
-  return `${head("Registration",T("研討會註冊","Registration"),T("系統依報名當天日期自動判斷早鳥或一般費率；身分決定以新台幣或美金計價。金額屬暫定。","Early-bird or regular rates are applied automatically by date; your category sets the currency. Provisional amounts."))}
-  <section style="display:grid;gap:12px"><h3>${T("基本註冊費","Registration fee")} ${tbd()}</h3>
+  return `${head("Registration",T("報名費用","Registration"),T("系統依報名當天日期自動判斷早鳥或一般費率；身分決定以新台幣或美金計價。","Early-bird or regular rates are applied automatically by date; your category sets the currency."))}
+  <section style="display:grid;gap:12px"><h3>${T("基本報名費","Registration fee")}</h3>
   <div class="tw"><table><thead><tr><th>${T("身分","Category")}</th>${th}</tr></thead><tbody>${C.feeCats.map((c,ci)=>`<tr><td>${L(c)}</td>${C.feeStages.map((s,i)=>`<td class="num${i===k?" cur":""}">${amt(C.feeCur[ci],s.conf[ci])}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
   <section style="display:grid;gap:12px"><h3>${T("加選項目（可複選）","Add-ons (choose any)")} ${tbd()}</h3>
   <p>${C.addons.filter(a=>a.fee!=="stage").map(a=>`<span class="tag">${L(a.name)}・${T("免費","Free")}</span>`).join(" ")}</p>
-  <p class="note">${T("發表論文、海報或參加學生論文競賽不另收費，報名時勾選並填寫題目即可。只有 IOP 會議論文集出版需另外付費（須同時勾選一般論文或學生論文競賽），含註冊費的總價如下：","Presenting a paper or poster, or entering the student competition, is free — just tick it and enter the title. Only IOP proceedings publication costs extra (requires an oral paper or student competition entry). Total including registration:")}</p>
-  <div class="tw"><table><thead><tr><th>${T("註冊費＋IOP 出版（總價）","Registration + IOP (total)")}</th>${th}</tr></thead><tbody>${C.feeCats.map((c,ci)=>`<tr><td>${L(c)}</td>${C.feeStages.map((s,i)=>`<td class="num${i===k?" cur":""}">${amt(C.feeCur[ci],(s.conf[ci]||0)+((s.iop||[])[ci]||0))}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
+  <p class="note">${T("發表論文、海報或參加學生論文競賽不另收費，報名時勾選並填寫題目即可。只有 IOP 會議論文集出版需另外付費（須同時勾選一般論文或學生論文競賽），含報名費的總價如下：","Presenting a paper or poster, or entering the student competition, is free — just tick it and enter the title. Only IOP proceedings publication costs extra (requires an oral paper or student competition entry). Total including registration:")}</p>
+  <div class="tw"><table><thead><tr><th>${T("報名費＋IOP 出版（總價）","Registration + IOP (total)")}</th>${th}</tr></thead><tbody>${C.feeCats.map((c,ci)=>`<tr><td>${L(c)}</td>${C.feeStages.map((s,i)=>`<td class="num${i===k?" cur":""}">${amt(C.feeCur[ci],(s.conf[ci]||0)+((s.iop||[])[ci]||0))}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
   <section class="card" style="display:grid;gap:16px"><h3>${T("費用試算","Fee calculator")}</h3>
    <div class="field"><label for="fcCat">${T("身分","Category")}</label><select id="fcCat">${C.feeCats.map((c,i)=>`<option value="${i}">${L(c)}</option>`).join("")}</select></div>
    <div class="field"><span class="lbl">${T("加選項目","Add-ons")}</span><div class="seg">${C.addons.map(a=>`<label><input type="checkbox" class="fcAdd" value="${a.key}"><span>${L(a.name)}</span></label>`).join("")}</div></div>
@@ -2650,7 +2670,7 @@ V.register=()=>{
   <section style="display:grid;gap:14px"><h3>${T("報名流程","How to register")}</h3>
   <ol class="steps"><li>${T("在「線上報名」頁填寫報名表，取得 12 碼報名流水號與確認信","Register online and get your 12-digit registration number and confirmation email")} <a href="#submit">${T("前往報名","Register")}</a></li><li>${T("到 Microsoft CMT 投稿，在「HANZT Registration No.」欄填入流水號","Submit on Microsoft CMT and enter the number in the “HANZT Registration No.” field")}</li><li>${T("審查與錄取通知","Review and acceptance notification")}</li><li>${T("錄取後透過成大繳費平台繳費，方式另行通知","Pay through the NCKU payment platform after acceptance; details will follow")}</li></ol></section>
   <div class="grid2"><div class="card prose"><h3>${T("繳費方式","Payment")}</h3><p>${T("本屆改由成大繳費平台收費：錄取後依報名資料造冊，再通知繳費方式與期限。報名時不需要先付款。","Fees are collected through the NCKU payment platform. After acceptance we prepare the payment list and send you the payment method and deadline. No payment is needed when you register.")}</p></div>
-  <div class="card prose"><h3>${T("注意事項","Notes")}</h3><ul><li>${T("每篇論文至少須有 1 人註冊。","At least one registration per paper.")}</li><li>${T("學生身分證明的繳交方式，會在繳費通知中說明。","How to provide proof of student status will be explained in the payment notice.")}${T("繳費確認後，繳費確認信會附上大會邀請函（PDF）：國際與會者為英文版，可用於簽證申請；國內與會者為中文版，可供申請公（差）假。"," Once your payment is confirmed, an official letter of invitation (PDF) is attached to the confirmation email — usable for your visa application.")}</li><li>${T("IOP 會議論文集出版須搭配一般論文或學生論文競賽。","IOP publication requires an oral paper or student competition entry.")}</li><li>${C.refund}</li><li>${T("未盡事宜以現場公告為主，大會保留最終解釋權。","The organizers reserve the right of final interpretation.")}</li></ul><div class="cta" style="margin-top:4px"><a class="btn primary" href="#submit">${T("前往報名","Register now")}</a></div></div></div>`;
+  <div class="card prose"><h3>${T("注意事項","Notes")}</h3><ul><li>${T("每篇論文至少須有 1 人報名。","At least one registration per paper.")}</li><li>${T("學生身分證明的繳交方式，會在繳費通知中說明。","How to provide proof of student status will be explained in the payment notice.")}${T("繳費確認後，繳費確認信會附上大會邀請函（PDF）：國際與會者為英文版，可用於簽證申請；國內與會者為中文版，可供申請公（差）假。"," Once your payment is confirmed, an official letter of invitation (PDF) is attached to the confirmation email — usable for your visa application.")}</li><li>${T("IOP 會議論文集出版須搭配一般論文或學生論文競賽。","IOP publication requires an oral paper or student competition entry.")}</li><li>${C.refund}</li><li>${T("未盡事宜以現場公告為主，大會保留最終解釋權。","The organizers reserve the right of final interpretation.")}</li></ul><div class="cta" style="margin-top:4px"><a class="btn primary" href="#submit">${T("前往報名","Register now")}</a></div></div></div>`;
 };
 function updateCalc(){
   const o=document.getElementById("fcOut"); if(!o) return;
@@ -2715,10 +2735,10 @@ V.submit=()=>`${head("Registration",T("線上報名","Online registration"),T("�
 ${regSteps(1)}
 ${demoNote()}
 ${tabs("sub",[
- [{zh:"第 1 步：線上報名",en:"Step 1: Register"},()=>preOpen()?`<div class="card" style="display:grid;gap:12px;text-align:center;padding:36px 20px"><span class="eyebrow">${T("尚未開放","Not open yet")}</span><h3 style="font-size:1.35rem">${T(`線上報名將於 ${fd(C.feeStages[0].start)} 開放`,`Online registration opens on ${fd(C.feeStages[0].start)}`)}</h3><p class="note">${T("開放後即可在此填寫報名表；早鳥優惠至 "+fd(C.feeStages[0].end)+"。費用可先參考「註冊費用」頁的試算。",`Early-bird rates apply until ${fd(C.feeStages[0].end)}. Meanwhile, see the Fees page to estimate your fee.`)}</p><div class="cta" style="justify-content:center;margin-top:4px"><a class="btn primary" href="#register">${T("查看註冊費用","See fees")}</a></div></div>`:`<div id="regDone"></div><form class="form card" id="subForm" novalidate>
+ [{zh:"第 1 步：線上報名",en:"Step 1: Register"},()=>preOpen()?`<div class="card" style="display:grid;gap:12px;text-align:center;padding:36px 20px"><span class="eyebrow">${T("尚未開放","Not open yet")}</span><h3 style="font-size:1.35rem">${T(`線上報名將於 ${fd(C.feeStages[0].start)} 開放`,`Online registration opens on ${fd(C.feeStages[0].start)}`)}</h3><p class="note">${T("開放後即可在此填寫報名表；早鳥優惠至 "+fd(C.feeStages[0].end)+"。費用可先參考「報名費用」頁的試算。",`Early-bird rates apply until ${fd(C.feeStages[0].end)}. Meanwhile, see the Fees page to estimate your fee.`)}</p><div class="cta" style="justify-content:center;margin-top:4px"><a class="btn primary" href="#register">${T("查看報名費用","See fees")}</a></div></div>`:`<div id="regDone"></div><form class="form card" id="subForm" novalidate>
   ${stageBanner()}
   <div class="field"><span class="lbl req">${T("1. 身分","1. Category")}</span><div class="seg">${IDN.map((d,i)=>`<label><input type="radio" name="identity" value="${d.v}" ${i===0?"checked":""}><span>${T(d.zh,d.en)}</span></label>`).join("")}</div><span class="hint">${T("國內身分以新台幣計價，國際身分以美金計價。","Domestic: NTD. International: USD.")}</span></div>
-  <div class="field"><span class="lbl">${T("2. 基本註冊費","2. Registration fee")}</span><p class="mono" id="sBase" style="font-size:1.1rem"></p></div>
+  <div class="field"><span class="lbl">${T("2. 基本報名費","2. Registration fee")}</span><p class="mono" id="sBase" style="font-size:1.1rem"></p></div>
   <div class="field"><span class="lbl">${T("3. 發表與加選項目（可複選）","3. Presentation & add-ons (choose any)")}</span><div class="seg">${C.addons.map(a=>`<label><input type="checkbox" name="addon" value="${a.key}"><span>${L(a.name)}<br><span class="note mono" data-addfee="${a.key}"></span></span></label>`).join("")}</div><span class="hint" id="iopHint">${T("論文題目與內容請在第 2 步到 CMT 投稿時填寫。IOP 會議論文集出版須同時勾選一般論文或學生論文競賽。","Paper titles and files go into CMT in step 2. IOP publication requires an oral paper or student competition entry.")}</span></div>
   <div class="field"><span class="lbl">${T("4. 基本資料（用於造冊與繳費，請與證件相同）","4. Your details (used for payment records — match your ID/passport)")}</span></div>
   <div class="field" data-dom><span class="lbl req">${T("證件類別","ID type")}</span><div class="seg"><label><input type="radio" name="docType" value="id" checked><span>${T("中華民國身分證","Taiwan national ID")}</span></label><label><input type="radio" name="docType" value="passport"><span>${T("外籍人士（填護照）","Foreign national (passport)")}</span></label></div><span class="hint">${T("在台外籍生、外籍人士請選「外籍人士」，填護照號碼，不收居留證號。","Foreign nationals in Taiwan (incl. students): choose this and enter your passport number — ARC numbers are not accepted.")}</span></div>
@@ -2740,8 +2760,8 @@ ${tabs("sub",[
   </div>
   <div class="field"><label class="req" for="sEmail">Email</label><input id="sEmail" name="email" type="email" autocomplete="email"><span class="hint">${T("報名確認信與流水號會寄到這裡","Your confirmation and registration number will be sent here")}</span></div>
   <details class="card" style="padding:14px 18px;margin:0"><summary>${T("個人資料蒐集、處理及利用告知","Privacy notice")}</summary><div class="note" style="display:grid;gap:6px;padding-top:8px">${T(
-    `<p>依據《個人資料保護法》，${C.short} 大會（主辦：${C.organizers[0].items.map(oname).join("、")}；承辦：${C.organizers[1].items.map(oname).join("、")}）告知如下：</p><p>一、蒐集目的：研討會報名、投稿與報名資料對應、造冊與透過成大繳費平台繳費、收據開立、邀請函、會議通知與會務聯繫。</p><p>二、蒐集類別：姓名、身分證字號（本國籍）或護照號碼（外籍人士）、國籍與出生日期（國際身分）、單位、職稱、Email、電話、學生身分證明、繳費紀錄。</p><p>三、利用期間與方式：自蒐集起至會議結束後〔待填〕年內，由大會與主辦、承辦單位於上述目的範圍內利用；造冊資料將提供本校出納單位辦理收費。</p><p>四、您可依個資法第 3 條請求查詢、閱覽、更正、停止利用或刪除，請來信 hanzt2027@gmail.com。</p><p>五、若不提供必要資料，將無法完成報名。</p>`,
-    `<p>${C.short} collects your name, national ID number (Taiwan citizens) or passport number (foreign nationals), nationality and date of birth (international), affiliation, position, email, phone, student proof and payment records solely for registration, matching your CMT submission, payment through the NCKU payment platform (the list is shared with the university cashier), receipts, invitation letters and conference communication. Data are kept for 〔待填〕 years after the conference. To access, correct or delete your data, email hanzt2027@gmail.com. Without the required data we cannot process your registration.</p>`)}</div></details>
+    `<p>依據《個人資料保護法》，${C.short} 大會（主辦：${C.organizers[0].items.map(oname).join("、")}；承辦：${C.organizers[1].items.map(oname).join("、")}）告知如下：</p><p>一、蒐集目的：研討會報名、投稿與報名資料對應、造冊與透過成大繳費平台繳費、收據開立、邀請函、會議通知與會務聯繫。</p><p>二、蒐集類別：姓名、身分證字號（本國籍）或護照號碼（外籍人士）、國籍與出生日期（國際身分）、單位、職稱、Email、電話、學生身分證明、繳費紀錄。</p><p>三、利用期間與方式：自蒐集起至會議結束後 5 年內，由大會與主辦、承辦單位於上述目的範圍內利用；造冊資料將提供本校出納單位辦理收費。</p><p>四、您可依個資法第 3 條請求查詢、閱覽、更正、停止利用或刪除，請來信 hanzt2027@gmail.com。</p><p>五、若不提供必要資料，將無法完成報名。</p>`,
+    `<p>${C.short} collects your name, national ID number (Taiwan citizens) or passport number (foreign nationals), nationality and date of birth (international), affiliation, position, email, phone, student proof and payment records solely for registration, matching your CMT submission, payment through the NCKU payment platform (the list is shared with the university cashier), receipts, invitation letters and conference communication. Data are kept for 5 years after the conference. To access, correct or delete your data, email hanzt2027@gmail.com. Without the required data we cannot process your registration.</p>`)}</div></details>
   <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="consent" style="margin-top:6px"><span class="req">${T("我已閱讀並同意上述個人資料蒐集、處理及利用告知","I have read and agree to the privacy notice")}</span></label>
   <div class="feebox" id="subFee" aria-live="polite"></div>
   <p class="note" style="margin:0">${T("現在不需要繳費。錄取後會透過成大繳費平台繳費，方式另行通知。","No payment is needed now. You will pay through the NCKU payment platform after acceptance.")}</p>
@@ -3027,9 +3047,9 @@ async function api(p){
 }
 const DMEAL={l18:"出席",l19:"出席",d18:"非受邀",d19:"出席"};
 const demo={seq:3,rows:[
-  {serial:"HZ27-0001",createdAt:"2027-01-20 10:12",name:"王小明",affiliation:"示範大學",position:"教授",email:"demo@example.com",phone:"0912-345-678",identity:"國內一般",currency:"NTD",stage:"早鳥報名",items:[{name:"基本註冊費",amount:4300},{name:"一般論文發表",amount:0},{name:"IOP 會議論文集出版",amount:3900}],total:8200,addonText:"一般論文、IOP",titles:"一般論文 #12：示範論文題目",payment:"待核對",paidAt:"",note:"",formAt:"2027-01-25 09:30",payDate:"2027-01-24",payAmount:"6800",payRef:"12345",payProof:"#",check:"自動比對通過，請核對是否入帳",meals:DMEAL,diet:"葷食",allergy:"",receiptTitle:"示範大學",taxId:"12345678"},
+  {serial:"HZ27-0001",createdAt:"2027-01-20 10:12",name:"王小明",affiliation:"示範大學",position:"教授",email:"demo@example.com",phone:"0912-345-678",identity:"國內一般",currency:"NTD",stage:"早鳥報名",items:[{name:"基本報名費",amount:4300},{name:"一般論文發表",amount:0},{name:"IOP 會議論文集出版",amount:3900}],total:8200,addonText:"一般論文、IOP",titles:"一般論文 #12：示範論文題目",payment:"待核對",paidAt:"",note:"",formAt:"2027-01-25 09:30",payDate:"2027-01-24",payAmount:"6800",payRef:"12345",payProof:"#",check:"自動比對通過，請核對是否入帳",meals:DMEAL,diet:"葷食",allergy:"",receiptTitle:"示範大學",taxId:"12345678"},
   {serial:"HZ27-0002",createdAt:"2027-01-22 15:40",name:"Jane Doe",affiliation:"Example University",position:"PhD student",email:"jane@example.com",phone:"+1 555 0100",identity:"國際學生",currency:"USD",stage:"早鳥報名",items:[{name:"Registration",amount:150},{name:"Poster competition",amount:20}],total:170,addonText:"海報",titles:"海報：Sample poster",payment:"已繳費",paidAt:"2027-02-01 09:00",note:"",proof:"#",nationality:"United States",invite:"已附 2027-02-01 09:00",formAt:"2027-01-28 21:10",payDate:"2027-01-27",payAmount:"US$170",payRef:"FT2701",payProof:"#",check:"自動比對通過，請核對是否入帳",meals:{l18:"出席",l19:"不出席",d18:"非受邀",d19:"出席"},diet:"清真",allergy:"Peanuts"},
-  {serial:"HZ27-0003",createdAt:"2027-01-23 11:05",name:"陳同學",affiliation:"示範科大",position:"碩士生",email:"chen@example.com",phone:"0987-000-111",identity:"國內學生",currency:"NTD",stage:"早鳥報名",items:[{name:"基本註冊費",amount:3600}],total:3600,addonText:"",titles:"",payment:"需處理",paidAt:"",note:"",formAt:"2027-01-26 14:02",payDate:"2027-01-26",payAmount:"3000",payRef:"67890",payProof:"#",check:"金額不符：應繳 NT$ 3,600，表單填 NT$ 3,000；學生身分但沒有上傳學生證明",meals:DMEAL,diet:"蛋奶素",allergy:""}
+  {serial:"HZ27-0003",createdAt:"2027-01-23 11:05",name:"陳同學",affiliation:"示範科大",position:"碩士生",email:"chen@example.com",phone:"0987-000-111",identity:"國內學生",currency:"NTD",stage:"早鳥報名",items:[{name:"基本報名費",amount:3600}],total:3600,addonText:"",titles:"",payment:"需處理",paidAt:"",note:"",formAt:"2027-01-26 14:02",payDate:"2027-01-26",payAmount:"3000",payRef:"67890",payProof:"#",check:"金額不符：應繳 NT$ 3,600，表單填 NT$ 3,000；學生身分但沒有上傳學生證明",meals:DMEAL,diet:"蛋奶素",allergy:""}
 ]};
 async function demoApi(p){
   await new Promise(r=>setTimeout(r,300));
@@ -3095,7 +3115,7 @@ function buildIndex(){
   add(T("關於大會","About"),L(C.about),"info");
   C.dates.filter(showDate).forEach(d=>add(d.label,`${!isD(d.extendedTo||d.start)?d.start:d.extendedTo?fd(d.extendedTo):range(d.start,d.end)}${d.tbd?T("（暫定）"," (TBC)"):""}`,"home"));
   C.news.forEach(n=>add(L(n.title),`${n.date} ${L(n.text)}`,"home"));
-  C.feeCats.forEach((c,ci)=>add(`${L(c)} ${T("基本註冊費","registration fee")}`,C.feeStages.map(st=>`${L(st.name)}（${st.start}～${st.end}）${C.feeCur[ci]} ${st.conf[ci]}`).join("；"),"register"));
+  C.feeCats.forEach((c,ci)=>add(`${L(c)} ${T("基本報名費","registration fee")}`,C.feeStages.map(st=>`${L(st.name)}（${st.start}～${st.end}）${C.feeCur[ci]} ${st.conf[ci]}`).join("；"),"register"));
   C.addons.forEach(a=>add(`${T("加選","Add-on")}：${L(a.name)}`,a.fee==="stage"?C.feeCats.map((c,ci)=>`${L(c)} ${T("總價","total")} ${C.feeCur[ci]} ${(C.feeStages[0].conf[ci]||0)+((C.feeStages[0].iop||[])[ci]||0)}`).join("；"):(a.fee[0]||a.fee[1]?`NTD ${a.fee[0]}／USD ${a.fee[1]}`:T("免費","Free")),"register"));
   add(T("繳費方式","Payment"),T("錄取後透過成大繳費平台繳費，方式與期限另行通知；報名時不需付款","Pay via the NCKU payment platform after acceptance; no payment at registration"),"register");
   add(T("取消與退費規定","Refund policy"),C.refund,"register");
@@ -3176,7 +3196,7 @@ const NAV=[
   ["home",{zh:"首頁",en:"Home"}],
   {group:{zh:"會議資訊",en:"About"}, items:[["info",{zh:"大會資訊",en:"Conference"}],["speakers",{zh:"大會講者",en:"Speakers"}],["venue",{zh:"交通住宿",en:"Travel & venue"}],["visa",{zh:"簽證資訊",en:"Visa"}],["h2car",{zh:"氫能車競賽",en:"H₂ car contest"}]].filter(v=>v[0]!=="h2car"||C.showH2Car)},
   ["agenda",{zh:"議程",en:"Program"}],
-  {group:{zh:"徵稿與報名",en:"Papers & registration"}, items:[["cfp",{zh:"徵稿資訊",en:"Call for papers"}],["register",{zh:"註冊費用",en:"Fees"}],["submit",{zh:"線上報名",en:"Register"}]]},
+  {group:{zh:"徵稿與報名",en:"Papers & registration"}, items:[["cfp",{zh:"徵稿資訊",en:"Call for papers"}],["register",{zh:"報名費用",en:"Fees"}],["submit",{zh:"線上報名",en:"Register"}]]},
   ["faq",{zh:"FAQ",en:"FAQ"}],
   ["contact",{zh:"聯絡贊助",en:"Contact"}]
 ];
