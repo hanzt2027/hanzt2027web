@@ -28,7 +28,7 @@
 <title>HANZT 2027｜2027 氫能與淨零科技國際研討會・6/17–20 國立成功大學</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" onerror="document.documentElement.classList.add('nofont')">
 <style id="hz-css">/* 固定淺色主題（不隨系統深色模式切換）。Layout: periodic-table "H₂" tile identity over a graph-paper hero with rising hydrogen bubbles; cobalt ink + one flame cyan. Sticky nav, hash views. */
 :root{
   --bg:#f3f6f8; --surface:#ffffff; --sunk:#e8eef3; --ink:#0d1b2a; --muted:#566576; --line:#d5dee6; --line-strong:#b6c4d1;
@@ -1249,6 +1249,8 @@ html[lang="en"] .hx-cd .cap{white-space:normal;min-height:2.8em;display:flex;ali
  .hx-view{--up:clamp(0px,calc(var(--w)*.5375 - 100svh),calc(var(--w)*.1875 - var(--hd) - 22px));height:calc(min(max(calc(100svh - 56px),71vw),calc(var(--w)*.805)) - var(--up))}
  .hx-scene{top:calc(-1*var(--up))}
 }
+/* 連不到線上字型時，本機的 Noto Sans TC 會把 š、Č 畫壞，名單改用系統字型 */
+.nofont .cdir li{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
 </style>
 </head>
 <body>
@@ -2281,14 +2283,6 @@ function hero(){
   <div class="ticker"><b>${T("最新公告","News")}</b><div class="ticker-view"><div class="ticker-track">${news}${news}</div></div></div>
   </section>${C.partnerBanner&&C.partnerBanner.image?(()=>{const pb=C.partnerBanner,img=`<img src="${asset(pb.image)}" alt="${esc(pb.alt||"")}" width="1920" height="379" loading="lazy">`;return `<div class="wrap kv-banner">${pb.url?`<a href="${esc(pb.url)}" target="_blank" rel="noopener">${img}</a>`:img}</div>`;})():""}`;
 }
-/* 首頁插畫：往下捲時視差移動 */
-let pxRaf=0, pxOn=false;
-function startParallax(){
-  if(pxOn||matchMedia("(prefers-reduced-motion: reduce)").matches) return; pxOn=true;
-  const upd=()=>{pxRaf=0;const im=document.querySelector(".hx-pan");if(!im||innerWidth<901){if(im)im.style.transform="";return;}const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-    im.style.transform=`translate3d(0,${Math.max(0,scrollY)*0.18}px,0)`;};
-  addEventListener("scroll",()=>{if(!pxRaf)pxRaf=requestAnimationFrame(upd);},{passive:true}); upd();
-}
 /* 主視覺資訊欄：日程點選與倒數連動、標題光點跟隨游標 */
 let heroPick=null, heroN=0, heroRaf=0;
 function heroCd(cap,n,sub){
@@ -2500,21 +2494,23 @@ function startToc(cur){
 /* 國際指導委員：點陣世界地圖＋依國家分組 */
 const WORLD=["3zv0zxm8iogelejzygb58ikf","3q9su4msw376ooj1ltdkephb","28bph2b370e93w8xvqx4sdq4","24qh3aace4yne0yvpopknj1s","24qt4uoljh9zm1hf8q3thon4","24ygm9dlvz2bpbg7skniqxvk","2519wbdusfbgvtx7kopgd81s","24vjjnc9tl5zuyyh05ap0s1s","24vjjnc9tl5zuyyh03tf6phc","24sucrzll8f7l6a9ru2gffgg","25bd77doz8rwvhct2sxpnjls","2591nc4t0ffm1tadkxplbjeo","24rbttht5esvdnalatyh2eps","250rpp5xuckr82cila6cxc74","25bq6pkz54kb4uge5focjif4","25xb1g3apup39e3q7ylonabk","274gqj2yedjtitrszc8djy0w","274gqqr2p72lsf5mpjuzm8lc","274gqqmqnraw6xkhqfou3aww","274gqtr28juk7kc2mnsqrrwg","274gqv6ucvge7rxta61s0000","25xb1fm2d8p66fi9680znu9s","25b1wq11pzz8f5m9u2gxjh1c","24qbeebkx43r0cgbzrmxse68","24qbeceg658kmloedob46kzk","24qbe8k6oxa54rnemjzv0jy0","24q8cs1zla62bejtt8veq3um","24q8czqijw3cmtpqcv0k6ari","24q8czqijvvj48z1extk84cc","24q8d0p2x7muttx8pqfuxx4s","24qbe3rcu0bfn1h368odkgzc","24q8cfkms29vsme0vhivshrs","24q8cem2eqy1e7kumjax374w","24q6svjzrb850atp66vpc69s","24q6svjzrauap4y1eh2o4h4w","24q5zuwd1aeezdlk9pgcolmo","24q5bylddqo6zw7c35gw5ce8","24q5bylddqo566var8sszqbk","24q5bylddqo5eyiif3gng8w0","24q5bylddqo56a98u4ue91xc"];
 const CTRY={"Saudi Arabia":[45,24],"New Zealand":[174,-41],Japan:[138,36.5],Poland:[19,52.5],Belgium:[4.5,50],Thailand:[101,15.5],Indonesia:[112,-7],USA:[-98,39],Philippines:[122,12.5],"Czech Republic":[15,49],Malaysia:[102,4],Vietnam:[107,16.5],Korea:[128,37],Spain:[-4,40],India:[78,22],Denmark:[9.5,56.5],China:[112,32],Australia:[146,-32]};
+const CTZH={"Saudi Arabia":"沙烏地阿拉伯","New Zealand":"紐西蘭",Japan:"日本",Poland:"波蘭",Belgium:"比利時",Thailand:"泰國",Indonesia:"印尼",USA:"美國",Philippines:"菲律賓","Czech Republic":"捷克",Malaysia:"馬來西亞",Vietnam:"越南",Korea:"韓國",Spain:"西班牙",India:"印度",Denmark:"丹麥",China:"中國",Australia:"澳洲"};
+const ctName=k=>lang==="en"?k:CTZH[k]||k;
 const wxy=([lo,la])=>[((lo+390)%360)/3*8+4,(72-la)/3*8+4];
 function ctryMap(g){
   let d="";WORLD.forEach((r,y)=>{let b=[...r].reduce((a,c)=>a*36n+BigInt(parseInt(c,36)),0n).toString(2).slice(1);for(let x=0;x<120;x++)if(b[x]==="1")d+=`M${x*8+4} ${y*8+4}h0`;});
   const t=wxy([120.2,23]),ks=Object.keys(g).filter(k=>CTRY[k]);
   return `<div class="wmap"><svg viewBox="0 14 960 306" role="img" aria-label="${T("委員所在國家分布","Where committee members are based")}"><path d="${d}" class="land"/>
   ${ks.map((k,i)=>{const p=wxy(CTRY[k]),h=Math.min(64,Math.abs(p[0]-t[0])*.28+12);return `<path class="arc" data-ct="${k}" pathLength="100" style="--i:${i}" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${((p[0]+t[0])/2).toFixed(1)} ${(Math.min(p[1],t[1])-h).toFixed(1)} ${t[0].toFixed(1)} ${t[1].toFixed(1)}"/>`;}).join("")}
-  ${ks.sort((a,b)=>g[b].length-g[a].length).map(k=>{const p=wxy(CTRY[k]),r=3+Math.sqrt(g[k].length)*2;return `<g class="pt" data-ct="${k}" tabindex="0" role="button" aria-label="${k} ${g[k].length}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(r+7).toFixed(1)}" fill="transparent"/><circle class="c" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}"/></g>`;}).join("")}
+  ${ks.sort((a,b)=>g[b].length-g[a].length).map(k=>{const p=wxy(CTRY[k]),r=3+Math.sqrt(g[k].length)*2;return `<g class="pt" data-ct="${k}" tabindex="0" role="button" aria-label="${ctName(k)} ${g[k].length}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(r+7).toFixed(1)}" fill="transparent"/><circle class="c" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}"/></g>`;}).join("")}
   <circle class="tw0" cx="${t[0].toFixed(1)}" cy="${t[1].toFixed(1)}" r="4.500"/></svg><p class="cap" data-idle="${T("連到台南","All routes lead to Tainan")}" aria-live="polite">${T("連到台南","All routes lead to Tainan")}</p></div>`;
 }
 function ctryDir(list){
   const g={};list.forEach(p=>(g[p.c]=g[p.c]||[]).push(p));
-  return ctryMap(g)+`<div class="cdir">${Object.keys(g).sort().map(k=>`<section data-ct="${k}"><h4>${k}<span>${g[k].length}</span></h4><ul>${g[k].map(p=>`<li><b>${p.n}</b><span>${p.a}</span></li>`).join("")}</ul></section>`).join("")}</div>`;
+  return ctryMap(g)+`<div class="cdir">${Object.keys(g).sort().map(k=>`<section data-ct="${k}"><h4>${ctName(k)}<span>${g[k].length}</span></h4><ul>${g[k].map(p=>`<li><b>${p.n}</b><span>${p.a}</span></li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 (function(){let lock=null;
-  const set=k=>{const m=document.querySelector(".wmap");if(!m)return;const box=m.parentElement;box.classList.toggle("pick",!!k);box.querySelectorAll("[data-ct]").forEach(x=>x.classList.toggle("on",x.dataset.ct===k));const c=m.querySelector(".cap"),s=k&&box.querySelector(`.cdir [data-ct="${k}"]`);c.textContent=s?`${k}・${s.querySelectorAll("li").length} ${T("位","members")}`:c.dataset.idle;};
+  const set=k=>{const m=document.querySelector(".wmap");if(!m)return;const box=m.parentElement;box.classList.toggle("pick",!!k);box.querySelectorAll("[data-ct]").forEach(x=>x.classList.toggle("on",x.dataset.ct===k));const c=m.querySelector(".cap"),s=k&&box.querySelector(`.cdir [data-ct="${k}"]`);c.textContent=s?`${ctName(k)}・${s.querySelectorAll("li").length} ${T("位","members")}`:c.dataset.idle;};
   document.addEventListener("pointerover",e=>{const m=document.querySelector(".wmap");if(!m||lock||e.pointerType!=="mouse")return;const x=e.target.closest("[data-ct]");set(x?x.dataset.ct:null);});
   const pick=(x,ev)=>{const k=x.dataset.ct;lock=lock===k?null:k;set(lock);if(lock){const s=document.querySelector(`.cdir [data-ct="${k}"]`);if(s){const r=s.getBoundingClientRect();if(r.bottom>innerHeight||r.top<120)scrollTo({top:r.top+scrollY-innerHeight*.35,behavior:calm()?"auto":"smooth"});}}};
   document.addEventListener("click",e=>{const x=e.target.closest(".wmap .pt");if(x)pick(x);});document.addEventListener("keydown",e=>{const x=e.target.closest&&e.target.closest(".wmap .pt");if(x&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(x);}});
@@ -3210,7 +3206,7 @@ function render(){
   document.getElementById("foot").innerHTML=`${(()=>{const og=C.organizers,ls=[og[1],og[0],...og.slice(2)].filter(Boolean).flatMap(g=>g.items).filter(x=>x&&x.logo);return ls.length?`<div class="foot-logos">${ls.map(x=>{const im=`<img src="${asset(x.logo)}" alt="${esc(oname(x))}" class="${x.wordmark?"wm":""}">`;return x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(oname(x))}">${im}</a>`:`<span title="${esc(oname(x))}">${im}</span>`;}).join("")}</div>`:"";})()}<div class="foot-org"><div><b>EVENT</b><span>${L(C.title)}</span>${lang==="zh"?`<br>${C.title.en}`:""}</div><div><b>ORGANIZER</b><span>${C.organizers[0].items.map(olink).join(T("、",", "))}</span>${footEn(C.organizers[0])}</div><div><b>HOST</b><span>${C.organizers[1].items.map(olink).join(T("、",", "))}</span>${footEn(C.organizers[1])}</div></div>
    <div>${T("往屆網站：","Past editions: ")}${C.pastSites.map(([y,u])=>`<a href="${u}" target="_blank" rel="noopener">${y}</a>`).join(T("　"," · "))}</div>`;
   document.getElementById("footEnd").innerHTML=`<div class="mono">© ${C.year} ${C.short}</div><img class="foot-logo" src="${asset("images/logo/hanzt-logo.webp")}" alt="HANZT ${C.year}" width="1274" height="360" loading="lazy">`;
-  if(cur==="home"){startCountdown();startHeroFx();startPlay();startKV();startParallax();}
+  if(cur==="home"){startCountdown();startHeroFx();startPlay();startKV();}
   if(cur==="register"){const fc=document.getElementById("fcCat");if(fc)fc.addEventListener("input",updateCalc);document.querySelectorAll(".fcAdd").forEach(b=>b.addEventListener("change",updateCalc));updateCalc();}
   if(cur==="submit"){initSubmit();initManage();}
   if(cur==="staff") renderStaff();
