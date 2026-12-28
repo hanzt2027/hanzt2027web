@@ -724,12 +724,7 @@ html[lang="en"] .hx .hx-en span{display:block}
 .hx-cd b{font-family:var(--serif);font-weight:900;font-size:clamp(2.6rem,3.6vw,3.5rem);line-height:1;color:var(--lake)}
 .hx-cd b small{font-family:var(--sans);font-size:1rem;font-weight:700;margin-left:6px;color:var(--ink)}
 .hx-cd span{color:var(--muted);font-size:1rem;margin-top:8px}
-.hx-strip{background:#fff;padding-top:30px}
 @media (max-width:900px){.hx .cta .btn.primary{grid-column:1/-1}}
-.hx-logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;padding-block:14px 26px}
-.hx-logos .lg{display:flex;align-items:center;gap:16px;color:var(--ink);font-weight:700;text-decoration:none;line-height:1.5;border-radius:0;padding:0;margin:0}
-.hx-logos a.lg:hover{background:none}.hx-logos a.lg:hover span{color:var(--lake)}
-.hx-logos img{height:62px;width:auto}.hx-logos img.wm{height:92px}
 @keyframes hxRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .hx.kv-anim .hx-copy>*{animation:hxRise .9s cubic-bezier(.16,.8,.24,1) both}
 .hx.kv-anim .hx-copy>:nth-child(2){animation-delay:.08s}.hx.kv-anim .hx-copy>:nth-child(n+3){animation-delay:.18s}.hx.kv-anim .hx-copy>.cta{animation-delay:.3s}
@@ -754,7 +749,6 @@ html[lang="en"] .hx .hx-en span{display:block}
   .hx-pass-in>div+div{border-left:0;border-top:1px solid var(--line)}
   .hx-pass-in>.hx-call{grid-row:auto}
   .hx-cd{text-align:left;display:flex!important;align-items:baseline;gap:16px}
-  .hx-strip{padding-top:12px}.hx-logos{justify-content:center;gap:12px 34px;padding-block:6px 18px}.hx-logos .lg span{display:none}.hx-logos img{height:46px}.hx-logos img.wm{height:64px}
 }
 
 /* ---- 首頁區塊 ---- */
@@ -2255,7 +2249,6 @@ function hero(){
   const t=C.title.en, k="Hydrogen Application", i=t.indexOf(k);
   const pre=i>0?t.slice(0,i).trim():"", main=i>=0?t.slice(i):t, cut=main.indexOf(" and ");
   const l1=cut>0?main.slice(0,cut):main, l2=cut>0?main.slice(cut+1):"";
-  const og=C.organizers, logos=[og[1],og[0],...og.slice(2)].filter(Boolean).flatMap(g=>g.items).filter(x=>x&&x.logo);
   const anim=!window.__kvPlayed; window.__kvPlayed=true;
   const bigD=x=>{const m=lang==="en"?/^(\w+), (\w+ \d+)(.*)$/.exec(x):null;if(m)return `<b aria-hidden="true">${m[2]}</b><span class="w">${x}</span>`;const z=/^([\d/]+)(.*)$/.exec(x);return z?`<b>${z[1]}</b><span class="w">${z[2]}</span>`:x;};
   const dts=C.dates.filter(showDate), nx=dts.findIndex(d=>{const a=d.extendedTo||d.start;return isD(a)&&state(a,d.end)==="up";});
@@ -2289,7 +2282,6 @@ function hero(){
      <a href="${gcal}" target="_blank" rel="noopener">${T("把大會加入 Google 日曆","Add the conference to Google Calendar")}</a></div>
     <ol class="hdl" id="heroTl" style="--n:${dts.length}">${dts.map((d,i)=>{const a=d.extendedTo||d.start,ok=isD(a),st=ok?state(a,d.end):"up";return`<li class="${st}${i===nx?" next":""}"><button type="button" aria-pressed="false" data-dl="${C.dates.indexOf(d)}"${ok?"":" disabled"}><span class="d">${!ok?esc(a):d.extendedTo?`<s>${fd(d.start,true)}</s> → ${bigD(fd(d.extendedTo,true))}`:bigD(range(d.start,d.end).replace(/^\d{4}\//,""))}</span><span class="l">${L(d.label)}</span><span class="t">${d.tbd?tbd():""} ${ok?stTag(a,d.end):""}</span></button></li>`}).join("")}</ol></div>
   </div>
-  ${logos.length?`<div class="hx-strip"><div class="hx-logos wrap">${logos.map(x=>{const inner=x.wordmark?`<img class="wm" src="${asset(x.logo)}" alt="${esc(oname(x))}" height="54">`:`<img src="${asset(x.logo)}" alt="" height="64"><span>${esc(oname(x))}</span>`;return x.url?`<a class="lg" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="lg">${inner}</div>`;}).join("")}</div></div>`:""}
   </section>${C.partnerBanner&&C.partnerBanner.image?(()=>{const pb=C.partnerBanner,img=`<img src="${asset(pb.image)}" alt="${esc(pb.alt||"")}" width="1920" height="379" loading="lazy">`;return `<div class="wrap kv-banner">${pb.url?`<a href="${esc(pb.url)}" target="_blank" rel="noopener">${img}</a>`:img}</div>`;})():""}`;
 }
 /* 主視覺資訊欄：日程點選與倒數連動、標題光點跟隨游標 */
