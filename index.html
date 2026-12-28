@@ -1201,11 +1201,9 @@ html[lang="en"] .hx-cd .cap{white-space:normal;min-height:2.8em;display:flex;ali
 .wmap{background:var(--deep);color:#fff;position:relative;margin-top:18px;padding:18px clamp(10px,2vw,28px) 10px;overflow:hidden}
 .wmap svg{display:block;width:100%;height:auto;overflow:visible}
 .wmap .land{stroke:#2f5d92;stroke-width:4.600;stroke-linecap:round;fill:none}
-.wmap .arc{fill:none;stroke:var(--leaf-lt);stroke-width:1.100;opacity:.55;stroke-dasharray:100;animation:arc 1.4s cubic-bezier(.4,0,.2,1) calc(var(--i)*50ms + .3s) backwards;transition:opacity .25s,stroke-width .25s}@keyframes arc{from{stroke-dashoffset:100}}
 .wmap .pt{cursor:pointer;outline:none}.wmap .c{fill:#fff;stroke:var(--deep);stroke-width:1.500;transition:fill .2s}
 .wmap .pt:hover .c,.wmap .pt.on .c,.wmap .pt:focus-visible .c{fill:var(--leaf-lt)}
-.pick .wmap .arc{opacity:.1}.pick .wmap .arc.on{opacity:1;stroke-width:2.600}.pick .wmap .pt:not(.on) .c{fill:#7fa3c9}
-.wmap .tw0{fill:var(--leaf-lt);stroke:#fff;stroke-width:2;pointer-events:none}
+.pick .wmap .pt:not(.on) .c{fill:#7fa3c9}
 .wmap .cap{position:absolute;left:clamp(14px,2.400vw,34px);bottom:18px;font-family:var(--serif);font-weight:900;font-size:clamp(1.05rem,2vw,1.6rem);color:#fff}
 .cdir{columns:3;column-gap:48px;margin-top:34px}
 .cdir section{display:block;break-inside:avoid;padding-bottom:26px;transition:opacity .25s}
@@ -1214,7 +1212,7 @@ html[lang="en"] .hx-cd .cap{white-space:normal;min-height:2.8em;display:flex;ali
 .cdir ul{list-style:none;margin:0;padding:0}.cdir li{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.45}.cdir li b{display:block}.cdir li span{font-size:.92rem;color:var(--muted)}
 .pick .cdir section:not(.on){opacity:.32}.cdir section.on h4{color:var(--leaf);border-color:var(--leaf)}
 @media (max-width:980px){.cdir{columns:2;column-gap:28px}}@media (max-width:600px){.cdir{columns:1}.wmap .cap{position:static;margin-top:6px}}
-@media (prefers-reduced-motion:reduce){.mill .bl,.wmap .arc,.toc{animation:none!important}.hx-pan{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mill .bl,.toc{animation:none!important}.hx-pan{opacity:1}}
 @media print{.toc,.wmap{display:none!important}.cdir section{opacity:1!important}}
 .hx-fly{translate:var(--sx,0px) var(--sy,0px);opacity:var(--mo,1)}
 .toc>div{padding-inline:0!important}
@@ -2534,11 +2532,11 @@ const ctName=k=>lang==="en"?k:CTZH[k]||k;
 const wxy=([lo,la])=>[((lo+390)%360)/3*8+4,(72-la)/3*8+4];
 function ctryMap(g){
   let d="";WORLD.forEach((r,y)=>{let b=[...r].reduce((a,c)=>a*36n+BigInt(parseInt(c,36)),0n).toString(2).slice(1);for(let x=0;x<120;x++)if(b[x]==="1")d+=`M${x*8+4} ${y*8+4}h0`;});
-  const t=wxy([120.2,23]),ks=Object.keys(g).filter(k=>CTRY[k]);
+  const ks=Object.keys(g).filter(k=>CTRY[k]);
+  const cap=T(`${Object.values(g).flat().length} 位・${Object.keys(g).length} 國`,`${Object.values(g).flat().length} members · ${Object.keys(g).length} countries`);
   return `<div class="wmap"><svg viewBox="0 14 960 306" role="img" aria-label="${T("委員所在國家分布","Where committee members are based")}"><path d="${d}" class="land"/>
-  ${ks.map((k,i)=>{const p=wxy(CTRY[k]),h=Math.min(64,Math.abs(p[0]-t[0])*.28+12);return `<path class="arc" data-ct="${k}" pathLength="100" style="--i:${i}" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${((p[0]+t[0])/2).toFixed(1)} ${(Math.min(p[1],t[1])-h).toFixed(1)} ${t[0].toFixed(1)} ${t[1].toFixed(1)}"/>`;}).join("")}
   ${ks.sort((a,b)=>g[b].length-g[a].length).map(k=>{const p=wxy(CTRY[k]),r=3+Math.sqrt(g[k].length)*2;return `<g class="pt" data-ct="${k}" tabindex="0" role="button" aria-label="${ctName(k)} ${g[k].length}"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(r+7).toFixed(1)}" fill="transparent"/><circle class="c" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.toFixed(1)}"/></g>`;}).join("")}
-  <circle class="tw0" cx="${t[0].toFixed(1)}" cy="${t[1].toFixed(1)}" r="4.500"/></svg><p class="cap" data-idle="${T("連到台南","All routes lead to Tainan")}" aria-live="polite">${T("連到台南","All routes lead to Tainan")}</p></div>`;
+  </svg><p class="cap" data-idle="${cap}" aria-live="polite">${cap}</p></div>`;
 }
 function ctryDir(list){
   const g={};list.forEach(p=>(g[p.c]=g[p.c]||[]).push(p));
