@@ -47,7 +47,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>
 let token="",skip="",skipT=0,scanning=false,stream=null,det=null,timer=0,seq=0,ac=null;
 try{token=sessionStorage.getItem("hz-chk")||"";$("auto").checked=sessionStorage.getItem("hz-auto")==="1";}catch(e){}
 async function api(p){let r;try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...p,token})});r=await r.json();}catch(e){throw new Error("連不上網路，請再試一次");}
-  if(!r.ok){if(/登入逾時/.test(r.error)){logout("登入時間到了，請重新登入");}throw new Error(/unknown action/.test(r.error)?"後台還沒更新到 v11.4":r.error||"發生錯誤");}if(r.stats)stats(r.stats);return r;}
+  if(!r.ok){if(/登入逾時/.test(r.error)){logout("登入時間到了，請重新登入");}throw new Error(/unknown action/.test(r.error)?"後台還沒更新到新版":r.error||"發生錯誤");}if(r.stats)stats(r.stats);return r;}
 function stats(s){$("cnt").hidden=false;$("cnt").innerHTML=`已報到 <strong>${s.checked}</strong>／已繳費 ${s.paid}`;}
 function logout(m){token="";try{sessionStorage.removeItem("hz-chk");}catch(e){}stop();$("sheet").hidden=true;$("app").hidden=true;$("cnt").hidden=true;$("login").hidden=false;$("lerr").textContent=m||"";}
 $("login").onsubmit=async e=>{e.preventDefault();const b=$("lgo");b.disabled=true;b.textContent="登入中…";$("lerr").textContent="";try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();}catch(_){}

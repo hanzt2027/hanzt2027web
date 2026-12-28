@@ -904,6 +904,7 @@ details.mem>.card,details.mem>.tw{margin-top:14px}
 .mapbox{border:0;border-radius:0;aspect-ratio:21/9}
 @media (max-width:700px){.mapbox{aspect-ratio:4/3}}
 .stats div{border:0;border-top:2px solid var(--deep);border-radius:0;padding:12px 0}
+.ckp{display:grid;gap:16px}.ckh{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}.ckh h3{margin:0}.ckl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ckl li{display:grid;grid-template-columns:7em minmax(60px,1fr) 5.5em;gap:14px;align-items:center}.ckl i{height:12px;background:var(--mist);display:block}.ckl em{display:block;height:100%;background:var(--leaf)}.ckl b{text-align:right;font-variant-numeric:tabular-nums}
 .toolbar input[type=search]{min-height:52px;font-size:1.05rem;max-width:640px}
 
 .feebox *{color:#fff!important}.feebox .note,.feebox .note *{color:#b9d3ea!important}
@@ -3046,16 +3047,37 @@ const PAYS=["未繳費","待核對","需處理","已繳費"];
 V.staff=()=>`${head("Staff",T("工作人員入口","Staff portal"),T("內部作業使用。與會者送出繳費表單後，系統會自動用流水號對帳：比對通過顯示「待核對」，有問題顯示「需處理」。請到網銀確認入帳後改成「已繳費」並儲存，系統會自動寄出繳費確認信。","Internal use."))}
 ${C.apiUrl?"":`<div class="banner info">${T("展示模式密碼：demo","Demo password: demo")}</div>`}
 <div id="staffArea"></div>`;
+/* 報到人數（後台 v11.5 起） */
+function checkinPanel(c){
+  if(!c) return `<p class="note" style="margin:0">${T("報到人數要等後台更新到 v11.5 才會顯示。","Check-in numbers appear after the backend is updated to v11.5.")}</p>`;
+  const exp=c.checked+c.waiting,pct=(a,b)=>b?Math.round(a/b*100):0,ids=Object.entries(c.ident||{}).filter(([,v])=>v.paid||v.checked);
+  return `<section class="card ckp"><div class="ckh"><h3>${T("現場報到","Check-in")}</h3><a class="btn small" href="checkin.html" target="_blank" rel="noopener">${T("打開掃描頁","Open scanner")}</a></div>
+   <div class="stats"><div><span class="note">${T("已報到","Checked in")}</span><b style="color:var(--ok)">${c.checked}</b></div><div><span class="note">${T("還沒報到（已繳費）","Not arrived (paid)")}</span><b>${c.waiting}</b></div><div><span class="note">${T("報到了但沒繳費","Arrived, not paid")}</span><b${c.owing?' style="color:var(--bad)"':""}>${c.owing}</b></div><div><span class="note">${T("報到率","Arrival rate")}</span><b>${pct(c.checked,exp)}%</b></div></div>
+   ${ids.length?`<ul class="ckl">${ids.map(([k,v])=>{const n=Math.max(v.paid,v.checked);return `<li><span>${esc(k)}</span><i aria-hidden="true"><em style="width:${pct(v.checked,n)}%"></em></i><b>${v.checked} / ${n}</b></li>`;}).join("")}</ul>`:""}
+   <div class="dl"><button class="btn small" type="button" data-ckf="waiting">${T("看誰還沒報到","Who has not arrived")}</button><button class="btn small" type="button" data-ckf="checked">${T("看已報到的人","Who has arrived")}</button><button class="btn small" type="button" data-ckx="waiting">${T("下載還沒報到的名單","Download not arrived")}</button><button class="btn small" type="button" data-ckx="all">${T("下載全部名單","Download full list")}</button></div>
+   <p class="note" style="margin:0">${T("人數不會自動更新，按「搜尋」或重新整理就會是最新的。下載的檔案有姓名、電話和 Email，請妥善保管；不含證件號碼。","Numbers refresh when you search or reload. Downloads contain names, phones and emails (no ID numbers); keep them safe.")}</p></section>`;
+}
+/* 名單存成 CSV（Excel 可直接開）；數字欄用文字格式，避免流水號變成科學記號 */
+async function exportList(btn,filter){
+  try{const r=await busy(btn,T("下載中…","Downloading…"),()=>api({action:"staffExport",token:staff.token,filter}));if(!r.ok)throw new Error(r.error);
+    const q=v=>`"${String(v??"").replace(/"/g,'""')}"`,txt=v=>{v=String(v??"");return q(/^[=+\-@\t]/.test(v)?"'"+v:v);},num=v=>/^\+?\d+$/.test(String(v))?q(`="${v}"`):txt(v);
+    const H=["流水號","姓名","單位","職稱","身分","發表","繳費","報到時間","報到備註","Email","電話"];
+    const csv="\ufeff"+[H.map(q).join(","),...r.rows.map(x=>[num(x.serial),txt(x.name),txt(x.affiliation),txt(x.position),txt(x.identity),txt(x.present),txt(x.payment),txt(x.checkin),txt(x.checkinNote),txt(x.email),num(x.phone)].join(","))].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=`HANZT2027_${filter==="waiting"?"還沒報到":"名單"}_${String(r.at||"").replace(/[: ]/g,"-")}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+    showMsg("stMsg",true,T(`已下載 ${r.rows.length} 人`,`${r.rows.length} people downloaded`));}
+  catch(err){showMsg("stMsg",false,esc(err.message));}
+}
 function renderStaff(){
   const a=document.getElementById("staffArea"); if(!a) return;
   if(!staff.token){a.innerHTML=`<form class="form card" id="stLogin" style="max-width:420px"><div class="field"><label for="stKey">${T("工作人員密碼","Staff password")}</label><input id="stKey" type="password" autocomplete="current-password"></div><div id="stMsg"></div><div><button class="btn primary" type="submit">${T("登入","Sign in")}</button></div></form>`;
     document.getElementById("stLogin").addEventListener("submit",async e=>{e.preventDefault();try{const r=await busy(e.target.querySelector("button"),T("登入中…","Signing in…"),()=>api({action:"staffLogin",key:stKey.value}));if(!r.ok)throw new Error(r.error);staff.token=r.token;staff.sheetUrl=r.sheetUrl||"";showMsg("stMsg",true,T("登入成功，載入資料中…","Signed in, loading…"));await loadStaff();}catch(err){showMsg("stMsg",false,esc(err.message));}});return;}
   const s=staff.stats||{}, m=s.meals||{}, diet=s.diet||{};
-  const filters={all:T("全部","All"),issue:T("需處理","Needs attention"),review:T("待核對","To verify"),unpaid:T("未繳費（未交表單）","Unpaid"),paid:T("已繳費","Paid"),oral:T("一般論文","Oral"),student:T("學生競賽","Student"),poster:T("海報","Poster"),iop:"IOP",cmt:T("CMT 已對應","Matched on CMT"),nocmt:T("報名但沒投稿","No CMT paper")};
+  const filters={all:T("全部","All"),issue:T("需處理","Needs attention"),review:T("待核對","To verify"),unpaid:T("未繳費（未交表單）","Unpaid"),paid:T("已繳費","Paid"),oral:T("一般論文","Oral"),student:T("學生競賽","Student"),poster:T("海報","Poster"),iop:"IOP",cmt:T("CMT 已對應","Matched on CMT"),nocmt:T("報名但沒投稿","No CMT paper"),checked:T("已報到","Checked in"),waiting:T("還沒報到（已繳費）","Not arrived (paid)")};
   const lk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:"";
   const mealTxt=r=>r.formAt?[["l18","6/18午"],["l19","6/19午"],["d18","6/18晚"],["d19","6/19晚"]].map(([k,t])=>`${t}${r.meals?.[k]==="出席"?"✓":"✗"}`).join(" ")+(r.diet?`<br>${esc(r.diet)}`:"")+(r.allergy?`<br><span style="color:var(--bad)">${T("過敏","Allergy")}：${esc(r.allergy)}</span>`:""):"—";
   a.innerHTML=`<div style="display:grid;gap:18px">
   <div class="stats"><div><span class="note">${T("報名總數","Total")}</span><b>${s.total??0}</b></div><div><span class="note">${T("需處理","Needs attention")}</span><b style="color:var(--bad)">${s.issue??0}</b></div><div><span class="note">${T("待核對","To verify")}</span><b style="color:var(--warn)">${s.review??0}</b></div><div><span class="note">${T("未繳費","Unpaid")}</span><b>${s.unpaid??0}</b></div><div><span class="note">${T("已繳費","Paid")}</span><b style="color:var(--ok)">${s.paid??0}</b></div><div><span class="note">${T("已收 NTD","Received NTD")}</span><b>${Number(s.ntd??0).toLocaleString()}</b></div><div><span class="note">${T("已收 USD","Received USD")}</span><b>${Number(s.usd??0).toLocaleString()}</b></div></div>
+  ${checkinPanel(s.checkin)}
   <details class="card" style="padding:14px 18px;margin:0"><summary><b>${T("餐點統計","Meal counts")}</b>（${T("已交表單","forms received")} ${s.answered??0} ${T("人","")}）</summary>
    <div class="stats" style="margin-top:12px"><div><span class="note">6/18 ${T("午餐","lunch")}</span><b>${m.l18??0}</b></div><div><span class="note">6/19 ${T("午餐","lunch")}</span><b>${m.l19??0}</b></div><div><span class="note">6/18 ${T("大會晚宴","banquet")}</span><b>${m.d18??0}</b></div><div><span class="note">6/19 ${T("交流晚宴","Gala Dinner")}</span><b>${m.d19??0}</b></div></div>
    <p class="note" style="margin-top:10px">${T("飲食","Diet")}：${Object.entries(diet).map(([k,v])=>`${esc(k)} ${v}`).join("・")||"—"}${T("。人數只算有交表單的人，過敏與「其他」細節請看每一列或試算表。","")}</p></details>
@@ -3067,7 +3089,7 @@ function renderStaff(){
    </div></details>
   <div class="toolbar"><input type="search" id="stQ" value="${esc(staff.q)}" placeholder="${T("搜尋流水號、姓名、Email、單位、題目、末5碼","Search number, name, email…")}"><select id="stF" style="width:auto">${Object.entries(filters).map(([k,v])=>`<option value="${k}" ${staff.filter===k?"selected":""}>${v}</option>`).join("")}</select>
    <button class="btn small" id="stGo">${T("搜尋","Search")}</button><button class="btn small" id="stSave" ${Object.keys(staff.dirty).length?"":"disabled"}>${T("儲存變更","Save changes")}（${Object.keys(staff.dirty).length}）</button>
-   ${staff.sheetUrl?`<a class="btn small" href="${esc(staff.sheetUrl)}" target="_blank" rel="noopener">${T("開啟試算表","Open sheet")}</a>`:""}<a class="btn small" href="checkin.html" target="_blank" rel="noopener">${T("現場掃描報到","Check-in scanner")}</a><button class="btn small" id="stOut">${T("登出","Sign out")}</button></div>
+   ${staff.sheetUrl?`<a class="btn small" href="${esc(staff.sheetUrl)}" target="_blank" rel="noopener">${T("開啟試算表","Open sheet")}</a>`:""}<button class="btn small" id="stOut">${T("登出","Sign out")}</button></div>
   <div id="stMsg"></div>
   <div class="tw"><table class="staff"><thead><tr><th>${T("流水號","No.")}</th><th>${T("姓名／單位","Name")}</th><th>${T("加選項目","Add-ons")}</th><th>${T("應繳","Amount")}</th><th>${T("繳費表單","Payment form")}</th><th>${T("繳費狀態","Status")}</th><th>${T("餐點","Meals")}</th><th>${T("備註","Note")}</th></tr></thead>
   <tbody>${staff.rows.length?staff.rows.map(r=>{const d=staff.dirty[r.serial]||{};return `<tr class="${staff.dirty[r.serial]?"dirty":""}"><td class="mono">${esc(r.serial)}<br><span class="note">${esc(r.createdAt||"")}</span></td><td>${esc(r.name)}<br><span class="note">${esc(r.affiliation)}・${esc(r.email)}・${esc(r.phone||"")}・${esc(r.identity)}${r.nationality?`・${esc(r.nationality)}`:""}</span></td>
@@ -3078,6 +3100,8 @@ function renderStaff(){
    <td><textarea data-edit="${esc(r.serial)}" data-k="note">${esc(d.note??r.note??"")}</textarea></td></tr>`}).join(""):`<tr><td colspan="8" class="note">${T("沒有符合的資料","No records")}</td></tr>`}</tbody></table></div>
   <div class="toolbar"><button class="btn small" id="stPrev" ${staff.page<=1?"disabled":""}>${T("上一頁","Prev")}</button><span class="mono note">${staff.page} / ${staff.pages||1}</span><button class="btn small" id="stNext" ${staff.page>=(staff.pages||1)?"disabled":""}>${T("下一頁","Next")}</button></div></div>`;
   const go=()=>{staff.q=stQ.value;staff.filter=stF.value;staff.page=1;loadStaff();};
+  a.querySelectorAll("[data-ckf]").forEach(b=>b.onclick=()=>{staff.q="";staff.filter=b.dataset.ckf;staff.page=1;loadStaff().then(()=>document.querySelector("table.staff")?.closest(".tw").scrollIntoView({behavior:"smooth",block:"center"}));});
+  a.querySelectorAll("[data-ckx]").forEach(b=>b.onclick=()=>exportList(b,b.dataset.ckx));
   stGo.onclick=go; stQ.onkeydown=e=>{if(e.key==="Enter")go();};
   stPrev.onclick=()=>{staff.page--;loadStaff();}; stNext.onclick=()=>{staff.page++;loadStaff();};
   stOut.onclick=()=>{staff={...staff,token:"",rows:[],dirty:{}};renderStaff();};
