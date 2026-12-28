@@ -798,6 +798,19 @@ body[data-view="home"] .view>section{padding-block:clamp(60px,7.4vw,112px)}
 .hl b{font-family:var(--serif);font-size:1.3rem}
 .hl p{font-size:1rem;color:var(--muted)}
 @media (max-width:900px){.about{grid-template-columns:1fr}}
+/* 英文字數多：左邊引言、右邊內文，三個重點橫排在下面 */
+@media (min-width:901px){
+ html[lang="en"] .about{grid-template-columns:1fr;gap:clamp(40px,4vw,60px)}
+ html[lang="en"] .about .lead{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(40px,5vw,80px);align-items:start}
+ html[lang="en"] .about .lead .head{grid-column:1/-1}
+ html[lang="en"] .about .lead .head+p{grid-row:2/span 2;max-width:none}
+ html[lang="en"] .about .lead .head+p+p{max-width:none;margin-top:.2em}
+ html[lang="en"] .about .lead>div:last-child{grid-column:2}
+ html[lang="en"] .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,3vw,48px);border-top:0}
+ html[lang="en"] .hl li{border-top:2px solid var(--deep);border-bottom:0;padding:18px 0 0}
+}
+html[lang="en"] .about .lead .head+p{font-size:clamp(1.15rem,1.55vw,1.4rem);line-height:1.6;text-wrap:pretty}
+html[lang="en"] .about .lead p{line-height:1.75}
 /* 快速入口：每張圖都是主視覺的局部 */
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
 .door{text-decoration:none;color:var(--ink);display:grid;gap:14px;align-content:start}
@@ -1391,7 +1404,7 @@ const CONFIG = {
   ],
   about: {
     zh: "誠摯邀請您參加 2027 氫能與淨零科技國際研討會（HANZT 2027）。大會將於 2027 年 6 月 17–20 日在台灣台南國立成功大學舉行。\n\nHANZT 2027 是一個國際性、跨領域的交流平台，探討氫能、應用能源系統與永續科技的最新科學進展、技術創新與新興挑戰。大會致力於研究「氫能與燃料電池」，提升整合式高效率能源系統，並發展支持減碳與全球淨零轉型的永續解決方案。\n\n大會提供學界、研究人員、工程師、產業專家與政策制定者促進國際合作與知識交流的絕佳機會。議程包含全體會議、主題演講、邀請演講、口頭發表與海報發表，涵蓋三大主題領域：氫能與燃料電池、應用能源系統、永續科技。\n\nHANZT 2027 歡迎全球研究人員與專業人士投稿，發表創新研究、交流想法、建立國際研究網絡，並探索產學合作的機會。透過這些交流，大會期望加速先進能源技術的發展與應用，為更潔淨、更高效、更永續的未來做出貢獻。\n\n經接受並完成發表的論文，將依確定的出版安排與相關編輯要求，納入會議論文集出版考量。部分優秀論文亦可能受邀將延伸稿件投稿至相關國際期刊，並經各期刊獨立審查。出版相關資訊將於大會官方網站公布。\n\n誠摯歡迎您來到台灣台南參與 HANZT 2027，一同形塑氫能、永續燃料與淨零科技的未來。",
-    en: "It is with great pleasure and honor that we invite you to participate in the International Conference on Hydrogen Application and Net Zero Technologies (HANZT 2027), to be held in Tainan, Taiwan, from 17–20 June 2027, at National Cheng Kung University.\n\nHANZT 2027 serves as an international multidisciplinary platform for discussing the latest scientific developments, technological innovations, and emerging challenges in hydrogen energy, applied energy systems, and technologies for sustainability. The conference aims to promote research and collaboration in advancing hydrogen production and fuel-cell technologies, improving integrated and efficient energy systems, and developing sustainable solutions for decarbonization and the global net-zero transition.\n\nThe conference provides an excellent opportunity to foster international collaboration and knowledge exchange among academics, researchers, engineers, industry professionals, and policymakers. The program will feature plenary sessions, keynote speeches, invited talks, oral presentations, and poster sessions, covering three major thematic areas: Hydrogen and Fuel Cell Technologies; Applied Energy Systems; and Technologies for Sustainability.\n\nHANZT 2027 welcomes contributions from researchers and professionals worldwide, providing a valuable opportunity to present innovative research, exchange ideas, establish international research networks, and explore potential collaborations between academia and industry. Through these interactions, the conference aims to accelerate the development and implementation of advanced energy technologies that contribute to a cleaner, more efficient, and sustainable future.\n\nAccepted and presented papers will be considered for publication in the conference proceedings, subject to the confirmed publication arrangements and applicable editorial requirements. Selected high-quality contributions may also be invited to submit extended manuscripts to relevant international journals for further consideration through their respective independent peer-review processes. Further information regarding publication opportunities will be announced on the official conference website.\n\nWe warmly welcome you to join us in Tainan, Taiwan, for HANZT 2027 and contribute to shaping the future of hydrogen energy, sustainable fuels, and net-zero technologies."
+    en: "It is with great pleasure and honor that we invite you to participate in the International Conference on Hydrogen Application and Net Zero Technologies (HANZT 2027), to be held in Tainan, Taiwan, from 17–⁠20 June 2027, at National Cheng Kung University.\n\nHANZT 2027 serves as an international multidisciplinary platform for discussing the latest scientific developments, technological innovations, and emerging challenges in hydrogen energy, applied energy systems, and technologies for sustainability. The conference aims to promote research and collaboration in advancing hydrogen production and fuel-cell technologies, improving integrated and efficient energy systems, and developing sustainable solutions for decarbonization and the global net-zero transition.\n\nThe conference provides an excellent opportunity to foster international collaboration and knowledge exchange among academics, researchers, engineers, industry professionals, and policymakers. The program will feature plenary sessions, keynote speeches, invited talks, oral presentations, and poster sessions, covering three major thematic areas: Hydrogen and Fuel Cell Technologies; Applied Energy Systems; and Technologies for Sustainability.\n\nHANZT 2027 welcomes contributions from researchers and professionals worldwide, providing a valuable opportunity to present innovative research, exchange ideas, establish international research networks, and explore potential collaborations between academia and industry. Through these interactions, the conference aims to accelerate the development and implementation of advanced energy technologies that contribute to a cleaner, more efficient, and sustainable future.\n\nAccepted and presented papers will be considered for publication in the conference proceedings, subject to the confirmed publication arrangements and applicable editorial requirements. Selected high-quality contributions may also be invited to submit extended manuscripts to relevant international journals for further consideration through their respective independent peer-review processes. Further information regarding publication opportunities will be announced on the official conference website.\n\nWe warmly welcome you to join us in Tainan, Taiwan, for HANZT 2027 and contribute to shaping the future of hydrogen energy, sustainable fuels, and net-zero technologies."
   },
   goals: [
     [
@@ -2368,7 +2381,7 @@ function makeArt(){Promise.all([asset(C.heroImage),asset("images/hero/blades.web
 const calm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* WebGL：湖面、雲、玻璃「0」彈性變形、載入動畫 */
 const INTRO_MODE=7;
-const INTRO_T=[0,4200,4400,4600,4200,4800,2800,4000,4000];
+const INTRO_T=[0,4200,4400,4600,4200,4800,2800,3000,4000];
 /* 太陽高度：0 深夜、0.5 日出、1 白天（和 shader 裡的 sl() 同一套） */
 const SM=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
 const SUN=(m,I,x,y)=>{let k;if(m===8)return SM(.36,.96,I);if(m===7){k=Math.max(0,Math.min(1,(I-.33)/.62));return SM(-640,640,k*2650-650-Math.hypot(x-1160,y-580));}
