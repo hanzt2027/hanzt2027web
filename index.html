@@ -595,8 +595,6 @@ dd{min-width:0}
 .ccrow input[type=tel]{flex:1 1 auto;min-width:0}
 .regdone{display:grid;gap:14px;border:2px solid var(--accent);margin-bottom:22px}
 .regdone .eyebrow.ok{color:#127a4a}
-.regdone .serial{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.regdone .serial b{font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:.06em;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface));padding:6px 14px;border-radius:10px}
 .regdone .next2{display:grid;gap:8px;padding:16px 18px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-left:5px solid var(--accent)}
 .regdone .next2 b{font-size:1.1rem}
 .s2g{display:grid;gap:12px;margin-top:26px;scroll-margin-top:80px}
@@ -964,8 +962,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid #a9d6f5;outline-offset
 .rstep b{font-size:1.1rem}.rstep li.cur b{color:var(--deep)}
 .rstep li>div span{font-size:.95rem}
 @media (max-width:760px){.rstep li{padding:0 0 26px}.rstep li>div{padding-top:8px;margin-left:4px}.rstep li::after{left:25px;top:56px;width:2px;height:auto}}
-.regdone{border:0;border-top:6px solid var(--leaf);background:var(--mist);padding:clamp(22px,3.4vw,44px)}
-.regdone .serial b{background:none;padding:0;color:var(--deep);font-size:clamp(2rem,5.6vw,3.8rem);line-height:1.2;letter-spacing:.03em}
+.regdone{border:0;border-top:6px solid var(--leaf);background:var(--mist);padding:0;gap:0;overflow:hidden}
+.rd-hd{padding:clamp(22px,3vw,38px) clamp(18px,3.4vw,44px) clamp(18px,2.4vw,28px);display:grid;gap:6px}.rd-hd h3{font-size:clamp(1.7rem,3vw,2.5rem)}.rd-hd p{margin:0}.rd-in{display:grid;gap:14px;padding:clamp(18px,3vw,38px) clamp(16px,3.4vw,44px)}
+.tkstage{background:linear-gradient(#7fbdec 0 58%,var(--lake) 58%);padding:clamp(28px,3.6vw,50px) 16px clamp(24px,3vw,40px);overflow:hidden;min-width:0}
+.tk{display:flex;width:min(1000px,96%);margin:0 auto;filter:drop-shadow(0 22px 22px rgba(6,40,79,.36));transform:rotate(-1.4deg);cursor:pointer}.tk canvas{display:block;height:auto;min-width:0}.tk canvas:first-child{width:75.333%}.tk canvas:last-child{width:24.667%;transform-origin:0 100%;transition:transform .55s cubic-bezier(.3,1.5,.4,1)}.tk.torn canvas:last-child{transform:translate(10px,2px) rotate(5deg)}@media (hover:hover){.tk:hover canvas:last-child{transform:translate(10px,2px) rotate(5deg)}}
+.tk.p{flex-direction:column;width:min(380px,96%)}.tk.p canvas{width:100%!important}.tk.p canvas:last-child{transform-origin:0 0}.tk.p.torn canvas:last-child{transform:translate(2px,8px) rotate(2.5deg)}
+.tk.in{animation:tkUp .8s cubic-bezier(.2,.9,.3,1.1)}.tk.in canvas:last-child{animation:tkTear 1s .75s cubic-bezier(.3,1.4,.4,1)}@keyframes tkUp{from{transform:translateY(560px) rotate(5deg)}}@keyframes tkTear{0%,to{transform:none}45%{transform:translate(16px,4px) rotate(8deg)}}
+.tkact{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(26px,3.2vw,42px)}.tkact .btn:not(.primary){background:#fff;border-color:#fff;color:var(--deep)}.tkact .btn:hover{background:var(--leaf-lt);border-color:var(--leaf-lt);color:var(--deep)}@media (max-width:560px){.tkact .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.tk,.tk canvas{animation:none!important;transition:none!important}}@media print{.tk canvas{display:block!important}}
 .regdone .next2{border-radius:0;background:#fff}
 .s2g{margin-top:0;gap:16px}.s2g h3{font-size:clamp(1.4rem,2vw,1.85rem);font-weight:900}
 .s2list{gap:10px;font-size:1.05rem}
@@ -2715,17 +2719,62 @@ function step2Guide(){
   </ol>
   <div class="cta">${cmtBtn(true)}<a class="btn" href="#cfp">${T("徵稿與投稿說明","Call for papers")}</a></div></section>`;
 }
+/* ---------- 報名完成的入場券（畫在 canvas，可存成圖片；資料只留在這個頁面） ---------- */
+/* QR code：12 碼數字、version 1-M，內容只有流水號 */
+function tkQr(d){const b=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)b.push(v>>i&1);};put(1,4);put(d.length,10);for(let i=0;i<d.length;i+=3){const q=d.slice(i,i+3);put(+q,q.length*3+1);}
+  for(let i=0;i<4&&b.length<128;i++)b.push(0);while(b.length%8)b.push(0);const w=[];for(let i=0;i<b.length;i+=8)w.push(parseInt(b.slice(i,i+8).join(""),2));for(let i=0;w.length<16;i++)w.push(i%2?17:236);
+  const E=[],Lg=[];let x=1;for(let i=0;i<255;i++){E[i]=x;Lg[x]=i;x<<=1;if(x>255)x^=285;}const mul=(a,c)=>a&&c?E[(Lg[a]+Lg[c])%255]:0;let gp=[1];for(let i=0;i<10;i++){const n=Array(gp.length+1).fill(0);gp.forEach((c,j)=>{n[j]^=c;n[j+1]^=mul(c,E[i]);});gp=n;}
+  const rem=w.concat(Array(10).fill(0));for(let i=0;i<16;i++){const c=rem[i];if(c)gp.forEach((q,j)=>rem[i+j]^=mul(q,c));}const all=w.concat(rem.slice(16)).flatMap(v=>[7,6,5,4,3,2,1,0].map(i=>v>>i&1));
+  const N=21,m=Array.from({length:N},()=>Array(N).fill(null)),fin=(R,Q)=>{for(let i=-1;i<8;i++)for(let j=-1;j<8;j++){const y=R+i,z=Q+j;if(y<0||z<0||y>=N||z>=N)continue;const q=Math.max(Math.abs(i-3),Math.abs(j-3));m[y][z]=q===2||q===4?0:1;}};fin(0,0);fin(0,14);fin(14,0);for(let i=8;i<13;i++)m[6][i]=m[i][6]=i%2?0:1;m[13][8]=1;
+  const F="101010000010010";for(let i=0;i<15;i++){const v=+F[i];if(i<6)m[8][i]=v;else if(i===6)m[8][7]=v;else if(i===7)m[8][8]=v;else if(i===8)m[7][8]=v;else m[14-i][8]=v;if(i<7)m[20-i][8]=v;else m[8][13+i-7]=v;}
+  let k=0,up=true;for(let c=20;c>0;c-=2){if(c===6)c--;for(let i=0;i<N;i++){const y=up?N-1-i:i;for(const z of [c,c-1])if(m[y][z]===null){const v=all[k++]||0;m[y][z]=(y+z)%2===0?v^1:v;}}up=!up;}return m;}
+const TKC={d:"#06284f",k:"#0b5cb4",g:"#a6db4f",y:"#9fd0f2",m:"#4d6480",se:'"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif',sa:'"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'};
+const tkFit=(x,t,w,sz,min,f,wt)=>{do{x.font=`${wt} ${sz}px ${f}`;}while(x.measureText(t).width>w&&(sz-=2)>=min);return sz;};
+const tkWrap=(x,t,w,max)=>{const W=/[\u4e00-\u9fff]/.test(t)?[...t]:t.split(/(?<= )/),R=[""];W.forEach(c=>{if(R[R.length-1]&&x.measureText(R[R.length-1]+c).width>w)R.push(c);else R[R.length-1]+=c;});if(R.length>max){R.length=max;let e=R[max-1];while(e&&x.measureText(e+"…").width>w)e=e.slice(0,-1);R[max-1]=e+"…";}return R;};
+const tkCat=v=>{const d=IDN.find(o=>o.v===v)||IDN.find(o=>o.zh.replace(/（.*/,"")===String(v||"").replace(/（.*/,""));return d?T(d.zh,d.en).replace(/（.*|\s*\(.*/,""):String(v||"");};
+function tkDraw(m,b,r,P,im,lg){
+  const x=m.getContext("2d"),z=b.getContext("2d"),{d:DK,k:BL,g:GR,y:SK,m:MU,se,sa}=TKC,paid=r.payment==="已繳費",sn=String(r.serial);
+  [m.width,m.height]=P?[900,1130]:[1130,640];[b.width,b.height]=P?[900,400]:[370,640];
+  const shape=(c,w,h,ns)=>{c.fillRect(0,0,w,h);c.globalCompositeOperation="destination-out";ns.forEach(([a,q])=>{c.beginPath();c.arc(a,q,30,0,7);c.fill();});c.globalCompositeOperation="source-atop";};
+  x.fillStyle="#fff";shape(x,m.width,m.height,P?[[0,1130],[900,1130]]:[[1130,0],[1130,640]]);
+  if(im)P?x.drawImage(im,560,235,1040,520,0,0,900,450):x.drawImage(im,880,235,456,760,0,0,384,640);
+  const X=P?56:436,W=P?788:640;let y=P?545:92;if(lg){const w=P?300:250;x.drawImage(lg,X-6,y-(P?64:52),w,w*lg.height/lg.width);}
+  x.fillStyle=BL;x.font=`700 ${P?28:22}px ${sa}`;x.textAlign="right";x.fillText(T("入場券","ADMISSION"),X+W,y-(P?8:4));x.textAlign="left";
+  y+=P?130:128;const nm=String(r.name||"");x.fillStyle=DK;let ns=tkFit(x,nm,W,P?92:76,P?60:50,se,900);if(x.measureText(nm).width>W&&/ /.test(nm))ns=tkFit(x,nm.split(" ").sort((a,q)=>x.measureText(q).width-x.measureText(a).width)[0],W,P?60:50,28,se,900);
+  const nl=x.measureText(nm).width>W?tkWrap(x,nm,W,2):[nm];nl.forEach((q,i)=>x.fillText(q.trim(),X,y+i*ns*1.18));y+=(nl.length-1)*ns*1.18;
+  x.fillStyle=MU;x.font=`500 ${P?32:25}px ${sa}`;if(r.affiliation)tkWrap(x,String(r.affiliation),W,2).forEach((q,i)=>x.fillText(q,X,y+(P?56:46)+i*(P?44:35)));
+  const yy=P?876:444,cell=(cx,cy,l,v,w)=>{x.fillStyle=BL;x.font=`700 ${P?25:19}px ${sa}`;x.fillText(l,cx,cy);x.fillStyle=DK;tkFit(x,v,w,P?36:28,18,se,700);x.fillText(v,cx,cy+(P?48:39));};x.fillStyle=DK;x.fillRect(X,yy,W,3);
+  const G0=C.period||{start:C.start,end:C.end},a=D(G0.start),e=D(G0.end);
+  cell(X,yy+(P?50:42),T("日期","DATE"),T(`${a.getFullYear()}/${a.getMonth()+1}/${a.getDate()}–${e.getDate()}`,`${a.getDate()}–${e.getDate()} ${e.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}`),W*.47-14);
+  cell(X+W*.52,yy+(P?50:42),T("身分","CATEGORY"),tkCat(r.identity),W*.48);cell(X,yy+(P?160:128),T("地點","VENUE"),T("國立成功大學 國際會議廳","NCKU International Conference Hall, Tainan"),W);
+  z.fillStyle=paid?GR:SK;shape(z,b.width,b.height,P?[[0,0],[900,0]]:[[0,0],[0,640]]);
+  if(/^\d{12}$/.test(sn)){const Q=tkQr(sn),q=P?260:234,qx=P?70:68,qy=P?70:112,u=(q-32)/21;z.fillStyle="#fff";z.fillRect(qx,qy,q,q);z.fillStyle=DK;Q.forEach((o,i)=>o.forEach((v,j)=>{if(v)z.fillRect(Math.floor(qx+16+j*u),Math.floor(qy+16+i*u),Math.ceil(u),Math.ceil(u));}));}
+  const sx=P?390:185;z.textAlign=P?"left":"center";z.fillStyle=DK;z.font=`900 ${P?46:36}px ${se}`;z.fillText(paid?T("已繳費","PAID"):T("已報名","REGISTERED"),sx,P?120:76);
+  z.font=`700 ${P?25:19}px ${sa}`;z.fillText(T("報名流水號","REGISTRATION NO."),sx,P?190:402);z.font=`900 ${P?52:37}px ${se}`;z.fillText(fmtS(sn),sx,P?248:450);
+  z.font=`500 ${P?25:19}px ${sa}`;(paid?T(["報到時請出示此券"],["Show this at check-in"]):T(["錄取後另行通知繳費","此券不是繳費收據"],["Payment details follow","after acceptance"])).forEach((q,i)=>z.fillText(q,sx,(P?302:508)+i*(P?36:30)));
+  [[x,P?[[36,1129],[864,1129]]:[[1129,36],[1129,604]]],[z,P?[[36,1],[864,1]]:[[1,36],[1,604]]]].forEach(([c,[f,g]])=>{c.strokeStyle=DK;c.lineWidth=3;c.setLineDash([3,11]);c.beginPath();c.moveTo(...f);c.lineTo(...g);c.stroke();c.setLineDash([]);});
+}
+const ticketHtml=(r,anim)=>`<div class="tkstage"><div class="tk${anim?" in":""}" role="img" aria-label="${esc(`${T("入場券","Admission ticket")}：${r.name||""}，${fmtS(r.serial)}`)}"><canvas></canvas><canvas></canvas></div><div class="tkact"><button class="btn primary" type="button" data-tksave>${T("存成圖片","Save as image")}</button><button class="btn" type="button" data-copy="${esc(r.serial)}">${T("複製流水號","Copy number")}</button></div></div>`;
+function mountTicket(stage,r){
+  const box=stage.querySelector(".tk"),[m,b]=box.querySelectorAll("canvas");let im=null,lg=null,P=null;
+  const draw=()=>{P=stage.clientWidth<640;box.classList.toggle("p",P);tkDraw(m,b,r,P,im,lg);};draw();
+  const txt=`${r.name||""}${r.affiliation||""}入場券已報名繳費流水號日期身分地點國立成功大學際會議廳0123456789`,ft=(f,n)=>document.fonts?document.fonts.load(`${f} "${n}"`,txt).catch(()=>{}):null;
+  Promise.all([loadImg(asset(C.heroImage)).then(i=>im=i),loadImg(asset("images/logo/hanzt-logo.webp")).then(i=>lg=i),ft("900 40px","Noto Serif TC"),ft("700 30px","Noto Serif TC"),ft("500 30px","Noto Sans TC"),ft("700 30px","Noto Sans TC")].map(q=>Promise.resolve(q).catch(()=>{}))).then(()=>{if(stage.isConnected)draw();});
+  if("ResizeObserver" in window)new ResizeObserver(()=>{if(stage.isConnected&&stage.clientWidth&&(stage.clientWidth<640)!==P)draw();}).observe(stage);
+  box.onclick=()=>box.classList.toggle("torn");
+  stage.querySelector("[data-tksave]").onclick=()=>{const c=document.createElement("canvas"),g=50;c.width=(P?m.width:m.width+b.width)+g*2;c.height=(P?m.height+b.height:m.height)+g*2;const x=c.getContext("2d");x.fillStyle="#7fbdec";x.fillRect(0,0,c.width,c.height);x.fillStyle=TKC.k;x.fillRect(0,c.height*.58,c.width,c.height);x.drawImage(m,g,g);x.drawImage(b,P?g:g+m.width,P?g+m.height:g);
+    c.toBlob(f=>{if(!f)return;const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=`HANZT2027_${r.serial}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000);},"image/png");};
+}
 function doneCard(r){
-  return `<div class="card regdone"><span class="eyebrow ok">✓ ${T("第 1 步完成","Step 1 done")}</span>
-   <p style="margin:0">${T("你的報名流水號","Your registration number")}</p>
-   <div class="serial"><b class="mono" id="doneSerial">${esc(fmtS(r.serial))}</b><button class="btn" type="button" data-copy="${esc(r.serial)}">${T("複製","Copy")}</button></div>
-   <p class="note" style="margin:0">${T("確認信已寄到你的 Email。請記下這組號碼，下一步要用。","A confirmation email is on its way. Keep this number — you need it next.")}${r.demo?T("（展示模式：不會真的寄信）"," (demo: no email sent)"):""}</p>
+  return `<div class="card regdone"><div class="rd-hd"><span class="eyebrow ok">✓ ${T("第 1 步完成","Step 1 done")}</span><h3>${T("報名完成！","You're registered!")}</h3>
+   <p>${T("這是你的入場券，投稿時要用到上面的流水號。確認信也會寄到你的 Email。","This is your ticket. You will need the registration number to submit your paper. A confirmation email is on its way.")}${r.demo?T("（展示模式：不會真的寄信）"," (demo: no email sent)"):""}</p></div>
+   ${ticketHtml(r,!r.seen)}<div class="rd-in">
    <div class="feebox">${feeBreakdown({cur:r.currency,stage:r.stage,items:r.items,total:r.total},true)}<p class="note" style="margin:6px 0 0">${T("現在不需要繳費，錄取後透過成大繳費平台繳費。","No payment now — you will pay via the NCKU platform after acceptance.")}</p></div>
    <div class="next2"><b>${C.cmt.open?T("下一步：第 2 步 到 CMT 投稿","Next: step 2 — submit on CMT"):T("下一步：等 CMT 開放後投稿，開放時間會公布在最新消息","Next: submit once CMT opens — the date will be posted in News")}</b><span>${T("投稿時在「HANZT Registration No.」欄位貼上這組流水號（12 碼數字，不含空格）。","Paste this number (12 digits, no spaces) into the “HANZT Registration No.” field when you submit.")}</span>
-   <div class="cta">${cmtBtn(true)}<button type="button" class="btn${C.cmt.open?"":" primary"}" data-scroll="step2Guide">${T("看第 2 步怎麼做","How to do step 2")}</button><button class="btn" type="button" id="regAgain">${T("再報名一位","Register another person")}</button></div></div></div>`;
+   <div class="cta">${cmtBtn(true)}<button type="button" class="btn${C.cmt.open?"":" primary"}" data-scroll="step2Guide">${T("看第 2 步怎麼做","How to do step 2")}</button><button class="btn" type="button" id="regAgain">${T("再報名一位","Register another person")}</button></div></div></div></div>`;
 }
 document.addEventListener("click",e=>{
-  const c=e.target.closest("[data-copy]"); if(c){const v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{c.textContent=T("已複製 ✓","Copied ✓");setTimeout(()=>c.textContent=T("複製","Copy"),1800);}).catch(()=>{c.textContent=T("請手動選取複製","Select and copy manually");});return;}
+  const c=e.target.closest("[data-copy]"); if(c){const v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{const o=c.textContent;c.textContent=T("已複製 ✓","Copied ✓");setTimeout(()=>c.textContent=o,1800);}).catch(()=>{c.textContent=T("請手動選取複製","Select and copy manually");});return;}
   const j=e.target.closest("[data-scroll]"); if(j){e.preventDefault();document.getElementById(j.dataset.scroll)?.scrollIntoView({behavior:"smooth",block:"start"});}
 });
 
@@ -2798,7 +2847,7 @@ function recordCard(rec){
    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="mono" style="font-size:1.3rem;letter-spacing:.04em">${esc(fmtS(rec.serial))}</span><button class="btn" type="button" data-copy="${esc(rec.serial)}" style="padding:4px 12px">${T("複製","Copy")}</button>${statusPill(rec.payment)}</div>
    <p class="note">${esc(rec.name)}・${esc(rec.identity)}・${esc(rec.stage)}${T("費率","")}${rec.createdAt?`・${T("報名於","registered")} ${esc(rec.createdAt)}`:""}</p>
    <div class="feebox">${feeBreakdown({cur:rec.currency,stage:rec.stage,items:rec.items,total:rec.total},true)}</div>
-   ${rec.payment==="已繳費"?`<div class="msg ok"><b>${T("已完成繳費","Payment confirmed")}</b>${rec.paidAt?`<br><span class="note">${esc(rec.paidAt)}</span>`:""}</div>`
+   ${rec.payment==="已繳費"?`${ticketHtml(rec,false)}<div class="msg ok"><b>${T("已完成繳費","Payment confirmed")}</b>${rec.paidAt?`<br><span class="note">${esc(rec.paidAt)}</span>`:""}</div>`
    :`<p>${T("CMT 投稿時，請在「HANZT Registration No.」欄填入上方流水號（12 碼數字，不含空格）。繳費：錄取後透過成大繳費平台繳費，方式另行通知。","When submitting on CMT, enter the number above (12 digits, no spaces) in the “HANZT Registration No.” field. Payment: via the NCKU payment platform after acceptance; details will follow.")}</p>`}
   </div>`;
 }
@@ -2844,7 +2893,7 @@ function initSubmit(){
   if(regDraft){texts.forEach(n=>f.elements[n].value=regDraft[n]);cc0.value=regDraft.cc;if(ccX){ccX.value=regDraft.ccx;ccX.hidden=cc0.value!=="other";}}
   const save=()=>{regDraft={identity:f.elements.identity.value,docType:f.elements.docType.value,addons:picked(),consent:f.elements.consent.checked,cc:cc0.value,ccx:ccX?ccX.value:""};texts.forEach(n=>regDraft[n]=f.elements[n].value);};
   f.addEventListener("input",save); f.addEventListener("change",save);
-  const showDone=r=>{f.hidden=true; document.getElementById("regDone").innerHTML=doneCard(r); setStep(2);
+  const showDone=r=>{f.hidden=true; document.getElementById("regDone").innerHTML=doneCard(r); mountTicket(document.querySelector("#regDone .tkstage"),r); r.seen=true; setStep(2);
     document.getElementById("regAgain").onclick=()=>{regDoneRec=null;document.getElementById("regDone").innerHTML="";f.reset();clearBad(f);f.hidden=false;document.getElementById("subMsg").innerHTML="";lastIntl=null;sync();setStep(1);f.scrollIntoView({behavior:"smooth",block:"start"});};};
   if(regDoneRec) showDone(regDoneRec);
   f.addEventListener("submit",async e=>{
@@ -2867,7 +2916,7 @@ function initSubmit(){
     btn.disabled=true; btn.textContent=T("送出中…","Submitting…");
     try{
       const r=await api(p); if(!r.ok) throw new Error(r.error||T("送出失敗，請稍後再試","Submission failed"));
-      regDoneRec=r; regDraft=null; showDone(r);
+      regDoneRec={...r,name:p.name,affiliation:p.affiliation,identity:p.identity}; regDraft=null; showDone(regDoneRec);
       document.getElementById("regSteps").scrollIntoView({behavior:"smooth",block:"start"});
     }catch(err){showMsg("subMsg",false,esc(err.message));}
     finally{btn.disabled=false;btn.textContent=T("送出報名，取得流水號","Submit & get my number");}
@@ -2883,7 +2932,7 @@ function initManage(){
     const btn=v.querySelector("button[type=submit]"); document.getElementById("verMsg").innerHTML=`<p class="note">${T("查詢中，約需 5～10 秒…","Looking up… this can take 5–10 seconds")}</p>`;
     try{const r=await busy(btn,T("查詢中…","Looking up…"),()=>api({action:"lookup",docNo:doc,phoneCc:cc,phone:vPhone.value.trim()})); if(!r.ok) throw new Error(r.error||T("查無資料","Not found"));
       document.getElementById("verMsg").innerHTML=""; const recs=r.records||(r.record?[r.record]:[]);
-      document.getElementById("manageArea").innerHTML=(recs.length>1?`<p class="note" style="margin-top:16px">${T(`找到 ${recs.length} 筆報名`,`${recs.length} registrations found`)}</p>`:"")+recs.map(recordCard).join("");}
+      document.getElementById("manageArea").innerHTML=(recs.length>1?`<p class="note" style="margin-top:16px">${T(`找到 ${recs.length} 筆報名`,`${recs.length} registrations found`)}</p>`:"")+recs.map(recordCard).join("");document.querySelectorAll("#manageArea .tkstage").forEach((e,i)=>mountTicket(e,recs.filter(x=>x.payment==="已繳費")[i]));}
     catch(err){showMsg("verMsg",false,esc(err.message));}
   });
 }
