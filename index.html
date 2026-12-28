@@ -1238,6 +1238,8 @@ html[lang="en"] .hx-cd .cap{white-space:normal;min-height:2.8em;display:flex;ali
 }
 /* 連不到線上字型時，本機的 Noto Sans TC 會把 š、Č 畫壞，名單改用系統字型 */
 .nofont .cdir li{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+/* 贊助方案：定價與早鳥 */
+.pk{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin:10px 0 0}.pk dt{color:var(--muted);font-size:.95rem}.pk dd{margin:0;text-align:right;font-size:1.1rem;font-variant-numeric:tabular-nums;white-space:nowrap}.pk .eb{font-weight:700;font-size:1.3rem;color:var(--leaf)}
 /* 分頁按鈕列只左右捲，不出現直向捲軸 */
 .tabs{overflow-y:hidden;padding-bottom:1px}
 </style>
@@ -2088,24 +2090,25 @@ const CONFIG = {
     },
     {role:{zh:"贊助商聯絡人", en:"Sponsorship contact"}, name:"〔待填〕姓名", email:"〔待填〕Email", phone:"〔待填〕電話"}
   ],
+  /* 名稱、說明、定價（含稅）、早鳥優惠（含稅，沒有就省略） */
   packages: [
-    [
-      {zh:"廣告刊登", en:"Advertising"},
-      {zh:"大會摘要集 A4 全頁廣告一頁", en:"One full-page A4 advertisement in the abstract book"},
-      "NTD 20,000"
-    ],
-    [
-      {zh:"標準展示", en:"Standard booth"},
-      {zh:"展示攤位＋大會摘要集 A4 全頁廣告", en:"Exhibition booth + full-page A4 advertisement in the abstract book"},
-      "NTD 40,000"
-    ],
     [
       {zh:"重點展示", en:"Premium booth"},
       {
         zh: "展示攤位＋A4 全頁廣告＋摘要集封面列名（公司名稱或 logo）",
         en: "Exhibition booth + full-page A4 advertisement + name or logo on the abstract book cover"
       },
-      "NTD 70,000"
+      "NTD 70,000", "NTD 63,000"
+    ],
+    [
+      {zh:"標準展示", en:"Standard booth"},
+      {zh:"展示攤位＋大會摘要集 A4 全頁廣告", en:"Exhibition booth + full-page A4 advertisement in the abstract book"},
+      "NTD 40,000", "NTD 36,000"
+    ],
+    [
+      {zh:"廣告刊登", en:"Advertising"},
+      {zh:"大會摘要集 A4 全頁廣告一頁", en:"One full-page A4 advertisement in the abstract book"},
+      "NTD 20,000", "NTD 18,000"
     ],
     [
       {zh:"參展加購", en:"Extra staff"},
@@ -2123,6 +2126,10 @@ const CONFIG = {
   ],
   booth: [
     [
+      {zh:"攤位報名期間", en:"Booth registration"},
+      {zh:"2027/3/1（一）– 6/1（二）", en:"1 March (Mon) – 1 June (Tue) 2027"}
+    ],
+    [
       {zh:"攤位規格", en:"Booth size"},
       {zh:"2 × 2 m 展示空間；含長桌 1 張、椅子 2 張", en:"2 × 2 m space with 1 table and 2 chairs"}
     ],
@@ -2133,8 +2140,7 @@ const CONFIG = {
     [
       {zh:"網站曝光", en:"Website exposure"},
       {zh:"公司名稱或 logo 列於大會網站贊助名單", en:"Company name or logo in the sponsor list on the conference website"}
-    ],
-    [{zh:"申請截止", en:"Application deadline"}, "〔待填〕日期"]
+    ]
   ],
   h2car: {rules:["〔待填〕競賽日期與地點", "〔待填〕車輛規定", "〔待填〕組別與獎項"], deadline:"〔待填〕報名截止日", schedule:"〔待填〕競賽議程"},
   pastSites: [
@@ -2965,7 +2971,8 @@ ${tabs("car",[
 V.contact=()=>`${head("Contact & sponsorship",T("聯絡與贊助","Contact & sponsorship"),T("大會與贊助聯絡窗口，以及參展、廣告與贊助方案。","Contacts, exhibition, advertising and sponsorship packages."))}
 <div class="grid2">${(C.hideTodo&&!C.contacts.some(c=>!/〔待填〕/.test(c.email))?`<div class="card rv"><span class="eyebrow">${T("大會信箱","Conference email")}</span><dl class="kv" style="margin-top:10px"><dt>Email</dt><dd id="ceMain"><a href="mailto:hanzt2027@gmail.com">hanzt2027@gmail.com</a></dd><button class="copy" data-copy="ceMain">${T("複製","Copy")}</button></dl></div>`:"")}${C.contacts.filter(c=>!(C.hideTodo&&/〔待填〕/.test(c.email))).map((c,ci)=>`<div class="card rv"><span class="eyebrow">${L(c.role)}</span><h3 style="margin-top:6px">${L(c.name)}</h3><dl class="kv" style="margin-top:10px"><dt>Email</dt><dd id="ce${ci}">${c.email}</dd><button class="copy" data-copy="ce${ci}">${T("複製","Copy")}</button><dt>${T("電話","Phone")}</dt><dd id="cp${ci}" class="mono">${L(c.phone)}</dd><button class="copy" data-copy="cp${ci}">${T("複製","Copy")}</button></dl></div>`).join("")}</div>
 <section style="display:grid;gap:16px"><h3>${T("參展與贊助方案","Sponsorship packages")} ${tbd()}</h3>
-<div class="grid-pk">${C.packages.map(([n,d,p])=>`<div class="card rv"><span class="eyebrow">${L(n)}</span><p class="mono" style="font-size:1.2rem;margin-top:6px">${L(p)}</p><p class="note" style="margin-top:6px">${L(d)}</p></div>`).join("")}</div>
+<p>${T(`參展攤位報名期間為 2027/3/1–6/1，方案一到三的早鳥優惠到 ${C.feeStages[0].end.replace(/-0?/g,"/")} 為止。`,`Booth registration is open from 1 March to 1 June 2027. Early-bird prices for Packages 1–3 are available until ${D(C.feeStages[0].end).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.`)}</p>
+<div class="grid-pk">${C.packages.map(([n,d,p,e],i)=>`<div class="card rv"><span class="eyebrow">${e?`${T("方案"+"一二三四五"[i],"Package "+(i+1))}・`:""}${L(n)}</span>${e?`<dl class="pk"><dt>${T("定價（含稅）","List price (tax incl.)")}</dt><dd>${p}</dd><dt>${T("早鳥優惠（含稅）","Early bird (tax incl.)")}</dt><dd class="eb">${e}</dd></dl>`:`<p class="mono" style="font-size:1.2rem;margin-top:6px">${L(p)}</p>`}<p class="note" style="margin-top:6px">${L(d)}</p></div>`).join("")}</div>
 <div class="tw"><table><tbody>${C.booth.map(([a,b])=>`<tr><th style="width:160px">${L(a)}</th><td>${L(b)}</td></tr>`).join("")}</tbody></table></div>
 <div class="dl">${linkBtn(C.links.sponsorForm,T("下載贊助辦法與申請表","Sponsorship form"),true)}</div></section>
 ${spList().length?`<section style="display:grid;gap:16px"><h3>${T("贊助夥伴","Sponsors")}</h3>${marquee()}</section>`:""}`;
@@ -3135,7 +3142,7 @@ function buildIndex(){
   C.hotels.forEach(h=>add(`${T("住宿","Hotel")}：${h[0]}`,`${h[1]}｜${h[2]}`,"venue"));
   C.floors.forEach(([f,d,r])=>add(`${T("會場","Room")} ${f}`,`${d}｜${Array.isArray(r)?r.join("、"):r}`,"venue"));
   C.contacts.forEach(c=>add(L(c.role),`${L(c.name)}｜${c.email}｜${L(c.phone)}`,"contact"));
-  C.packages.forEach(([n,d,pr])=>add(`${T("贊助方案","Package")}：${L(n)}`,`${d}｜${pr}`,"contact"));
+  C.packages.forEach(([n,d,pr,eb])=>add(`${T("贊助方案","Package")}：${L(n)}`,`${L(d)}｜${pr}${eb?T(`（早鳥 ${eb}，至 ${C.feeStages[0].end.replace(/-0?/g,"/")}）`,` (early bird ${eb} until ${C.feeStages[0].end})`):""}`,"contact"));
   C.booth.forEach(([a,b])=>add(a,b,"contact"));
   C.committeeKey.forEach(([r,n,o])=>add(`${L(r)} ${n}`,o,"info"));
   C.members.forEach(([g,ns])=>add(L(g),ns,"info"));
