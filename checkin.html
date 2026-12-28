@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06284f">
+<title>現場報到｜HANZT 2027</title>
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--deep:#06284f;--lake:#0b5cb4;--sky:#9fd0f2;--mist:#e6f2fb;--lime:#a6db4f;--red:#c62f22;--amber:#ffc83d;--ink:#12263d;--muted:#4d6480}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--deep);line-height:1.5;-webkit-text-size-adjust:100%}
+button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}header b{font-size:1.15rem}header .cnt{font-variant-numeric:tabular-nums;font-size:1rem;color:var(--sky)}header .cnt strong{color:#fff;font-size:1.35rem}
+main{max-width:560px;margin:0 auto;padding:0 16px max(20px,env(safe-area-inset-bottom))}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:6px;font-weight:700;font-size:1.2rem;padding:10px 18px;background:#fff;color:var(--deep)}.b:disabled{opacity:.55}.b.go{background:var(--lime)}.b.line{background:none;border:2px solid currentColor}.b.sm{min-height:46px;font-size:1.05rem;width:auto}
+label{display:grid;gap:6px;font-weight:700}input[type=text],input[type=password],input[type=search]{width:100%;min-height:54px;padding:10px 14px;border:2px solid #8ea6bb;border-radius:6px;background:#fff;color:var(--ink);font-size:1.1rem}:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+#login{background:#fff;border-radius:8px;padding:24px 20px;display:grid;gap:16px;margin-top:6vh}#login h1{margin:0;font-size:1.5rem;color:var(--deep)}#login p{margin:0;color:var(--muted)}
+.err{color:var(--red);font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.tabs button{min-height:48px;border:2px solid #4d74a0;background:none;color:#fff;font-weight:700;border-radius:6px}.tabs [aria-pressed=true]{background:#fff;border-color:#fff;color:var(--deep)}
+.cam{position:relative;aspect-ratio:1;background:#000;border-radius:8px;overflow:hidden}.cam video{width:100%;height:100%;object-fit:cover;display:block}.cam::after{content:"";position:absolute;inset:15%;border:4px solid var(--lime);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.34);pointer-events:none}.cam .msg{position:absolute;inset:0;z-index:2;display:grid;place-content:center;gap:14px;justify-items:center;text-align:center;color:#fff;padding:24px;background:rgba(0,0,0,.72)}
+.tip{color:#cfe3f5;text-align:center;margin:12px 0}.auto{display:flex;align-items:center;gap:12px;color:#fff;font-weight:500;padding:10px 0;font-size:1.05rem}.auto input{width:26px;height:26px;accent-color:var(--lime);flex:none}
+#list{display:grid;gap:8px;margin-top:14px}#list button{text-align:left;border:0;border-radius:6px;background:#fff;color:var(--ink);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px}#list b{font-size:1.15rem}#list small{color:var(--muted);font-size:.95rem;grid-column:1}#list i{font-style:normal;font-weight:700;grid-row:1;grid-column:2}
+#sheet{position:fixed;inset:0;z-index:9;background:#fff;display:flex;flex-direction:column}
+.band{padding:18px 20px;padding-top:max(18px,env(safe-area-inset-top));font-weight:900;font-size:1.65rem;line-height:1.3}.band small{display:block;font-size:1rem;font-weight:500;margin-top:2px}.ok .band{background:var(--lime);color:var(--deep)}.no .band{background:var(--red);color:#fff}.dup .band{background:var(--amber);color:var(--deep)}.wait .band{background:var(--sky);color:var(--deep)}.done .band{background:var(--lake);color:#fff}
+.info{flex:1;overflow:auto;padding:22px 20px;max-width:560px;width:100%;margin:0 auto}.info h2{margin:0;font-size:2.1rem;line-height:1.25;color:var(--deep);overflow-wrap:anywhere}.info .af{font-size:1.15rem;margin:6px 0 18px}.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 18px}.info dt,.info dd{padding:10px 0;border-top:1px solid #dbe5ee;margin:0;font-size:1.08rem}.info dt{color:var(--muted)}.info dd{font-weight:700;overflow-wrap:anywhere}.warn{color:var(--red)}
+.act{padding:12px 20px max(16px,env(safe-area-inset-bottom));display:grid;gap:10px;border-top:1px solid #dbe5ee;max-width:560px;width:100%;margin:0 auto}.act .b{background:var(--mist)}.act .b.go{background:var(--lime)}.act .b.red{background:#fff;color:var(--red);border:2px solid var(--red)}.act .b.txt{background:none;min-height:42px;font-size:1rem;color:var(--muted);text-decoration:underline}
+</style>
+</head>
+<body>
+<header><b>HANZT 2027 報到</b><span class="cnt" id="cnt" hidden></span></header>
+<main>
+ <form id="login"><h1>工作人員登入</h1><p>請輸入報到密碼。登入後 6 小時內有效，關掉分頁就會登出。</p><label>報到密碼<input id="key" type="password" autocomplete="current-password" autocapitalize="none" required></label><div class="err" id="lerr" role="alert"></div><button class="b go" id="lgo">登入</button></form>
+ <section id="app" hidden>
+  <div class="tabs"><button type="button" id="t1" aria-pressed="true">掃 QR code</button><button type="button" id="t2" aria-pressed="false">找姓名</button></div>
+  <div id="p1"><div class="cam"><video id="v" playsinline muted></video><div class="msg" id="cm"><span id="cmt">正在打開相機…</span><button class="b sm" type="button" id="cbtn" hidden>重新打開相機</button></div></div>
+   <p class="tip">把入場券上的 QR code 放進綠框</p>
+   <label class="auto"><input type="checkbox" id="auto">掃到已繳費的人，直接完成報到</label></div>
+  <div id="p2" hidden><form id="ff"><label style="color:#fff">姓名、單位或流水號<input id="q" type="search" autocomplete="off"></label><button class="b" style="margin-top:10px" id="fgo">搜尋</button></form><div id="list" aria-live="polite"></div></div>
+ </section>
+</main>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-live="assertive"></div>
+<script src="lib/jsQR.js" defer></script>
+<script>
+const API="https://script.google.com/macros/s/AKfycbx4f0BKXTFgO9olyDipbyyb40vB7nJ8YgGm-8KoNQLjiHvfWXlErfdFi5YzQl-jYCo9Uw/exec";
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),fmt=s=>String(s).replace(/(\d{4})(?=\d)/g,"$1 ");
+let token="",skip="",skipT=0,scanning=false,stream=null,det=null,timer=0,seq=0,ac=null;
+try{token=sessionStorage.getItem("hz-chk")||"";$("auto").checked=sessionStorage.getItem("hz-auto")==="1";}catch(e){}
+async function api(p){let r;try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...p,token})});r=await r.json();}catch(e){throw new Error("連不上網路，請再試一次");}
+  if(!r.ok){if(/登入逾時/.test(r.error)){logout("登入時間到了，請重新登入");}throw new Error(/unknown action/.test(r.error)?"後台還沒更新到 v11.4":r.error||"發生錯誤");}if(r.stats)stats(r.stats);return r;}
+function stats(s){$("cnt").hidden=false;$("cnt").innerHTML=`已報到 <strong>${s.checked}</strong>／已繳費 ${s.paid}`;}
+function logout(m){token="";try{sessionStorage.removeItem("hz-chk");}catch(e){}stop();$("sheet").hidden=true;$("app").hidden=true;$("cnt").hidden=true;$("login").hidden=false;$("lerr").textContent=m||"";}
+$("login").onsubmit=async e=>{e.preventDefault();const b=$("lgo");b.disabled=true;b.textContent="登入中…";$("lerr").textContent="";try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();}catch(_){}
+  try{const r=await api({action:"checkinLogin",key:$("key").value.trim()});token=r.token;try{sessionStorage.setItem("hz-chk",token);}catch(_){}$("key").value="";enter();}catch(err){$("lerr").textContent=err.message;}finally{b.disabled=false;b.textContent="登入";}};
+function enter(){$("login").hidden=true;$("app").hidden=false;tab(1);}
+function tab(n){$("t1").setAttribute("aria-pressed",n===1);$("t2").setAttribute("aria-pressed",n===2);$("p1").hidden=n!==1;$("p2").hidden=n!==2;if(n===1)start();else{stop();$("q").focus();}}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("cbtn").onclick=()=>start();
+$("auto").onchange=()=>{try{sessionStorage.setItem("hz-auto",$("auto").checked?"1":"0");}catch(e){}};
+/* ---- 相機：畫面只在手機上辨識，不會上傳 ---- */
+function camMsg(t,btn){$("cm").hidden=!t;$("cmt").textContent=t||"";$("cbtn").hidden=!btn;}
+async function start(){stop();camMsg("正在打開相機…");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camMsg("這個瀏覽器不能用相機。請改用 Safari 或 Chrome 打開這一頁，不要在 LINE 裡面開。");return;}
+  const me=++seq;try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:1280}}});if(me!==seq){s.getTracks().forEach(t=>t.stop());return;}stream=s;$("v").srcObject=s;await $("v").play();camMsg("");
+    if(!det&&"BarcodeDetector" in window){try{if((await BarcodeDetector.getSupportedFormats()).includes("qr_code"))det=new BarcodeDetector({formats:["qr_code"]});}catch(e){}}scanning=true;loop();}
+  catch(e){if(me===seq)camMsg(e.name==="NotAllowedError"?"相機沒有開啟權限。請在瀏覽器設定允許使用相機，再按下面的按鈕。":"相機打不開："+(e.message||e.name),true);}}
+function stop(){seq++;scanning=false;clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$("v").srcObject=null;}
+const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+async function loop(){if(!scanning)return;const v=$("v");let code="";
+  if(v.videoWidth){try{if(det){const r=await det.detect(v);code=r[0]?r[0].rawValue:"";}else if(window.jsQR){const k=Math.min(v.videoWidth,v.videoHeight),n=Math.min(520,k);cv.width=cv.height=n;cx.drawImage(v,(v.videoWidth-k)/2,(v.videoHeight-k)/2,k,k,0,0,n,n);const r=jsQR(cx.getImageData(0,0,n,n).data,n,n,{inversionAttempts:"dontInvert"});code=r?r.data:"";}}catch(e){}}
+  if(!scanning)return;const s=String(code).replace(/\s/g,"");if(/^\d{12}$/.test(s)&&s===skip&&Date.now()<skipT)skipT=Date.now()+1500; /* 上一張票還在鏡頭前，不重複掃 */
+  else if(/^\d{12}$/.test(s)){skip=s;scanning=false;beep(880);open(s,true);return;}
+  if(code&&!$("cm").textContent){$("cmt").textContent="";document.querySelector(".tip").textContent="這不是 HANZT 2027 的入場券";setTimeout(()=>document.querySelector(".tip").textContent="把入場券上的 QR code 放進綠框",1800);}
+  timer=setTimeout(loop,120);}
+function beep(f){try{navigator.vibrate&&navigator.vibrate(f<500?[90,60,90]:60);if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.12);}catch(e){}}
+/* ---- 結果 ---- */
+let cur=null,scanMode=true;
+const next=()=>{$("sheet").hidden=true;cur=null;skipT=Date.now()+1500;if(scanMode&&!$("p1").hidden){if(stream){scanning=true;loop();}else start();}};
+function sheet(cls,band,sub,body,act){const s=$("sheet");s.className=cls;s.innerHTML=`<div class="band">${band}${sub?`<small>${sub}</small>`:""}</div><div class="info">${body}</div><div class="act">${act}</div>`;s.hidden=false;s.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>acts[b.dataset.a](b));}
+const info=r=>{const M=[["6/18 午餐",r.meals.l18],["6/18 晚宴",r.meals.d18],["6/19 午餐",r.meals.l19],["6/19 交流晚宴",r.meals.d19]].filter(x=>x[1]);
+  return `<h2>${esc(r.name)}</h2><p class="af">${esc(r.affiliation)}${r.position?`・${esc(r.position)}`:""}</p><dl><dt>身分</dt><dd>${esc(r.identity)}</dd><dt>繳費</dt><dd class="${r.payment==="已繳費"?"":"warn"}">${esc(r.payment)}${r.payment==="已繳費"?"":`，應繳 ${esc(r.due)}`}</dd>${r.present?`<dt>發表</dt><dd>${esc(r.present)}</dd>`:""}${M.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}${r.diet?`<dt>飲食</dt><dd>${esc(r.diet)}</dd>`:""}${r.allergy?`<dt>過敏</dt><dd class="warn">${esc(r.allergy)}</dd>`:""}<dt>流水號</dt><dd>${esc(fmt(r.serial))}</dd>${r.checkinNote?`<dt>備註</dt><dd>${esc(r.checkinNote)}</dd>`:""}</dl>`;};
+const NX='<button class="b" data-a="next">掃下一位</button>',nx=()=>scanMode?NX:NX.replace("掃下一位","回到搜尋");
+function show(r){cur=r;if(r.checkin){beep(330);sheet("dup","已經報到過了",`報到時間 ${esc(r.checkin)}`,info(r),nx()+'<button class="b txt" data-a="undo">按錯了，取消這個人的報到</button>');}
+  else if(r.payment==="已繳費")sheet("ok","已繳費，可以報到","",info(r),'<button class="b go" data-a="mark">完成報到</button>'+nx());
+  else{beep(330);sheet("no","還沒繳費","請先帶到服務台確認",info(r),nx()+'<button class="b red" data-a="force">仍然完成報到</button>');}}
+function fail(m,retry){sheet("no",esc(m),"","",(retry?'<button class="b go" data-a="retry">再試一次</button>':"")+nx());}
+let last=null;
+async function open(serial,fromScan){scanMode=fromScan;last=()=>open(serial,fromScan);sheet("wait","查詢中…",esc(fmt(serial)),"",nx());const me=serial;cur={serial};
+  try{const r=await api({action:"checkinScan",serial});if(!cur||cur.serial!==me)return;if(fromScan&&$("auto").checked&&r.record.payment==="已繳費"&&!r.record.checkin){cur=r.record;await mark(false);}else show(r.record);}
+  catch(e){if(!cur||cur.serial!==me||!token)return;beep(330);fail(e.message,!/查無/.test(e.message));}}
+async function mark(force){const r0=cur;last=()=>mark(force);sheet("wait","報到中…","",info(r0),"");
+  try{const r=await api({action:"checkinMark",serial:r0.serial,force});cur=r.record;if(r.already){show(r.record);return;}beep(1175);sheet("done","報到完成",esc(r.record.checkin),info(r.record),nx()+'<button class="b txt" data-a="undo">按錯了，取消這個人的報到</button>');const me=cur;setTimeout(()=>{if(cur===me)next();},scanMode?2600:1e9);}
+  catch(e){if(!token)return;beep(330);fail(e.message,true);cur=r0;}}
+const acts={next,mark:()=>mark(false),force:()=>{if(confirm(`${cur.name} 還沒繳費，確定要完成報到嗎？`))mark(true);},retry:()=>last&&last(),
+  undo:async()=>{const r0=cur;cur={...r0};if(!confirm(`取消 ${r0.name} 的報到？`))return;sheet("wait","取消中…","",info(r0),"");try{const r=await api({action:"checkinMark",serial:r0.serial,undo:true});show(r.record);}catch(e){if(token){last=()=>acts.undo();cur=r0;fail(e.message,true);}}}};
+$("ff").onsubmit=async e=>{e.preventDefault();const q=$("q").value.trim();if(!q)return;const b=$("fgo");b.disabled=true;b.textContent="搜尋中…";$("list").innerHTML="";
+  try{const r=await api({action:"checkinFind",q});$("list").innerHTML=r.records.length?r.records.map(x=>`<button type="button" data-s="${esc(x.serial)}"><b>${esc(x.name)}</b><i class="${x.payment==="已繳費"?"":"warn"}">${x.checkin?"已報到":esc(x.payment)}</i><small>${esc(x.affiliation)}</small></button>`).join("")+(r.count>20?`<p class="tip">共 ${r.count} 筆，只顯示前 20 筆，請輸入更完整的名字</p>`:""):'<p class="tip">找不到，請換個寫法試試</p>';$("list").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>open(b.dataset.s,false));}
+  catch(err){if(token)$("list").innerHTML=`<p class="tip">${esc(err.message)}</p>`;}finally{b.disabled=false;b.textContent="搜尋";}};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(token&&!$("app").hidden&&!$("p1").hidden&&$("sheet").hidden)start();});
+if(token)enter();else $("key").focus();
+</script>
+</body>
+</html>
