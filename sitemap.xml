@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hanzt2027.ncku.edu.tw/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://hanzt2027.ncku.edu.tw/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hanzt2027.ncku.edu.tw/?lang=en"/>
+  </url>
+  <url>
+    <loc>https://hanzt2027.ncku.edu.tw/?lang=en</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://hanzt2027.ncku.edu.tw/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hanzt2027.ncku.edu.tw/?lang=en"/>
   </url>
 </urlset>
