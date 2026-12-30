@@ -990,6 +990,9 @@ footer a{color:var(--ink);text-underline-offset:4px}
 .cmt-ack{border-color:var(--line-strong);margin-top:14px;padding-top:20px}
 .cmt-ack b{letter-spacing:0;font-size:.9rem;color:var(--ink)}.cmt-ack p{font-size:.92rem}
 .foot-logo{width:min(420px,80%);mix-blend-mode:multiply}
+/* 頁尾最底一行：左版權、右作者，小字細線 */
+.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.foot-bar .by{letter-spacing:.02em}
 
 @media (max-width:640px){
   table.cardify tr{border:0;border-top:1px solid var(--line-strong);border-radius:0;background:none;padding:14px 0;margin:0}
@@ -3328,7 +3331,7 @@ function render(){
   if(innerWidth>700) document.querySelectorAll("details[data-mem]").forEach(d=>d.open=true);
   document.getElementById("foot").innerHTML=`${(()=>{const og=C.organizers,ls=[og[1],og[0],...og.slice(2)].filter(Boolean).flatMap(g=>g.items).filter(x=>x&&x.logo);return ls.length?`<div class="foot-logos">${ls.map(x=>{const im=`<img src="${asset(x.logo)}" alt="${esc(oname(x))}" class="${x.wordmark?"wm":""}">`;return x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(oname(x))}">${im}</a>`:`<span title="${esc(oname(x))}">${im}</span>`;}).join("")}</div>`:"";})()}<div class="foot-org"><div><b>${T("大會名稱","EVENT")}</b><span>${L(C.title)}</span>${lang==="zh"?`<br>${C.title.en}`:""}</div><div><b>${T("主辦單位","ORGANIZER")}</b><span>${C.organizers[0].items.map(olink).join(T("、",", "))}</span>${footEn(C.organizers[0])}</div><div><b>${T("承辦單位","HOST")}</b><span>${C.organizers[1].items.map(olink).join(T("、",", "))}</span>${footEn(C.organizers[1])}</div></div>
    <div>${T("往屆網站：","Past editions: ")}${C.pastSites.map(([y,u])=>`<a href="${u}" target="_blank" rel="noopener">${y}</a>`).join(T("　"," · "))}</div>`;
-  document.getElementById("footEnd").innerHTML=`<div class="mono">© ${C.year} ${C.short}</div><img class="foot-logo" src="${asset("images/logo/hanzt-logo.webp")}" alt="HANZT ${C.year}" width="1274" height="360" loading="lazy">`;
+  document.getElementById("footEnd").innerHTML=`<img class="foot-logo" src="${asset("images/logo/hanzt-logo.webp")}" alt="HANZT ${C.year}" width="1274" height="360" loading="lazy"><div class="foot-bar"><span>© ${C.year} ${C.short}</span><span class="by" lang="en">Designed by Roy Cheng</span></div>`;
   if(cur==="home"){startCountdown();startHeroFx();startPlay();startKV();}
   if(cur==="register"){const fc=document.getElementById("fcCat");if(fc)fc.addEventListener("input",updateCalc);document.querySelectorAll(".fcAdd").forEach(b=>b.addEventListener("change",updateCalc));updateCalc();}
   if(cur==="submit"){initSubmit();initManage();}
